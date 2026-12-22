@@ -59,5 +59,5 @@ test("kept GitHub workflows contain Verify and DB Drift without retired EOD v4 w
   const verify = source(".github/workflows/security.yml")
   assert.match(verify, /pnpm test:current/)
   assert.match(verify, /pnpm typecheck/)
-  assert.match(verify, /next build/)
+  assert.match(verify, /pnpm build/)
 })

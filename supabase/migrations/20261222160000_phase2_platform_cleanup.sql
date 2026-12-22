@@ -57,7 +57,77 @@ drop view if exists public.wyckoff_latest_by_timeframe;
 drop view if exists public.market_ohlcv_history_compat;
 
 -- ============================================================================
--- 5. Drop retired tables (child tables before parent tables, no CASCADE)
+-- 5. Drop retired NON-TRIGGER functions first (some return retired table row types)
+-- ============================================================================
+do $$
+declare
+  v_sig text;
+begin
+  for v_sig in
+    select p.oid::regprocedure::text
+    from pg_proc p
+    where p.pronamespace = 'public'::regnamespace
+      and p.prorettype <> 'trigger'::regtype
+      and p.proname = any(array[
+        -- AI Council
+        'refresh_ai_council_agent_stats',
+        'refresh_ai_council_confirmations',
+        'refresh_ai_council_outcomes',
+        -- Wyckoff
+        'qeo_run_wyckoff_build_artifact_cleanup',
+        -- Chart / OHLCV / Corporate Actions / Adjustments
+        'persist_corporate_action_notice',
+        'qeo_archive_retention_preflight',
+        'qeo_chart_intraday_coverage',
+        'qeo_chart_intraday_row_content_digest',
+        'qeo_chart_intraday_session_coverage',
+        'qeo_chart_intraday_session_lock_key',
+        'qeo_chart_storage_capacity',
+        'qeo_claim_chart_universe_bootstrap_transition',
+        'qeo_dispatch_chart_universe_bootstrap_transition',
+        'qeo_ensure_chart_intraday_session_partition_locked',
+        'qeo_finish_chart_universe_bootstrap_transition',
+        'qeo_market_daily_integrity_report',
+        'qeo_market_daily_integrity_report_scoped',
+        'qeo_market_ohlcv_coverage',
+        'qeo_market_ohlcv_provenance_backfill_batch',
+        'qeo_market_ohlcv_recent',
+        'qeo_market_ohlcv_recent_grouped',
+        'qeo_persist_adjustment_factor_candidate',
+        'qeo_persist_raw_daily_observation',
+        'qeo_prepare_chart_universe_bootstrap_transition',
+        'qeo_prune_verified_chart_daily_partition',
+        'qeo_prune_verified_chart_intraday_partition',
+        'qeo_publish_chart_derived_hourly_generation',
+        'qeo_upsert_chart_intraday_bars',
+        -- Research Reports
+        'qeo_acquire_research_report_analysis_lease',
+        'qeo_hydrate_research_report_chunks',
+        'qeo_publish_research_report_analysis',
+        'qeo_release_research_report_analysis_lease',
+        'qeo_search_research_report_chunks',
+        'qeo_trigger_research_report_image_backfill',
+        'qeo_trigger_research_reports_daily',
+        -- Portfolio
+        'qeo_create_portfolio_money_management_plan',
+        'qeo143_backfill_legacy_portfolio_trades',
+        -- Admin / EOD v4
+        'qeo_admin_cron_snapshot',
+        'qeo_admin_reset_system_setting',
+        'qeo_admin_set_system_setting',
+        'qeo_run_job_telemetry_cleanup',
+        'qeo_run_safe_retention_cleanup',
+        'qeo_trigger_eod_pipeline',
+        'qeo_trigger_eod_pipeline_backfill'
+      ])
+  loop
+    execute format('drop function if exists %s', v_sig);
+  end loop;
+end
+$$;
+
+-- ============================================================================
+-- 6. Drop retired tables (child tables before parent tables, no CASCADE)
 -- ============================================================================
 -- AI Council (11)
 drop table if exists public.ai_council_llm_evidence;
@@ -122,7 +192,7 @@ drop table if exists public.system_job_phases;
 drop table if exists public.system_audit_log;
 
 -- ============================================================================
--- 6. Drop retired RPCs / trigger functions (exact overloads via pg_proc)
+-- 7. Drop retired TRIGGER functions (after tables/triggers are gone)
 -- ============================================================================
 do $$
 declare
@@ -132,69 +202,20 @@ begin
     select p.oid::regprocedure::text
     from pg_proc p
     where p.pronamespace = 'public'::regnamespace
+      and p.prorettype = 'trigger'::regtype
       and p.proname = any(array[
-        -- AI Council
-        'refresh_ai_council_agent_stats',
-        'refresh_ai_council_confirmations',
-        'refresh_ai_council_outcomes',
         'qeo_reject_ai_council_llm_evidence_update',
         'qeo_reject_ai_council_llm_research_context_update',
         'qeo_reject_ai_council_report_evidence_snapshot_update',
         'qeo_reject_ai_council_ticker_knowledge_snapshot_update',
-        -- Wyckoff
-        'qeo_run_wyckoff_build_artifact_cleanup',
-        -- Chart / OHLCV / Corporate Actions / Adjustments
-        'persist_corporate_action_notice',
         'qeo_after_market_universe_publish_chart_bootstrap',
-        'qeo_archive_retention_preflight',
         'qeo_canonicalize_daily_ohlcv_session_time',
-        'qeo_chart_intraday_coverage',
-        'qeo_chart_intraday_row_content_digest',
-        'qeo_chart_intraday_session_coverage',
-        'qeo_chart_intraday_session_lock_key',
-        'qeo_chart_storage_capacity',
-        'qeo_claim_chart_universe_bootstrap_transition',
-        'qeo_dispatch_chart_universe_bootstrap_transition',
-        'qeo_ensure_chart_intraday_session_partition_locked',
-        'qeo_finish_chart_universe_bootstrap_transition',
         'qeo_guard_daily_ohlcv_trading_session',
-        'qeo_market_daily_integrity_report',
-        'qeo_market_daily_integrity_report_scoped',
-        'qeo_market_ohlcv_coverage',
-        'qeo_market_ohlcv_provenance_backfill_batch',
         'qeo_market_ohlcv_provenance_consistency_guard',
         'qeo_market_ohlcv_provenance_identity_immutable_guard',
-        'qeo_market_ohlcv_recent',
-        'qeo_market_ohlcv_recent_grouped',
-        'qeo_persist_adjustment_factor_candidate',
-        'qeo_persist_raw_daily_observation',
-        'qeo_prepare_chart_universe_bootstrap_transition',
         'qeo_preserve_daily_ohlcv_provider_precedence',
-        'qeo_prune_verified_chart_daily_partition',
-        'qeo_prune_verified_chart_intraday_partition',
-        'qeo_publish_chart_derived_hourly_generation',
         'qeo_reject_raw_daily_evidence_mutation',
-        'qeo_stamp_chart_intraday_content_identity',
-        'qeo_upsert_chart_intraday_bars',
-        -- Research Reports
-        'qeo_acquire_research_report_analysis_lease',
-        'qeo_hydrate_research_report_chunks',
-        'qeo_publish_research_report_analysis',
-        'qeo_release_research_report_analysis_lease',
-        'qeo_search_research_report_chunks',
-        'qeo_trigger_research_report_image_backfill',
-        'qeo_trigger_research_reports_daily',
-        -- Portfolio
-        'qeo_create_portfolio_money_management_plan',
-        'qeo143_backfill_legacy_portfolio_trades',
-        -- Admin / EOD v4
-        'qeo_admin_cron_snapshot',
-        'qeo_admin_reset_system_setting',
-        'qeo_admin_set_system_setting',
-        'qeo_run_job_telemetry_cleanup',
-        'qeo_run_safe_retention_cleanup',
-        'qeo_trigger_eod_pipeline',
-        'qeo_trigger_eod_pipeline_backfill'
+        'qeo_stamp_chart_intraday_content_identity'
       ])
   loop
     execute format('drop function if exists %s', v_sig);
@@ -203,7 +224,7 @@ end
 $$;
 
 -- ============================================================================
--- 7. Schedule 100% Supabase pg_cron jobs for active Edge Functions
+-- 8. Schedule 100% Supabase pg_cron jobs for active Edge Functions
 --    (Keeps existing sync-universe-5m, sync-universe-5m-afternoon,
 --     qeo-board-intraday-minute, and market-universe-monthly-0710-ict.)
 -- ============================================================================

@@ -39,6 +39,14 @@ jobs:
         run: pnpm db:replay:verify
       - name: Verify generated Database types
         run: pnpm db:types:verify
+      - name: Upload generated Database type candidate
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qeo23-database-types
+          path: artifacts/qeo23/database.types.ts
+          if-no-files-found: ignore
+          retention-days: 3
       - name: Verify Phase 2 retired schema objects are removed
         run: |
           docker exec -i supabase_db_qeoindex psql -U postgres -d postgres -v ON_ERROR_STOP=1 <<'SQL'
