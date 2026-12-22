@@ -82,10 +82,10 @@ drop table if exists public.wyckoff_scan_runs;
 drop table if exists public.chart_daily_history_state;
 drop table if exists public.chart_universe_bootstrap_tickers;
 drop table if exists public.chart_universe_bootstrap_transitions;
-drop table if exists public.corporate_action_source_evidence;
 drop table if exists public.corporate_actions;
-drop table if exists public.market_adjustment_factor_runs;
+drop table if exists public.corporate_action_source_evidence;
 drop table if exists public.market_price_adjustment_factors;
+drop table if exists public.market_adjustment_factor_runs;
 drop table if exists public.market_ohlcv_daily_quarantine;
 drop table if exists public.market_ohlcv_bootstrap_state;
 drop table if exists public.market_ohlcv_history;
@@ -93,7 +93,9 @@ drop table if exists public.market_ohlcv_provenance;
 drop table if exists public.market_ohlcv_raw_daily;
 drop table if exists public.market_ohlcv_raw_daily_evidence;
 
--- Research Reports (6)
+-- Research Reports (6) — break circular FK before dropping analyses
+alter table if exists public.market_research_reports
+  drop constraint if exists market_research_reports_summary_image_analysis_id_fkey;
 drop table if exists public.market_research_report_chunks;
 drop table if exists public.market_research_report_ticker_mentions;
 drop table if exists public.market_research_report_analyses;

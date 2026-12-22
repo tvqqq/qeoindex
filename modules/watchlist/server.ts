@@ -129,7 +129,7 @@ async function createWatchlist(context: ServerAuthContext, nameInput: unknown, e
  * - without wid: returns all watchlists + default items (legacy contract)
  * - with ?wid=<uuid>: returns all watchlists + the requested owned watchlist items
  */
-export async function handleWatchlistGet(request?: Request) {
+export async function handleWatchlistGet(request: Request) {
   const auth = await requireApiUser()
   if (!auth.ok) return auth.response
 

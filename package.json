@@ -6,7 +6,7 @@
   "packageManager": "pnpm@10.28.0",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "verify:pr": "pnpm scan:secrets && pnpm test:manifest && pnpm test:repo-hygiene && pnpm test:current && pnpm lint:touched && pnpm typecheck && pnpm ops-dashboard:build",
     "verify:full": "pnpm verify:pr && pnpm db:drift:verify && pnpm db:replay:verify && pnpm db:types:verify && pnpm test:db-drift",
