@@ -28,7 +28,6 @@ import {
   VolumeX,
 } from "lucide-react"
 import { MarketChangePill } from "@/components/market-change-pill"
-import { IndexChartWorkspace } from "@/components/index-chart/index-chart-workspace"
 import { marketToneFromChange } from "@/modules/market/tone"
 import { BOARD_SECTOR_GROUPS } from "@/modules/market/sectors"
 import { useOrderBooks } from "@/components/orderbook/orderbook-context"
@@ -82,8 +81,8 @@ export type IndexQuote = {
   updatedAt: string
 }
 type BoardMode = "sector" | "movers"
-type BoardView = "chart" | "classic" | "industry"
-const BOARD_VIEW_TABS: readonly BoardView[] = ["chart", "classic", "industry"]
+type BoardView = "classic" | "industry"
+const BOARD_VIEW_TABS: readonly BoardView[] = ["classic", "industry"]
 
 const MARKET_UI_COMMIT_MS = 250
 const MARKET_ORDERING_REFRESH_MS = 1000
@@ -523,7 +522,7 @@ export function LiveMarketBoard({
   useEffect(() => {
     try {
       const stored = localStorage.getItem(boardViewStorageKey)
-      setBoardView(stored === "chart" || stored === "industry" ? stored : "classic")
+      setBoardView(stored === "industry" ? "industry" : "classic")
     } catch {
       setBoardView("classic")
     } finally {
@@ -1581,7 +1580,6 @@ export function LiveMarketBoard({
     void restartDnseMarketStream()
     setReconnectKey((key) => key + 1)
   }, [])
-  const openIndexChart = useCallback(() => setBoardView("chart"), [])
 
   const indexQuotes = useMemo<Record<string, IndexQuote | undefined>>(() => ({
     VNINDEX: quotes.VNINDEX as IndexQuote | undefined,
@@ -1598,9 +1596,6 @@ export function LiveMarketBoard({
           stockQuotes={displayQuotes as Record<string, LiveStockQuote | undefined>}
           canonicalUniverse={fullCanonicalUniverse}
           realtimeImpact={realtimeImpact}
-          onOpenIndexChart={openIndexChart}
-          chartActive={boardView === "chart"}
-          showContext={showMarketContext}
         />
       </div>
 
@@ -1609,15 +1604,13 @@ export function LiveMarketBoard({
           <div role="tablist" aria-label="Chế độ xem thị trường" className="flex items-center rounded-xl border border-white/[0.10] bg-[#0b0f14] p-0.5">
             {BOARD_VIEW_TABS.map((view) => {
               const isSelected = boardView === view
-              const label = view === "chart" ? "Chart 1m" : view === "classic" ? "Bảng điện" : "Bảng ngành"
+              const label = view === "classic" ? "Bảng điện" : "Bảng ngành"
               const targetId = `market-board-view-${view}-tab`
-              const ViewIcon = view === "chart" ? ChartNoAxesCombined : view === "classic" ? Table2 : PanelsTopLeft
-              const selectedTone = view === "chart"
-                ? "border border-cyan-400/45 bg-cyan-400/[0.14] text-cyan-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-                : view === "classic"
-                  ? "border border-emerald-400/45 bg-emerald-400/[0.14] text-emerald-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-                  : "border border-amber-400/45 bg-amber-400/[0.14] text-amber-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-              const selectedIconTone = view === "chart" ? "text-cyan-300" : view === "classic" ? "text-emerald-300" : "text-amber-300"
+              const ViewIcon = view === "classic" ? Table2 : PanelsTopLeft
+              const selectedTone = view === "classic"
+                ? "border border-emerald-400/45 bg-emerald-400/[0.14] text-emerald-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                : "border border-amber-400/45 bg-amber-400/[0.14] text-amber-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+              const selectedIconTone = view === "classic" ? "text-emerald-300" : "text-amber-300"
               return (
                 <button
                   key={view}
@@ -1691,7 +1684,7 @@ export function LiveMarketBoard({
           ) : null}
         </div>
 
-        {boardView !== "chart" ? <div className="flex flex-wrap items-center justify-end gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-2">
           {boardView === "classic" ? (
             <button
               type="button"
@@ -1733,9 +1726,9 @@ export function LiveMarketBoard({
               <span>Top movers</span>
             </button>
           </div>
-        </div> : null}
+        </div>
       </div>
-      {boardView !== "chart" && streamState !== "LIVE" && streamError ? (
+      {streamState !== "LIVE" && streamError ? (
         <div className="flex items-center gap-2 border-b border-ref/30 bg-[#0b0f14] px-3.5 py-1.5 text-xs text-ref">
           <CircleAlert className="h-3.5 w-3.5 shrink-0 text-ref" />
           <span>{streamError}</span>
@@ -1747,13 +1740,9 @@ export function LiveMarketBoard({
         role="tabpanel"
         aria-labelledby={`market-board-view-${boardView}-tab`}
         tabIndex={0}
-        className={`min-h-0 flex-1 overflow-auto bg-[#06080a] ${boardView === "chart" ? "p-0" : "px-2 py-2"}`}
+        className="min-h-0 flex-1 overflow-auto bg-[#06080a] px-2 py-2"
         data-market-board-screenshot-scroll
       >
-        {boardView === "chart" ? (
-          <IndexChartWorkspace showContextSummary={showMarketContext} />
-        ) : (
-          <>
         {boardView === "classic" && showWatchlist && watchedStocks.length > 0 ? (
           <WatchlistSection
             watchedStocks={watchedStocks}
@@ -1853,8 +1842,6 @@ export function LiveMarketBoard({
             ))}
           </div>
         )}
-          </>
-        )}
       </div>
 
       {showSessionOpenAlert ? (
@@ -1868,7 +1855,7 @@ export function LiveMarketBoard({
         </div>
       ) : null}
 
-      {boardView !== "chart" ? <FloatingMarketStatus
+      <FloatingMarketStatus
         streamState={streamState}
         streamError={streamError}
         liveCount={liveCount}
@@ -1886,7 +1873,7 @@ export function LiveMarketBoard({
         onCaptureScreenshot={handleCaptureScreenshot}
         isCapturing={isCapturing}
         copiedToast={copiedToast}
-      /> : null}
+      />
 
       {showFlash && (
         <div

@@ -1,4 +1,4 @@
-import type { OhlcvBar } from "../../../shared/technical/indicators.ts"
+import type { OhlcvBar } from "../../data-contract.ts"
 import { normalizeFiveMinuteBars, previousSessionClose, selectLatestSession } from "../../realtime/intraday-5m.ts"
 import { normalizeToKiloPrice, normalizeVolume } from "../../data-contract.ts"
 

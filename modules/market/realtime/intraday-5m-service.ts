@@ -1,5 +1,4 @@
-import { Redis } from "@upstash/redis"
-import { getHostingCache } from "@/modules/shared/cache/hosting-runtime-cache"
+import { getInMemoryCache } from "@/modules/shared/cache/ui-data-cache"
 
 import { intradaySnapshot, isRecentFiveMinuteSnapshot, type IntradayPoint } from "@/modules/market/realtime/intraday-5m"
 import { fetchYahooFiveMinuteSnapshot } from "@/modules/market/providers/yahoo/history"
@@ -39,15 +38,7 @@ export type IntradaySnapshot = {
   generatedAt: string
 }
 
-let redis: Redis | null | undefined
-
-export function getRedis() {
-  if (redis !== undefined) return redis
-  redis = process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
-    ? Redis.fromEnv()
-    : null
-  return redis
-}
+// Bounded in-memory cache per instance; no Redis/Vercel runtime cache required on Netlify.
 
 export function vietnamDateKey(now: Date) {
   return new Intl.DateTimeFormat("en-CA", {
@@ -262,22 +253,13 @@ export async function getCachedIntraday5mSnapshot(
 ): Promise<IntradaySnapshot | null> {
   const bucketKey = snapshotCacheKey(symbols, now)
   const latestKey = latestSnapshotCacheKey(symbols, now)
-  const cache = getHostingCache({ namespace: "market-board-v11" })
-  const redisClient = getRedis()
+  const cache = getInMemoryCache({ namespace: "market-board-v11" })
 
   const candidates = [
     {
       read: () => cache.get(bucketKey),
       validate: (value: unknown): value is IntradaySnapshot => isUsableCachedIntradaySnapshot(value, symbols, now),
     },
-    ...(redisClient ? [{
-      read: () => redisClient.get<IntradaySnapshot>(bucketKey),
-      validate: (value: unknown): value is IntradaySnapshot => isUsableCachedIntradaySnapshot(value, symbols, now),
-    }] : []),
-    ...(redisClient ? [{
-      read: () => redisClient.get<IntradaySnapshot>(latestKey),
-      validate: (value: unknown): value is IntradaySnapshot => isUsableLatestCachedIntradaySnapshot(value, symbols, now),
-    }] : []),
     {
       read: () => cache.get(latestKey),
       validate: (value: unknown): value is IntradaySnapshot => isUsableLatestCachedIntradaySnapshot(value, symbols, now),
@@ -295,17 +277,13 @@ export async function getIntraday5mSnapshot(symbols: string[] | readonly string[
   return snapshotCoalescer.get(key, async () => {
     const snapshot = await fetchSnapshot(symbols, now)
     const latestKey = latestSnapshotCacheKey(symbols, now)
-    const cache = getHostingCache({ namespace: "market-board-v11" })
-    const redisClient = getRedis()
+    const cache = getInMemoryCache({ namespace: "market-board-v11" })
     const writeTtl = secondsToNextBucket(now)
     const latestTtl = 86400
 
-    // Ensure cache writes finish before a serverless invocation can be terminated.
     await Promise.allSettled([
       cache.set(key, snapshot, { ttl: writeTtl, tags: ["market-board"], name: "Top Stocks 5m snapshot" }),
       cache.set(latestKey, snapshot, { ttl: latestTtl, tags: ["market-board"], name: "Top Stocks 5m latest" }),
-      redisClient ? redisClient.set(key, snapshot, { ex: writeTtl }) : Promise.resolve(),
-      redisClient ? redisClient.set(latestKey, snapshot, { ex: latestTtl }) : Promise.resolve(),
     ])
 
     return snapshot

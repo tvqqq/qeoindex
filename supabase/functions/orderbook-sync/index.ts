@@ -101,25 +101,30 @@ function previousTradingDateKey(dateKey: string) {
   throw new Error(`Unable to resolve previous Vietnam securities trading date before ${dateKey}`)
 }
 
-async function loadCanonicalReferencePrices(supabase: SupabaseClient, tickers: string[], sessionDate: string) {
-  const previousSessionDate = previousTradingDateKey(sessionDate)
-  const previousSessionBarTime = new Date(`${previousSessionDate}T09:00:00+07:00`).toISOString()
+type ExistingSnapshotRow = {
+  symbol: string
+  session_date: string | null
+  latest_price: number | null
+  reference_price: number | null
+  total_volume: number | null
+  previous_session_volume: number | null
+  previous_session_date: string | null
+}
+
+async function loadExistingSnapshots(supabase: SupabaseClient, tickers: string[]) {
   const { data, error } = await supabase
-    .from("market_ohlcv_history")
-    .select("ticker,close")
-    .eq("timeframe", "1D")
-    .eq("bar_time", previousSessionBarTime)
-    .in("ticker", tickers)
+    .from("stock_orderbook_snapshots")
+    .select("symbol,session_date,latest_price,reference_price,total_volume,previous_session_volume,previous_session_date")
+    .in("symbol", tickers)
 
-  if (error) throw new Error(`Canonical previous-close lookup failed: ${error.message}`)
+  if (error) throw new Error(`Existing orderbook snapshot lookup failed: ${error.message}`)
 
-  const references = new Map<string, number>()
-  for (const row of data ?? []) {
-    const ticker = String(row.ticker || "").toUpperCase()
-    const close = normalizePrice(Number(row.close ?? 0))
-    if (ticker && close) references.set(ticker, close)
+  const map = new Map<string, ExistingSnapshotRow>()
+  for (const row of (data ?? []) as ExistingSnapshotRow[]) {
+    const symbol = String(row.symbol || "").toUpperCase()
+    if (symbol) map.set(symbol, row)
   }
-  return { references, previousSessionDate }
+  return map
 }
 
 Deno.serve(async (req: Request) => {
@@ -172,7 +177,8 @@ Deno.serve(async (req: Request) => {
     const tickerSet = new Set(tickers)
 
     if (isAutomated || rawSnapshots.length === 0) {
-      const { references: canonicalReferencePrices, previousSessionDate } = await loadCanonicalReferencePrices(supabase, tickers, today)
+      const previousSessionDate = previousTradingDateKey(today)
+      const existingSnapshots = await loadExistingSnapshots(supabase, tickers)
       const ptMap: Record<string, Record<string, unknown>[]> = {}
       try {
         const ptRes = await fetch("https://bgapidatafeed.vps.com.vn/getlistpt", {
@@ -237,15 +243,31 @@ Deno.serve(async (req: Request) => {
         const q = quoteMap[ticker] || {}
         const trades = tradesMap[ticker] || []
         const putThrough = ptMap[ticker] || []
+        const existing = existingSnapshots.get(ticker)
         // Prefer the exchange/provider reference because it already reflects ex-rights adjustments.
-        // If VPS omits it, previous canonical Daily close is a safe normal-session fallback.
+        // If VPS omits it, reuse the prior persisted close/reference from stock_orderbook_snapshots.
         // Never substitute today's first trade/open/current match for previous-session reference.
         const providerReference = normalizePrice(Number(q.r ?? q.closePrice ?? 0))
-        const ref = providerReference ?? canonicalReferencePrices.get(ticker) ?? null
+        const existingReference = existing
+          ? normalizePrice(Number(
+            existing.session_date && existing.session_date < today
+              ? (existing.latest_price ?? existing.reference_price ?? 0)
+              : (existing.reference_price ?? 0),
+          ))
+          : null
+        const ref = providerReference ?? existingReference ?? null
         if (!ref) {
           missingReference.push(ticker)
           continue
         }
+        const prevVol = existing?.session_date && existing.session_date < today && Number(existing.total_volume) > 0
+          ? Number(existing.total_volume)
+          : (existing?.previous_session_volume != null && Number(existing.previous_session_volume) > 0
+            ? Number(existing.previous_session_volume)
+            : null)
+        const prevDate = existing?.session_date && existing.session_date < today && Number(existing.total_volume) > 0
+          ? existing.session_date
+          : (existing?.previous_session_date ?? null)
         const lastPrice = normalizePrice(Number(q.lastPrice ?? q.openPrice ?? (trades.length ? trades[trades.length - 1].price : ref))) || ref
         const ceiling = normalizePrice(Number(q.c ?? 0)) || Math.round(ref * 1.07 * 100) / 100
         const floor = normalizePrice(Number(q.f ?? 0)) || Math.round(ref * 0.93 * 100) / 100
@@ -271,7 +293,10 @@ Deno.serve(async (req: Request) => {
             foreignNetVolume: buyVol - sellVol, foreignNetValue: buyVal - sellVal, foreignRoom: Number(q.fRoom || 0) * 10,
             updatedAt: new Date().toISOString(),
           },
-          put_through: putThrough, updated_at: new Date().toISOString(),
+          put_through: putThrough,
+          previous_session_volume: prevVol,
+          previous_session_date: prevDate,
+          updated_at: new Date().toISOString(),
         })
       }
 
@@ -286,7 +311,7 @@ Deno.serve(async (req: Request) => {
 
       return jsonResponse({
         ok: true, skipped: false, source: "vps_full_deep_sync", universeRunId: runId, universeCount: tickers.length,
-        previousSessionDate, canonicalReferenceCount: canonicalReferencePrices.size,
+        previousSessionDate, existingSnapshotCount: existingSnapshots.size,
         count: records.length, session_date: today, synced_at: new Date().toISOString(),
       })
     }

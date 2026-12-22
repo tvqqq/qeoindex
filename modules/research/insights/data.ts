@@ -2,13 +2,7 @@ import "server-only"
 
 import type { SupabaseClient } from "@supabase/supabase-js"
 
-import { fetchDnseIndexCandleHistory } from "@/modules/market/providers/dnse/index-candles"
-import { FA_SCREEN_ROWS, FA_SCREEN_SNAPSHOT_DATE } from "@/modules/research/fa-screen-data"
 import { getCanonicalUniverse } from "@/modules/market/universe/index"
-import { getResearchOverviewData } from "@/modules/research/data"
-import { getScannerData } from "@/modules/signals/scanner/data"
-import { getSignalUiData } from "@/modules/signals/data"
-import { buildRecommendationPerformance } from "@/modules/signals/performance"
 import { fetchTradingViewIndexes, type MarketIndexQuote } from "@/modules/market/providers/tradingview/index"
 import { getMarketCloseInsightData, type MarketCloseDashboardData } from "@/modules/research/market-insight/data"
 import { fetchTopiMarketSentiment, type TopiMarketSentimentData } from "@/modules/research/market-insight/topi-sentiment"
@@ -77,25 +71,13 @@ export interface InsightsSectorSummary {
   averageRatingScore: number | null
 }
 
-export interface InsightsModuleSummary {
-  key: "scanner" | "signals" | "fa" | "research"
-  label: string
-  value: string
-  detail: string
-  href: string
-  status: string
-}
-
 export interface InsightsDashboardData {
   generatedAt: string
   vnindex: MarketIndexQuote | null
-  vnindexSeries: number[]
   ratings: InsightsRatingRow[]
   sectorSummaries: InsightsSectorSummary[]
   ratingMode: "supabase" | "unavailable"
   ratingMessage: string
-  modules: InsightsModuleSummary[]
-  faSnapshotDate: string
   marketClose?: MarketCloseDashboardData | null
   marketAiConclusion?: MarketAiConclusionView
   bubbleStocks: InsightsBubbleStock[]
@@ -432,23 +414,15 @@ function withCurrentMarketSentiment(
 export async function getInsightsDashboardData(supabase: SupabaseClient): Promise<InsightsDashboardData> {
   const settled = await Promise.allSettled([
     fetchTradingViewIndexes(),
-    fetchDnseIndexCandleHistory("VNINDEX", new Date(), "5", 80),
     loadRatings(supabase),
-    getScannerData(),
-    getSignalUiData(),
-    getResearchOverviewData(),
     getMarketCloseInsightData(supabase),
     fetchTopiMarketSentiment(),
   ] as const)
 
   const indexes = settledValue(settled[0])
-  const candleHistory = settledValue(settled[1])
-  const ratingResult = settledValue(settled[2])
-  const scanner = settledValue(settled[3])
-  const signals = settledValue(settled[4])
-  const research = settledValue(settled[5])
-  const persistedMarketClose = settledValue(settled[6])
-  const currentMarketSentiment = settledValue(settled[7])
+  const ratingResult = settledValue(settled[1])
+  const persistedMarketClose = settledValue(settled[2])
+  const currentMarketSentiment = settledValue(settled[3])
   const marketClose = withCurrentMarketSentiment(persistedMarketClose, currentMarketSentiment)
   const marketAiConclusion = await loadMarketAiConclusion(getSupabaseServerClient(), persistedMarketClose)
   const vnindex = indexes?.VNINDEX ?? null
@@ -457,58 +431,14 @@ export async function getInsightsDashboardData(supabase: SupabaseClient): Promis
   const bubbleAsOfDate = ratingResult?.bubbleAsOfDate ?? null
   const sectorSummaries = ratingResult?.sectorSummaries ?? []
   const unavailable = !ratingResult?.rows.length
-  const scans = scanner ? Object.values(scanner.latestScans) : []
-  const completedScans = scans.filter((row) => row.status === "Complete").length
-  const bullishScans = scans.filter((row) => row.taBias === "Bullish").length
-  const performance = buildRecommendationPerformance(signals?.recommendations ?? [])
-  const attractive = FA_SCREEN_ROWS.filter((row) => row.valuation === "Rất hấp dẫn" || row.valuation === "Hấp dẫn").length
-  const highQuality = FA_SCREEN_ROWS.filter((row) => row.grade === "A" || row.grade === "A-").length
-  const vnThesis = research?.theses.find((row) => row.ticker === "VNINDEX")
-  const stockTheses = research?.theses.filter((row) => row.ticker !== "VNINDEX").length ?? 0
 
   return {
     generatedAt: new Date().toISOString(),
     vnindex,
-    vnindexSeries: candleHistory?.bars.map((bar) => bar.close).slice(-64) ?? [],
     ratings,
     sectorSummaries,
     ratingMode: unavailable ? "unavailable" : "supabase",
     ratingMessage: unavailable ? `${ratingResult?.message ?? "Rating backend chưa có dữ liệu."} Không hiển thị dữ liệu mẫu.` : ratingResult?.message ?? "Supabase rating",
-    modules: [
-      {
-        key: "scanner",
-        label: "Quét Wyckoff",
-        value: scanner ? `${bullishScans} mã tích cực` : "Chưa kết nối",
-        detail: scanner ? `${completedScans}/${scans.length} scan hoàn tất trong snapshot mới nhất` : "Không đọc được Notion Daily Scanner",
-        href: "/research/scanner",
-        status: scanner?.providerHealth.currentProvider || "Notion",
-      },
-      {
-        key: "signals",
-        label: "Tín hiệu giao dịch",
-        value: `${performance.open} đang mở`,
-        detail: performance.winRate == null ? `${performance.closed} tín hiệu đã đóng` : `Win rate hậu kiểm ${performance.winRate.toFixed(1)}%`,
-        href: "/research/signals",
-        status: "Notion signals",
-      },
-      {
-        key: "fa",
-        label: "FA & Định giá",
-        value: `${attractive} mã hấp dẫn`,
-        detail: `${highQuality} doanh nghiệp đạt chất lượng A/A- trên snapshot nghiên cứu`,
-        href: "/research/fa",
-        status: `Snapshot ${FA_SCREEN_SNAPSHOT_DATE}`,
-      },
-      {
-        key: "research",
-        label: "Luận điểm chuyên sâu",
-        value: `${stockTheses} thesis`,
-        detail: vnThesis?.marketRegime ? `Market regime: ${vnThesis.marketRegime}` : "Canonical thesis và analysis log trên Notion",
-        href: "/research",
-        status: research?.connection.notionLive ? "Notion live" : "Notion unavailable",
-      },
-    ],
-    faSnapshotDate: FA_SCREEN_SNAPSHOT_DATE,
     marketClose,
     marketAiConclusion,
     bubbleStocks,

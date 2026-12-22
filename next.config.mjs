@@ -1,9 +1,8 @@
 import { execSync } from "node:child_process"
-import { withWorkflow } from "workflow/next"
 
 let commitHash =
-  process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ||
-  process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ||
+  process.env.NEXT_PUBLIC_GIT_COMMIT_SHA?.slice(0, 7) ||
+  process.env.COMMIT_REF?.slice(0, 7) ||
   ""
 let commitDate = ""
 
@@ -26,7 +25,6 @@ const SECURITY_HEADERS = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Keep production builds type-safe. Do not hide TypeScript failures on Vercel.
   env: {
     NEXT_PUBLIC_GIT_COMMIT_SHA: commitHash || "",
     NEXT_PUBLIC_GIT_COMMIT_DATE: commitDate || "",
@@ -41,6 +39,4 @@ const nextConfig = {
   },
 }
 
-// Firebase runs request-scoped Cloud Run; do not compile Vercel's managed
-// durable Workflow routes into its Next.js deployment.
-export default process.env.QEO_HOSTING_PROVIDER === "firebase" ? nextConfig : withWorkflow(nextConfig)
+export default nextConfig

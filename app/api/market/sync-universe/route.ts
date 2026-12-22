@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server"
 
 import { isMachineRequestAuthorized } from "@/modules/auth/machine"
-import { executeSystemJob } from "@/modules/admin/job-telemetry"
 import { runMarketUniverseSync } from "@/modules/market/universe/sync"
 
 export const runtime = "nodejs"
@@ -18,12 +17,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const { result } = await executeSystemJob({
-      jobKey: "market.sync_universe",
-      trigger: "external",
-      telemetry: "required",
-      fn: runMarketUniverseSync,
-    })
+    const result = await runMarketUniverseSync()
     return NextResponse.json(result)
   } catch (error) {
     console.error("[Market Sync] Sync failed", error)

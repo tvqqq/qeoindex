@@ -1,5 +1,14 @@
 export type MutationOriginResult = { ok: true } | { ok: false; status: number; error: string }
 
+function addOrigin(set: Set<string>, raw: string | undefined) {
+  if (!raw) return
+  try {
+    set.add(new URL(raw).origin)
+  } catch {
+    // ignore malformed url
+  }
+}
+
 export function validateMutationOrigin(
   request: Request,
   options?: { appUrl?: string },
@@ -10,42 +19,14 @@ export function validateMutationOrigin(
   }
 
   const allowedOrigins = new Set<string>()
+  addOrigin(allowedOrigins, options?.appUrl)
+  addOrigin(allowedOrigins, process.env.APP_URL)
+  addOrigin(allowedOrigins, process.env.NEXT_PUBLIC_APP_URL)
+  // Netlify runtime/deploy origins
+  addOrigin(allowedOrigins, process.env.URL)
+  addOrigin(allowedOrigins, process.env.DEPLOY_PRIME_URL)
+  addOrigin(allowedOrigins, process.env.DEPLOY_URL)
 
-  if (options?.appUrl) {
-    try {
-      allowedOrigins.add(new URL(options.appUrl).origin)
-    } catch {
-      // ignore malformed custom url
-    }
-  }
-
-  const configuredAppUrl = process.env.APP_URL
-  if (configuredAppUrl) {
-    try {
-      allowedOrigins.add(new URL(configuredAppUrl).origin)
-    } catch {
-      // ignore
-    }
-  }
-
-  const nextPublicAppUrl = process.env.NEXT_PUBLIC_APP_URL
-  if (nextPublicAppUrl) {
-    try {
-      allowedOrigins.add(new URL(nextPublicAppUrl).origin)
-    } catch {
-      // ignore
-    }
-  }
-
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-    allowedOrigins.add(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
-  }
-
-  if (process.env.VERCEL_URL) {
-    allowedOrigins.add(`https://${process.env.VERCEL_URL}`)
-  }
-
-  // Production is not exclusive to Vercel: protect Firebase App Hosting origins too.
   const isProduction = process.env.NODE_ENV === "production"
   if (!isProduction) {
     allowedOrigins.add("http://localhost:3000")

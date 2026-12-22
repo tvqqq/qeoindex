@@ -7,7 +7,7 @@ export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 
 const NO_STORE_HEADERS = { "Cache-Control": "no-store, max-age=0", "X-Content-Type-Options": "nosniff" }
-const DEFAULT_PAGES = new Set(["board", "research", "signals", "scanner", "fa"])
+const DEFAULT_PAGES = new Set(["board", "insights"])
 const MAX_SETTINGS_BYTES = 16 * 1024
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {

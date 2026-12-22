@@ -17,7 +17,7 @@ import { getCachedIntraday5mSnapshot } from "@/modules/market/realtime/intraday-
 import { miniChartPointsForDisplay } from "@/modules/market/realtime/session-ui"
 import type { LiveStockQuote } from "@/components/live-market-stock"
 import type { IntradayPoint } from "@/modules/market/realtime/intraday-5m"
-import { getEodForeignRoom } from "@/modules/eod/shares"
+import { getEodForeignRoom } from "@/modules/market/board/shares"
 import { getVn30Membership } from "@/modules/market/board/vn30-membership"
 import { getPreviousSessionVolumes } from "@/modules/market/board/previous-session-volume"
 import { verifiedBoardSessionVolume } from "@/modules/market/board/industry-priceboard"

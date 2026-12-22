@@ -68,7 +68,7 @@ import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import type { InsightsDashboardData, InsightsModuleSummary, InsightsRatingRow, InsightsSectorSummary, KfspMetricValue } from "@/modules/research/insights/data"
+import type { InsightsDashboardData, InsightsRatingRow, InsightsSectorSummary, KfspMetricValue } from "@/modules/research/insights/data"
 import { getMetricSemantic } from "@/modules/research/insights/metric-semantics"
 import { calculateRatingModel, historyDelta, type RatingDimension, type RatingModelSnapshot } from "@/modules/research/insights/rating-model"
 import { cn } from "@/modules/shared/ui/cn"
@@ -77,13 +77,6 @@ import {
   KFSP_GROUPS,
   type KfspFieldDefinition,
 } from "@/supabase/functions/_shared/kfsp-catalog"
-
-const MODULE_ICONS = {
-  scanner: Radar,
-  signals: Zap,
-  fa: BarChart3,
-  research: BrainCircuit,
-} as const
 
 const DATE_FORMAT = new Intl.DateTimeFormat("vi-VN", {
   timeZone: "Asia/Ho_Chi_Minh",
@@ -236,30 +229,6 @@ function MetricLabel({
   )
 }
 
-function ModuleCard({ module }: { module: InsightsModuleSummary }) {
-  const Icon = MODULE_ICONS[module.key]
-  return (
-    <Card className="group border border-white/[0.07] bg-[#0b111c] py-0 ring-0 transition-colors hover:border-cyan-300/25">
-      <CardContent className="flex h-full flex-col p-4">
-        <div className="flex items-start justify-between gap-4">
-          <span className="flex size-9 items-center justify-center rounded-lg border border-cyan-300/15 bg-cyan-300/[0.06] text-cyan-300">
-            <Icon className="size-4" />
-          </span>
-          <Badge variant="outline" className="border-white/[0.07] bg-white/[0.02] text-[10px] text-slate-500">{module.status}</Badge>
-        </div>
-        <p className="mt-5 text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">{module.label}</p>
-        <p className="mt-1 font-mono text-2xl font-black tracking-tight text-white">{module.value}</p>
-        <div className="mt-3 flex h-5 items-end gap-1" aria-hidden="true">
-          {[35, 58, 44, 76, 62, 88, 72, 96].map((height, index) => <span key={index} className="flex-1 rounded-sm bg-cyan-300/15" style={{ height: `${height}%` }} />)}
-        </div>
-        <p className="mt-3 line-clamp-2 min-h-8 text-xs leading-4 text-slate-500">{module.detail}</p>
-        <Link href={module.href} prefetch={false} className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-slate-300 transition-colors group-hover:text-cyan-300">
-          Mở workspace <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
-        </Link>
-      </CardContent>
-    </Card>
-  )
-}
 
 type ScoreTone = "amber" | "violet" | "cyan" | "emerald"
 
@@ -982,18 +951,6 @@ function RatingDialog({ row, onOpenChange }: { row: InsightsRatingRow | null; on
                 )
               })}
             </nav>
-            <aside className="sticky right-0 shrink-0 border-l border-white/10 bg-[#080d19] pl-4" aria-label="Công cụ phân tích chuyên sâu">
-              <Link
-                href={`/insights/wyckoff?ticker=${row.ticker}&timeframe=1D`}
-                prefetch={false}
-                aria-label={`Phân tích chart Wyckoff ${row.ticker}`}
-                title="Phân tích chart Wyckoff"
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-cyan-400/35 bg-cyan-500/10 px-3 py-2 font-ticker text-xs font-bold text-cyan-300 transition-colors hover:border-cyan-400/60 hover:bg-cyan-500/20"
-              >
-                <BarChart3 className="size-3.5" />
-                <span>Phân tích Wyckoff</span>
-              </Link>
-            </aside>
           </div>
         </div>
 
@@ -1852,18 +1809,6 @@ export function InsightsDashboard({ data, initialTicker }: { data: InsightsDashb
 
         <section id="nghien-cuu" aria-labelledby="nghien-cuu-title" className="scroll-mt-32 pt-10">
           <div className="space-y-8">
-        <section>
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <div className="text-[10px] font-black uppercase tracking-[0.22em] text-cyan-300/80">Research workspace</div>
-              <h2 id="nghien-cuu-title" className="mt-1 text-xl font-bold text-white sm:text-2xl">Phân tích chuyên sâu</h2>
-              <p className="mt-1 text-xs text-slate-500">Đi tiếp từ tín hiệu thị trường vào scanner, signals, FA và research.</p>
-            </div>
-          </div>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {data.modules.map((module) => <ModuleCard key={module.key} module={module} />)}
-          </div>
-        </section>
           </div>
         </section>
       </main>
