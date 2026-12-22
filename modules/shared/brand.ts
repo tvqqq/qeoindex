@@ -4,5 +4,5 @@ export const BRAND = {
   domain: "qeoindex.qeoqeo.com",
   url: "https://qeoindex.qeoqeo.com",
   description:
-    "QeoIndex theo dõi thị trường chứng khoán Việt Nam realtime, kết hợp bảng điện, nghiên cứu, Wyckoff scanner và signal monitor để hỗ trợ quyết định đầu tư có kỷ luật.",
+    "QeoIndex theo dõi thị trường chứng khoán Việt Nam realtime với bảng điện trực tiếp, insights thị trường và thông tin chi tiết cổ phiếu.",
 } as const

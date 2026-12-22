@@ -30,16 +30,6 @@
   --tab-subtitle: "Technical Trading AI";
 }
 
-.cardRailScope :global(#rating-tab-wyckoff) {
-  --tab-index: "05";
-  --tab-subtitle: "Cấu trúc, cung cầu & phase";
-}
-
-.cardRailScope :global(#rating-tab-council) {
-  --tab-index: "06";
-  --tab-subtitle: "Luận điểm & phản biện AI";
-}
-
 .cardRailScope :global([id^="rating-tab-"]) {
   position: relative;
   display: grid !important;
