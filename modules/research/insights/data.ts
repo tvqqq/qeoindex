@@ -6,8 +6,6 @@ import { getCanonicalUniverse } from "@/modules/market/universe/index"
 import { fetchTradingViewIndexes, type MarketIndexQuote } from "@/modules/market/providers/tradingview/index"
 import { getMarketCloseInsightData, type MarketCloseDashboardData } from "@/modules/research/market-insight/data"
 import { fetchTopiMarketSentiment, type TopiMarketSentimentData } from "@/modules/research/market-insight/topi-sentiment"
-import { loadMarketAiConclusion, type MarketAiConclusionView } from "@/modules/research/market-insight/ai-conclusion-loader"
-import { getSupabaseServerClient } from "@/modules/shared/supabase/server"
 import type { RatingModelSnapshot } from "@/modules/research/insights/rating-model"
 import { KFSP_GROUPS, type KfspGroupKey } from "@/supabase/functions/_shared/kfsp-catalog"
 
@@ -79,7 +77,6 @@ export interface InsightsDashboardData {
   ratingMode: "supabase" | "unavailable"
   ratingMessage: string
   marketClose?: MarketCloseDashboardData | null
-  marketAiConclusion?: MarketAiConclusionView
   bubbleStocks: InsightsBubbleStock[]
   bubbleAsOfDate: string | null
 }
@@ -424,7 +421,6 @@ export async function getInsightsDashboardData(supabase: SupabaseClient): Promis
   const persistedMarketClose = settledValue(settled[2])
   const currentMarketSentiment = settledValue(settled[3])
   const marketClose = withCurrentMarketSentiment(persistedMarketClose, currentMarketSentiment)
-  const marketAiConclusion = await loadMarketAiConclusion(getSupabaseServerClient(), persistedMarketClose)
   const vnindex = indexes?.VNINDEX ?? null
   const ratings = ratingResult?.rows ?? []
   const bubbleStocks = ratingResult?.bubbleStocks ?? []
@@ -440,7 +436,6 @@ export async function getInsightsDashboardData(supabase: SupabaseClient): Promis
     ratingMode: unavailable ? "unavailable" : "supabase",
     ratingMessage: unavailable ? `${ratingResult?.message ?? "Rating backend chưa có dữ liệu."} Không hiển thị dữ liệu mẫu.` : ratingResult?.message ?? "Supabase rating",
     marketClose,
-    marketAiConclusion,
     bubbleStocks,
     bubbleAsOfDate,
   }

@@ -55,6 +55,21 @@ test("dense ticker links disable automatic viewport prefetch", () => {
   assert.match(stockRow, /prefetch=\{false\}/)
 })
 
+test("FloatingMarketStatus stays at bottom-left to clear Netlify badge and avoids expensive effects", () => {
+  const board = source("components/live-market-board.tsx")
+  const start = board.indexOf("const FloatingMarketStatus = memo(")
+  const end = board.indexOf("function extractInitialRefs(", start)
+  assert.ok(start >= 0 && end > start, "FloatingMarketStatus block must exist in components/live-market-board.tsx")
+  const block = board.slice(start, end)
+  assert.match(block, /fixed bottom-14 left-3/)
+  assert.match(block, /sm:bottom-3/)
+  assert.match(block, /items-start/)
+  assert.doesNotMatch(block, /bottom-3 right-3/)
+  assert.match(block, /data-screenshot-exclude="true"/)
+  assert.doesNotMatch(block, /backdrop-blur/)
+  assert.doesNotMatch(block, /transition-all/)
+})
+
 test("kept GitHub workflows contain Verify and DB Drift without retired EOD v4 workflow", () => {
   const verify = source(".github/workflows/security.yml")
   assert.match(verify, /pnpm test:current/)

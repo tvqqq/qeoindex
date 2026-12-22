@@ -146,19 +146,12 @@ test("KFSP distribution-day guidance replaces foreign flow without breaking equa
   assert.doesNotMatch(dashboard, /<PulseStat label="Khối ngoại"/)
 })
 
-test("market AI surface renders only succeeded conclusion content with an AI analysis icon", () => {
+test("market AI surface is completely removed from MarketCloseDashboard", () => {
   const dashboard = read("components/insights/market-close-dashboard.tsx")
 
-  assert.match(dashboard, /BrainCircuit/)
-  assert.match(dashboard, /marketAiConclusion\?\.status === "succeeded" &&/)
-  assert.match(dashboard, /data-market-ai-conclusion/)
-  assert.match(dashboard, /<BrainCircuit className="size-5"/)
-  assert.match(dashboard, /marketAiConclusion\.payload\?\.headline/)
-  assert.match(dashboard, /marketAiConclusion\.payload\?\.conclusion/)
-  assert.doesNotMatch(dashboard, /Tổng hợp định lượng/)
-  assert.doesNotMatch(dashboard, /Tóm lược định lượng, không phải AI/)
-  assert.doesNotMatch(dashboard, /Chưa có AI conclusion|Chưa có market AI conclusion/)
-  assert.doesNotMatch(dashboard, /evidenceHash|asOf \{formatTime\(marketAiConclusion/)
+  assert.doesNotMatch(dashboard, /BrainCircuit/)
+  assert.doesNotMatch(dashboard, /marketAiConclusion/)
+  assert.doesNotMatch(dashboard, /data-market-ai-conclusion/)
 })
 
 test("risk and valuation stay inside market intelligence while redundant history panels are removed", () => {
@@ -317,13 +310,12 @@ test("QEO-183 derives session deltas without mixing sentiment sources", async ()
   assert.equal(changes.foreignFlowReversal, "to_outflow")
 })
 
-test("QEO-183 renders What Changed Today after AI conclusion and before the overview row", () => {
+test("QEO-183 renders What Changed Today before the overview row", () => {
   const dashboard = read("components/insights/market-close-dashboard.tsx")
   const dataSource = read("modules/research/market-insight/data.ts")
-  const ai = dashboard.indexOf("data-market-ai-conclusion")
   const changes = dashboard.indexOf("data-market-session-changes")
   const overview = dashboard.indexOf("data-market-intelligence-overview-row")
-  assert.ok(changes > ai, "session changes must follow the AI conclusion area")
+  assert.ok(changes >= 0, "session changes must be rendered")
   assert.ok(changes < overview, "session changes must precede the snapshot overview row")
   assert.match(dashboard, /Thay đổi so với phiên trước/)
   for (const label of ["Tâm lý", "Rủi ro", "MA20", "MA50", "Thanh khoản", "Chế độ thị trường"]) {

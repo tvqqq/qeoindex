@@ -535,90 +535,6 @@ export type Database = {
         }
         Relationships: []
       }
-      market_ai_conclusions: {
-        Row: {
-          as_of: string
-          attempt_count: number
-          claim_token: string | null
-          claimed_at: string | null
-          completed_at: string | null
-          conclusion_payload: Json
-          created_at: string
-          error_code: string | null
-          estimated_cost_usd: number | null
-          evidence_hash: string
-          evidence_manifest: Json
-          id: string
-          input_tokens: number | null
-          lease_expires_at: string | null
-          model: string | null
-          model_started_at: string | null
-          output_tokens: number | null
-          policy_version: string
-          posture: string
-          prompt_version: string
-          schema_version: string
-          session_date: string
-          snapshot_id: string
-          status: string
-          updated_at: string
-        }
-        Insert: {
-          as_of: string
-          attempt_count?: number
-          claim_token?: string | null
-          claimed_at?: string | null
-          completed_at?: string | null
-          conclusion_payload?: Json
-          created_at?: string
-          error_code?: string | null
-          estimated_cost_usd?: number | null
-          evidence_hash: string
-          evidence_manifest?: Json
-          id?: string
-          input_tokens?: number | null
-          lease_expires_at?: string | null
-          model?: string | null
-          model_started_at?: string | null
-          output_tokens?: number | null
-          policy_version: string
-          posture: string
-          prompt_version: string
-          schema_version: string
-          session_date: string
-          snapshot_id: string
-          status: string
-          updated_at?: string
-        }
-        Update: {
-          as_of?: string
-          attempt_count?: number
-          claim_token?: string | null
-          claimed_at?: string | null
-          completed_at?: string | null
-          conclusion_payload?: Json
-          created_at?: string
-          error_code?: string | null
-          estimated_cost_usd?: number | null
-          evidence_hash?: string
-          evidence_manifest?: Json
-          id?: string
-          input_tokens?: number | null
-          lease_expires_at?: string | null
-          model?: string | null
-          model_started_at?: string | null
-          output_tokens?: number | null
-          policy_version?: string
-          posture?: string
-          prompt_version?: string
-          schema_version?: string
-          session_date?: string
-          snapshot_id?: string
-          status?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
       market_board_intraday_minutes: {
         Row: {
           buy_value: number | null
@@ -1825,48 +1741,6 @@ export type Database = {
         }
         Returns: Json
       }
-      claim_market_ai_conclusion: {
-        Args: {
-          p_as_of: string
-          p_evidence_hash: string
-          p_evidence_manifest: Json
-          p_policy_version: string
-          p_prompt_version: string
-          p_schema_version: string
-          p_session_date: string
-          p_snapshot_id: string
-        }
-        Returns: {
-          attempt_count: number
-          claim_token: string
-          id: string
-          status: string
-        }[]
-      }
-      complete_market_ai_conclusion: {
-        Args: {
-          p_claim_token: string
-          p_cost: number
-          p_error_code: string
-          p_id: string
-          p_input_tokens: number
-          p_manifest: Json
-          p_model: string
-          p_output_tokens: number
-          p_payload: Json
-          p_posture: string
-          p_status: string
-        }
-        Returns: boolean
-      }
-      dispatch_market_ai_conclusion: {
-        Args: { p_mode: string; p_session_date?: string }
-        Returns: number
-      }
-      mark_market_ai_completion_unknown: {
-        Args: { p_claim_token: string; p_error_code?: string; p_id: string }
-        Returns: boolean
-      }
       publish_kfsp_rating_snapshot: {
         Args: { p_minimum_rows?: number; p_sync_run_id: string }
         Returns: number
@@ -1968,14 +1842,6 @@ export type Database = {
       qeo_trigger_market_universe_monthly: { Args: never; Returns: number }
       qeo_verify_eod_scheduler_secret: {
         Args: { p_secret: string }
-        Returns: boolean
-      }
-      qeo_verify_market_ai_dispatch_secret: {
-        Args: { p_secret: string }
-        Returns: boolean
-      }
-      start_market_ai_conclusion_model: {
-        Args: { p_claim_token: string; p_id: string }
         Returns: boolean
       }
     }
