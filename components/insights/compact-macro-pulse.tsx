@@ -61,20 +61,20 @@ function MacroTile({
   return (
     <div
       className={cn(
-        "min-w-0 rounded-xl border border-white/[0.06] bg-[#07131d]/70 px-3 py-2.5",
-        muted && "opacity-70",
+        "min-w-0 rounded-xl border border-white/[0.08] bg-[#112031] px-3.5 py-3",
+        muted && "opacity-80",
       )}
       title={`${metric.source} · ${formatAsOf(metric.asOf)}${metric.message ? ` · ${metric.message}` : ""}`}
     >
-      <div className="flex items-start justify-between gap-2">
-        <span className="text-[11px] font-black text-slate-300">{label}</span>
-        <span className={cn("rounded-full border px-1.5 py-0.5 font-mono text-[9px] font-bold", freshnessClass(metric.freshness))}>
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs font-semibold text-slate-300">{label}</span>
+        <span className={cn("shrink-0 rounded-full border px-2 py-0.5 font-mono text-[11px] font-bold", freshnessClass(metric.freshness))}>
           {freshnessLabel(metric.freshness)}
         </span>
       </div>
-      <strong className="mt-1 block truncate font-mono text-sm font-black text-white">{primary}</strong>
-      <span className="mt-0.5 block truncate text-[10px] font-semibold text-slate-400">{secondary}</span>
-      <span className="mt-1 block truncate text-[9px] text-slate-500">{metric.source} · {formatAsOf(metric.asOf)}</span>
+      <strong className="mt-1.5 block truncate font-mono text-lg font-extrabold tabular-nums tracking-tight text-white sm:text-xl">{primary}</strong>
+      <span className="mt-1 block font-mono text-xs font-semibold leading-snug text-slate-300 tabular-nums">{secondary}</span>
+      <span className="mt-1.5 block truncate text-xs text-slate-400">{metric.source} · {formatAsOf(metric.asOf)}</span>
     </div>
   )
 }
@@ -107,24 +107,24 @@ export function CompactMacroPulse({ pulse }: { pulse?: CompactMacroPulseData | n
     : `${formatNumber(metrics.usdVnd.value, 0)} / ${formatNumber(metrics.usdVnd.secondaryValue, 0)}`
 
   return (
-    <div data-compact-macro-pulse className="mt-3 rounded-2xl border border-sky-400/15 bg-sky-400/[0.025] p-3.5 sm:p-4">
-      <div className="flex flex-wrap items-start justify-between gap-2">
+    <div data-compact-macro-pulse className="rounded-xl border border-white/[0.09] bg-[#0d1926] p-4 sm:p-5">
+      <div className="flex flex-wrap items-start justify-between gap-2.5">
         <div>
-          <p className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-sky-300">Compact macro pulse</p>
-          <h3 className="mt-0.5 text-sm font-bold text-white sm:text-base">FX · lãi suất · USD · dầu</h3>
-          <p className="mt-0.5 text-xs text-slate-400">{pulse?.message ?? "Macro context hiện chưa đầy đủ."}</p>
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-sky-300">Compact macro pulse</p>
+          <h3 className="mt-1 text-base font-bold tracking-tight text-white sm:text-[17px]">FX · lãi suất · USD · dầu</h3>
+          <p className="mt-0.5 text-xs text-slate-300">{pulse?.message ?? "Macro context hiện chưa đầy đủ."}</p>
         </div>
         <span className={cn(
-          "rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold",
+          "rounded-full border px-3 py-1 font-mono text-xs font-bold",
           pulse?.status === "ready"
-            ? "border-emerald-300/20 bg-emerald-300/[0.08] text-emerald-300"
-            : "border-amber-300/20 bg-amber-300/[0.08] text-amber-300",
+            ? "border-emerald-300/25 bg-emerald-300/10 text-emerald-300"
+            : "border-amber-300/25 bg-amber-300/10 text-amber-200",
         )}>
           {pulse?.status === "ready" ? "Ready" : "Degraded"}
         </span>
       </div>
 
-      <div className="mt-3 grid grid-cols-2 gap-2 xl:grid-cols-4">
+      <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
         <MacroTile
           label="USD/VND"
           metric={metrics.usdVnd}
@@ -151,7 +151,7 @@ export function CompactMacroPulse({ pulse }: { pulse?: CompactMacroPulseData | n
         />
       </div>
 
-      <p className="mt-2.5 text-[10px] leading-4 text-slate-500">
+      <p className="mt-3 text-xs leading-5 text-slate-400">
         TradingView timestamp là thời điểm hệ thống đọc snapshot; ngoài giờ giao dịch có thể phản ánh last close. Macro chỉ cung cấp context và không ghi đè tín hiệu price/volume nội địa.
       </p>
     </div>

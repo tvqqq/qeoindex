@@ -101,8 +101,8 @@ function SectorGlyph({ name, className }: { name: string; className?: string }) 
 function SectorLabel({ name, compact = false }: { name: string; compact?: boolean }) {
   return (
     <span className={cn(
-      "inline-flex max-w-full items-center gap-1.5 rounded-md border border-cyan-400/25 bg-cyan-400/10 px-1.5 py-0.5 font-sans font-bold text-cyan-300",
-      compact ? "text-[10px]" : "text-xs",
+      "inline-flex max-w-full items-center gap-1.5 rounded-md border border-cyan-400/25 bg-cyan-400/10 px-2 py-0.5 font-sans font-bold text-cyan-200",
+      compact ? "text-xs" : "text-xs sm:text-[13px]",
     )}>
       <SectorGlyph name={name} className={cn(compact ? "size-3" : "size-3.5", "shrink-0")} />
       <span className="truncate">{name}</span>
@@ -123,13 +123,13 @@ function SectorPanelHeading({
 }) {
   return (
     <div className="flex min-w-0 items-center gap-3.5">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-purple-400/25 bg-purple-500/10 text-purple-300 shadow-sm sm:size-10">
-        <Icon className="size-4 sm:size-5" />
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-purple-400/25 bg-purple-500/10 text-purple-300">
+        <Icon className="size-5" />
       </span>
       <div className="min-w-0">
-        <p className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-purple-400">{eyebrow}</p>
-        <h3 className="mt-0.5 text-base font-bold tracking-wide text-white sm:text-lg">{title}</h3>
-        {description ? <p className="mt-0.5 text-[11px] font-medium italic text-slate-400">{description}</p> : null}
+        <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-purple-300">{eyebrow}</p>
+        <h3 className="mt-0.5 text-xl font-bold tracking-tight text-white">{title}</h3>
+        {description ? <p className="mt-1 text-sm font-normal not-italic text-slate-300">{description}</p> : null}
       </div>
     </div>
   )
@@ -185,7 +185,7 @@ function RotationBadge({ value }: { value: string | null | undefined }) {
           : "border-white/10 bg-white/[0.03] text-slate-400"
 
   return (
-    <span className={cn("inline-flex min-w-20 items-center justify-center gap-1 rounded-md border px-1.5 py-0.5 font-sans text-[10px] font-bold", tone)}>
+    <span className={cn("inline-flex min-w-22 items-center justify-center gap-1 rounded-md border px-2 py-1 font-sans text-xs font-bold", tone)}>
       <Icon className="size-3.5" />
       {label}
     </span>
@@ -371,9 +371,9 @@ export function SectorMapPanel({
                 <Crown className="size-5" />
               </div>
               <div className="min-w-0">
-                <div className="text-[10px] font-mono font-black uppercase tracking-[0.2em] text-brand">Signal ranking & screener</div>
-                <h2 id="sector-modal-title" className="mt-0.5 text-xl font-bold text-white tracking-tight sm:text-2xl font-sans">Top cổ phiếu theo Điểm tổng hợp</h2>
-                <p className="mt-0.5 text-xs font-medium text-slate-400 italic">Điểm cao hỗ trợ so sánh, không phải lệnh mua.</p>
+                <div className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-brand">Signal ranking & screener</div>
+                <h2 id="sector-modal-title" className="mt-0.5 font-sans text-xl font-extrabold tracking-tight text-white sm:text-2xl">Top cổ phiếu theo Điểm tổng hợp</h2>
+                <p className="mt-0.5 text-sm font-normal not-italic text-slate-300">Điểm cao hỗ trợ so sánh, không phải lệnh mua.</p>
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-2">
@@ -429,12 +429,12 @@ export function SectorMapPanel({
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-white/[0.08] bg-[#07131d]/90 p-5 shadow-xl sm:p-6">
+      <section className="rounded-2xl border border-white/[0.09] bg-[#0a1420] p-5 shadow-[0_12px_36px_-24px_rgba(0,0,0,0.8)] sm:p-6">
         <SectorPanelHeading icon={Layers} eyebrow="TOP LEADING SECTORS" title="Ngành nghề nổi bật & Sức mạnh dòng tiền" />
 
         <div data-leading-sector-grid className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {topPodiumSectors.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-white/[0.08] bg-white/[0.02] px-4 py-6 text-center text-sm text-slate-400 sm:col-span-2 lg:col-span-3">KFSP chưa có dữ liệu Kết quả ngành hợp lệ cho snapshot này.</div>
+            <div className="rounded-xl border border-dashed border-white/10 bg-white/[0.02] px-4 py-6 text-center text-sm text-slate-300 sm:col-span-2 lg:col-span-3">KFSP chưa có dữ liệu Kết quả ngành hợp lệ cho snapshot này.</div>
           ) : null}
           {topPodiumSectors.map((sector, index) => {
             const medal = index === 0 ? "🥇" : index === 1 ? "🥈" : index === 2 ? "🥉" : `#${index + 1}`
@@ -444,41 +444,41 @@ export function SectorMapPanel({
             const breadthTotal = Math.max(1, sector.advances + sector.unchanged + sector.declines)
             const topStocks = getTopSectorStocks(ratings, sector.displayName)
             return (
-              <button key={sector.sectorKey} type="button" onClick={() => handleOpenSectorModal(sector.displayName, sector)} className="group relative flex min-h-[285px] flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b1b26]/90 p-4 text-left transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-0.5 hover:border-teal-400/60 hover:shadow-[0_14px_42px_-20px_rgba(45,212,191,.7)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400">
+              <button key={sector.sectorKey} type="button" onClick={() => handleOpenSectorModal(sector.displayName, sector)} className="group relative flex min-h-[305px] flex-col overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0f1c2b] p-5 text-left transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-0.5 hover:border-teal-400/60 hover:shadow-[0_14px_42px_-20px_rgba(45,212,191,.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex min-w-0 items-center gap-2 font-mono text-xs font-black uppercase text-slate-200"><span className="text-base">{medal}</span><span className="flex size-6 shrink-0 items-center justify-center rounded-md border border-cyan-400/20 bg-cyan-400/10"><SectorIcon className="size-3.5 text-cyan-400" /></span><span className="truncate">{sector.displayName}</span></div>
-                  {sector.rsScore != null ? <span className="shrink-0 rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] font-bold text-teal-300">RS {formatNumber(sector.rsScore, 2)}</span> : null}
+                  <div className="flex min-w-0 items-center gap-2 font-sans text-sm font-bold text-white"><span className="text-base">{medal}</span><span className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-cyan-400/20 bg-cyan-400/10"><SectorIcon className="size-4 text-cyan-300" /></span><span className="truncate">{sector.displayName}</span></div>
+                  {sector.rsScore != null ? <span className="shrink-0 rounded-md border border-teal-400/20 bg-teal-400/10 px-2 py-0.5 font-mono text-xs font-bold tabular-nums text-teal-200">RS {formatNumber(sector.rsScore, 2)}</span> : null}
                 </div>
-                <div className="my-3 text-center">
-                  <strong className={cn("font-mono text-2xl font-black tracking-tight sm:text-3xl", positive ? "text-emerald-400" : "text-rose-400")}>{formatSigned(changePct, 2, "%")}</strong>
-                  {sector.tradedValue != null && sector.tradedValue > 0 ? <p className="mt-0.5 font-mono text-xs text-slate-400">GTGD: <strong className="font-bold text-white">{formatNumber(sector.tradedValue, 0)}</strong> tỷ</p> : null}
+                <div className="my-3.5 text-center">
+                  <strong className={cn("font-mono text-3xl font-extrabold tabular-nums tracking-tight sm:text-4xl", positive ? "text-emerald-400" : "text-rose-400")}>{formatSigned(changePct, 2, "%")}</strong>
+                  {sector.tradedValue != null && sector.tradedValue > 0 ? <p className="mt-1 font-mono text-sm text-slate-300 tabular-nums">GTGD: <strong className="font-bold text-white">{formatNumber(sector.tradedValue, 0)}</strong> tỷ</p> : null}
                 </div>
-                <div className="mt-1 flex h-1.5 w-full overflow-hidden rounded-full bg-slate-800"><span className="h-full bg-emerald-400" style={{ width: `${sector.advances / breadthTotal * 100}%` }} /><span className="h-full bg-amber-400" style={{ width: `${sector.unchanged / breadthTotal * 100}%` }} /><span className="h-full bg-rose-500" style={{ width: `${sector.declines / breadthTotal * 100}%` }} /></div>
+                <div className="mt-1 flex h-2 w-full overflow-hidden rounded-full bg-slate-800/90"><span className="h-full bg-emerald-400" style={{ width: `${sector.advances / breadthTotal * 100}%` }} /><span className="h-full bg-amber-400" style={{ width: `${sector.unchanged / breadthTotal * 100}%` }} /><span className="h-full bg-rose-500" style={{ width: `${sector.declines / breadthTotal * 100}%` }} /></div>
 
-                <div data-sector-top-stocks className="mt-4 flex-1 border-t border-white/[0.07] pt-3">
-                  <div className="mb-2 flex items-center justify-between gap-3 font-mono text-[9px] font-black uppercase tracking-[0.12em] text-slate-500">
+                <div data-sector-top-stocks className="mt-4 flex-1 border-t border-white/[0.08] pt-3.5">
+                  <div className="mb-2.5 flex items-center justify-between gap-3 font-mono text-xs font-bold uppercase tracking-wider text-slate-300">
                     <span>Top cổ phiếu</span>
                     <span>Điểm tổng hợp</span>
                   </div>
                   {topStocks.length > 0 ? (
-                    <div className="space-y-1.5">
+                    <div className="space-y-2">
                       {topStocks.map((stock, stockIndex) => (
-                        <div key={stock.ticker} className="flex items-center gap-2 rounded-lg border border-transparent bg-white/[0.025] px-2 py-1.5 transition-colors group-hover:border-white/[0.04] group-hover:bg-white/[0.04]">
-                          <span className="w-4 shrink-0 text-center font-mono text-[10px] font-black text-slate-500">{stockIndex + 1}</span>
-                          <StockLogo symbol={stock.ticker} size={24} className="shrink-0 rounded-full" />
+                        <div key={stock.ticker} className="flex items-center gap-2.5 rounded-xl border border-transparent bg-white/[0.03] px-2.5 py-2 transition-colors group-hover:border-white/[0.06] group-hover:bg-white/[0.05]">
+                          <span className="w-4 shrink-0 text-center font-mono text-xs font-bold text-slate-400">{stockIndex + 1}</span>
+                          <StockLogo symbol={stock.ticker} size={26} className="shrink-0 rounded-full" />
                           <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-1.5">
-                              <strong className="font-mono text-xs font-black text-white">{stock.ticker}</strong>
-                              {stock.changePercent != null ? <span className={cn("font-mono text-[10px] font-bold", stock.changePercent >= 0 ? "text-emerald-400" : "text-rose-400")}>{formatSigned(stock.changePercent, 1, "%")}</span> : null}
+                            <div className="flex items-center gap-2">
+                              <strong className="font-mono text-sm font-extrabold text-white">{stock.ticker}</strong>
+                              {stock.changePercent != null ? <span className={cn("font-mono text-xs font-bold tabular-nums", stock.changePercent >= 0 ? "text-emerald-300" : "text-rose-300")}>{formatSigned(stock.changePercent, 1, "%")}</span> : null}
                             </div>
-                            <p className="truncate font-sans text-[10px] text-slate-500">{stock.companyName}</p>
+                            <p className="truncate font-sans text-xs text-slate-300/80">{stock.companyName}</p>
                           </div>
-                          <strong className="shrink-0 rounded-md border border-purple-400/20 bg-purple-400/10 px-1.5 py-0.5 font-mono text-[11px] font-black text-purple-200" aria-label={`Điểm tổng hợp ${formatNumber(stock.ratingScore, 1)}`}>{formatNumber(stock.ratingScore, 1)}</strong>
+                          <strong className="shrink-0 rounded-md border border-purple-400/25 bg-purple-400/10 px-2 py-1 font-mono text-xs font-extrabold tabular-nums text-purple-200" aria-label={`Điểm tổng hợp ${formatNumber(stock.ratingScore, 1)}`}>{formatNumber(stock.ratingScore, 1)}</strong>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <div className="rounded-lg border border-dashed border-white/[0.06] bg-white/[0.015] px-2 py-3 text-center font-sans text-[11px] text-slate-500">Chưa có dữ liệu điểm tổng hợp cho ngành này.</div>
+                    <div className="rounded-lg border border-dashed border-white/10 bg-white/[0.02] px-3 py-3.5 text-center font-sans text-xs text-slate-400">Chưa có dữ liệu điểm tổng hợp cho ngành này.</div>
                   )}
                 </div>
               </button>
@@ -486,39 +486,39 @@ export function SectorMapPanel({
           })}
         </div>
 
-        <div className="mt-6 space-y-3 font-sans text-xs leading-relaxed text-slate-300 sm:text-sm">
+        <div className="mt-6 space-y-3 font-sans text-sm leading-relaxed text-slate-200">
           <p>Trạng thái <strong className="font-bold text-white">Dẫn dắt</strong> do KFSP trả về hiện gồm <strong className="font-bold text-white">{leadingNames.length > 0 ? leadingNames.join(", ") : "chưa có trạng thái Dẫn dắt từ KFSP"}</strong>.</p>
-          <div className="flex items-start gap-2 pt-1"><Rocket className="mt-0.5 size-4 shrink-0 text-cyan-400" /><div><strong className="mb-1 block font-bold text-white">Chuyển động sức mạnh Ngành:</strong><p className="text-slate-300">Trạng thái <strong className="font-bold text-white">Phục hồi</strong> do KFSP trả về hiện gồm <strong className="font-bold text-white">{recoveringNames.length > 0 ? recoveringNames.join(", ") : "chưa có ngành Phục hồi trong snapshot"}</strong>.</p></div></div>
+          <div className="flex items-start gap-2 pt-1"><Rocket className="mt-0.5 size-4 shrink-0 text-cyan-400" /><div><strong className="mb-1 block font-bold text-white">Chuyển động sức mạnh Ngành:</strong><p className="text-slate-200">Trạng thái <strong className="font-bold text-white">Phục hồi</strong> do KFSP trả về hiện gồm <strong className="font-bold text-white">{recoveringNames.length > 0 ? recoveringNames.join(", ") : "chưa có ngành Phục hồi trong snapshot"}</strong>.</p></div></div>
         </div>
 
-        {quickPills.length > 0 ? <div className="mt-5 flex flex-wrap gap-2 border-t border-white/[0.06] pt-3">{quickPills.map((pill) => <button key={pill.ticker} type="button" onClick={() => onOpenStockDetail?.(pill.ticker)} className="flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#0c1d29] px-2.5 py-1 font-mono text-xs font-bold transition-colors hover:border-teal-400/40 hover:bg-[#122736]"><span className="text-slate-300">{pill.ticker}</span><span className={pill.change >= 0 ? "text-emerald-400" : "text-rose-400"}>{formatSigned(pill.change, 1, "%")}</span></button>)}</div> : null}
+        {quickPills.length > 0 ? <div className="mt-5 flex flex-wrap gap-2 border-t border-white/[0.08] pt-4">{quickPills.map((pill) => <button key={pill.ticker} type="button" onClick={() => onOpenStockDetail?.(pill.ticker)} className="flex items-center gap-2 rounded-lg border border-white/[0.09] bg-[#0f1c2b] px-3 py-1.5 font-mono text-xs font-bold tabular-nums transition-colors hover:border-teal-400/40 hover:bg-[#142639] sm:text-[13px]"><span className="text-slate-200">{pill.ticker}</span><span className={pill.change >= 0 ? "text-emerald-300" : "text-rose-300"}>{formatSigned(pill.change, 1, "%")}</span></button>)}</div> : null}
       </section>
 
-      <details data-sector-rotation-matrix className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07131d]/95 shadow-xl">
-        <summary data-sector-rotation-summary className="flex cursor-pointer list-none items-center justify-between gap-4 bg-[#050e16] px-4 py-3.5 outline-none marker:hidden focus-visible:ring-2 focus-visible:ring-purple-400/40 sm:px-5">
+      <details data-sector-rotation-matrix className="group overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0a1420] shadow-[0_12px_36px_-24px_rgba(0,0,0,0.8)]">
+        <summary data-sector-rotation-summary className="flex cursor-pointer list-none items-center justify-between gap-4 bg-[#08101a] px-5 py-4 outline-none marker:hidden focus-visible:ring-2 focus-visible:ring-purple-400/40 sm:px-6">
           <SectorPanelHeading icon={RefreshCw} eyebrow="SECTOR ROTATION MATRIX" title="Luân chuyển & Nỗ lực kết quả dòng tiền" description="Rê chuột vào cột Nỗ lực / Kết quả để xem chi tiết" />
-          <ChevronDown className="size-5 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180" />
+          <ChevronDown className="size-5 shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180" />
         </summary>
 
         <div className="overflow-x-auto border-t border-white/[0.08]">
           <table className="w-full min-w-[1050px] border-collapse text-sm">
-            <thead className="border-b border-white/[0.08] bg-[#050e16] font-sans text-xs font-bold text-slate-300"><tr><th className="sticky left-0 z-20 w-52 bg-[#050e16] px-4 py-3.5 text-left">Tên ngành</th><th className="w-36 px-3 py-3.5 text-center">Nỗ lực / Kết quả</th><th className="w-14 px-2 py-3.5 text-center">Xu hướng</th>{sessionDates.map((date) => <th key={date} className="px-2 py-3.5 text-center font-mono"><span>{date.slice(5)} ↑</span></th>)}<th className="w-10 px-2 py-3.5 text-center">MA10</th><th className="w-10 px-2 py-3.5 text-center">MA20</th><th className="w-10 px-2 py-3.5 text-center">MA50</th></tr></thead>
-            <tbody className="divide-y divide-white/[0.04]">
-              <tr className="bg-[#0b1c28]/80 font-mono font-bold text-white"><td className="sticky left-0 z-10 bg-[#0b1c28] px-4 py-2.5 uppercase text-teal-300"><div className="flex items-center gap-2"><span className="flex size-5 items-center justify-center rounded bg-teal-400/10"><LineChart className="size-3.5" /></span>VNINDEX</div></td><td className="px-3 py-2 text-center text-[10px] text-slate-400">— / {formatSigned(marketHistory.at(-1)?.vnindexChangePct, 2, "%")}</td><td className="px-2 py-2.5 text-center"><SectorMiniSparkline data={marketHistory.flatMap((item) => item.vnindexChangePct == null ? [] : [item.vnindexChangePct])} positive={(marketHistory.at(-1)?.vnindexChangePct ?? 0) >= 0} /></td>{sessionDates.map((date) => { const change = marketByDate.get(date)?.vnindexChangePct; return <td key={date} className={cn("px-2 py-2 text-center", (change ?? 0) >= 0 ? "text-emerald-400" : "text-rose-400")}>{formatSigned(change, 2, "%")}</td> })}<td className="px-2 py-2.5 text-center text-slate-500">—</td><td className="px-2 py-2.5 text-center text-slate-500">—</td><td className="px-2 py-2.5 text-center text-slate-500">—</td></tr>
-              <tr className="bg-[#091721]/80 font-mono text-[11px] text-slate-300"><td className="sticky left-0 z-10 bg-[#091721] px-4 py-2 text-slate-400"><div className="flex items-center gap-2"><span className="flex size-5 items-center justify-center rounded bg-cyan-400/10 text-cyan-300"><LineChart className="size-3.5" /></span>Thanh khoản VNINDEX</div></td><td className="px-3 py-2 text-center text-[10px] text-slate-400"><span title="Đơn vị nguồn chưa xác minh">GTGD: {formatNumber(marketHistory.at(-1)?.totalTradedValue, 2)}</span></td><td className="px-2 py-2" />{sessionDates.map((date) => { const point = marketByDate.get(date); return <td key={date} className={cn("px-2 py-2 text-center", (point?.vnindexChangePct ?? 0) >= 0 ? "text-emerald-400" : "text-rose-400")}>{point?.totalTradedValue != null ? formatNumber(point.totalTradedValue, 2) : "—"}</td> })}<td className="px-2 py-2 text-center text-slate-500">—</td><td className="px-2 py-2 text-center text-slate-500">—</td><td className="px-2 py-2 text-center text-slate-500">—</td></tr>
+            <thead className="border-b border-white/[0.08] bg-[#071019] font-sans text-xs font-bold text-slate-200"><tr><th className="sticky left-0 z-20 w-52 bg-[#071019] px-4 py-3.5 text-left">Tên ngành</th><th className="w-40 px-3 py-3.5 text-center">Nỗ lực / Kết quả</th><th className="w-14 px-2 py-3.5 text-center">Xu hướng</th>{sessionDates.map((date) => <th key={date} className="px-2 py-3.5 text-center font-mono"><span>{date.slice(5)} ↑</span></th>)}<th className="w-12 px-2 py-3.5 text-center">MA10</th><th className="w-12 px-2 py-3.5 text-center">MA20</th><th className="w-12 px-2 py-3.5 text-center">MA50</th></tr></thead>
+            <tbody className="divide-y divide-white/[0.05]">
+              <tr className="bg-[#0d1c2b] font-mono text-xs font-bold tabular-nums text-white sm:text-[13px]"><td className="sticky left-0 z-10 bg-[#0d1c2b] px-4 py-3 uppercase text-teal-300"><div className="flex items-center gap-2"><span className="flex size-5 items-center justify-center rounded bg-teal-400/10"><LineChart className="size-3.5" /></span>VNINDEX</div></td><td className="px-3 py-2.5 text-center text-xs text-slate-200">— / {formatSigned(marketHistory.at(-1)?.vnindexChangePct, 2, "%")}</td><td className="px-2 py-2.5 text-center"><SectorMiniSparkline data={marketHistory.flatMap((item) => item.vnindexChangePct == null ? [] : [item.vnindexChangePct])} positive={(marketHistory.at(-1)?.vnindexChangePct ?? 0) >= 0} /></td>{sessionDates.map((date) => { const change = marketByDate.get(date)?.vnindexChangePct; return <td key={date} className={cn("px-2 py-2.5 text-center", (change ?? 0) >= 0 ? "text-emerald-300" : "text-rose-300")}>{formatSigned(change, 2, "%")}</td> })}<td className="px-2 py-2.5 text-center text-slate-400">—</td><td className="px-2 py-2.5 text-center text-slate-400">—</td><td className="px-2 py-2.5 text-center text-slate-400">—</td></tr>
+              <tr className="bg-[#0b1825] font-mono text-xs tabular-nums text-slate-200 sm:text-[13px]"><td className="sticky left-0 z-10 bg-[#0b1825] px-4 py-2.5 text-slate-300"><div className="flex items-center gap-2"><span className="flex size-5 items-center justify-center rounded bg-cyan-400/10 text-cyan-300"><LineChart className="size-3.5" /></span>Thanh khoản VNINDEX</div></td><td className="px-3 py-2.5 text-center text-xs text-slate-200"><span title="Đơn vị nguồn chưa xác minh">GTGD: {formatNumber(marketHistory.at(-1)?.totalTradedValue, 2)}</span></td><td className="px-2 py-2.5" />{sessionDates.map((date) => { const point = marketByDate.get(date); return <td key={date} className={cn("px-2 py-2.5 text-center", (point?.vnindexChangePct ?? 0) >= 0 ? "text-emerald-300" : "text-rose-300")}>{point?.totalTradedValue != null ? formatNumber(point.totalTradedValue, 2) : "—"}</td> })}<td className="px-2 py-2.5 text-center text-slate-400">—</td><td className="px-2 py-2.5 text-center text-slate-400">—</td><td className="px-2 py-2.5 text-center text-slate-400">—</td></tr>
               {currentSectors.map((sector) => {
                 const sparkValues = sessionDates.flatMap((date) => { const item = historyMatrixMap.get(`${sector.sectorKey}:${date}`); return item?.closePrice == null ? [] : [item.closePrice] })
                 const metrics = getSectorEffortMetrics(sector)
                 const effortBarWidth = metrics.effortPct == null ? 0 : Math.min(100, Math.max(8, Math.abs(metrics.effortPct) * 0.5))
                 return (
                   <tr key={sector.sectorKey} onClick={() => handleOpenSectorModal(sector.displayName, sector)} className="group cursor-pointer transition-colors hover:bg-white/[0.04]">
-                    <td className="sticky left-0 z-10 bg-[#07131d] px-4 py-2.5 font-sans text-sm font-semibold text-white transition-colors group-hover:bg-[#0c1e2d]"><div className="flex items-center justify-between gap-2"><SectorLabel name={sector.displayName} /><ArrowRight className="size-3 shrink-0 text-slate-500 opacity-0 transition-opacity group-hover:opacity-100" /></div></td>
-                    <td className="px-3 py-2 text-center" onMouseEnter={(event) => { const rect = event.currentTarget.getBoundingClientRect(); setHoveredEffortSector(sector); setEffortTooltipPos({ x: rect.left + rect.width / 2, y: rect.top - 6 }) }} onMouseLeave={() => { setHoveredEffortSector(null); setEffortTooltipPos(null) }}>
-                      <div className="mx-auto flex w-28 flex-col gap-1" aria-label={`Nỗ lực ${formatSigned(metrics.effortPct, 2, "%")}; Kết quả ${formatSigned(metrics.resultPct, 2, "%")}`}><div className="flex items-center justify-between gap-1.5 text-xs"><span className="sr-only">Nỗ lực</span><div className="h-2 flex-1 overflow-hidden rounded-sm bg-slate-900"><span className={cn("block h-full rounded-sm", (metrics.effortPct ?? 0) >= 0 ? "bg-emerald-500" : "bg-rose-500")} style={{ width: `${effortBarWidth}%` }} /></div><span className={cn("w-11 shrink-0 text-right font-bold", (metrics.effortPct ?? 0) >= 0 ? "text-emerald-400" : "text-rose-400")}>{formatSigned(metrics.effortPct, 1, "%")}</span></div><div className="flex items-center justify-between gap-1.5 text-xs"><span className="text-slate-400">Kết quả:</span><span className={cn("font-bold", (metrics.resultPct ?? 0) >= 0 ? "text-emerald-300" : "text-rose-300")}>{formatSigned(metrics.resultPct, 2, "%")}</span></div></div>
+                    <td className="sticky left-0 z-10 bg-[#0a1420] px-4 py-3 font-sans text-sm font-semibold text-white transition-colors group-hover:bg-[#102031]"><div className="flex items-center justify-between gap-2"><SectorLabel name={sector.displayName} /><ArrowRight className="size-3.5 shrink-0 text-slate-400 opacity-0 transition-opacity group-hover:opacity-100" /></div></td>
+                    <td className="px-3 py-2.5 text-center" onMouseEnter={(event) => { const rect = event.currentTarget.getBoundingClientRect(); setHoveredEffortSector(sector); setEffortTooltipPos({ x: rect.left + rect.width / 2, y: rect.top - 6 }) }} onMouseLeave={() => { setHoveredEffortSector(null); setEffortTooltipPos(null) }}>
+                      <div className="mx-auto flex w-32 flex-col gap-1 tabular-nums" aria-label={`Nỗ lực ${formatSigned(metrics.effortPct, 2, "%")}; Kết quả ${formatSigned(metrics.resultPct, 2, "%")}`}><div className="flex items-center justify-between gap-1.5 text-xs"><span className="sr-only">Nỗ lực</span><div className="h-2 flex-1 overflow-hidden rounded-sm bg-slate-900"><span className={cn("block h-full rounded-sm", (metrics.effortPct ?? 0) >= 0 ? "bg-emerald-500" : "bg-rose-500")} style={{ width: `${effortBarWidth}%` }} /></div><span className={cn("w-12 shrink-0 text-right font-mono font-bold", (metrics.effortPct ?? 0) >= 0 ? "text-emerald-300" : "text-rose-300")}>{formatSigned(metrics.effortPct, 1, "%")}</span></div><div className="flex items-center justify-between gap-1.5 text-xs"><span className="text-slate-300">Kết quả:</span><span className={cn("font-mono font-bold", (metrics.resultPct ?? 0) >= 0 ? "text-emerald-300" : "text-rose-300")}>{formatSigned(metrics.resultPct, 2, "%")}</span></div></div>
                     </td>
                     <td className="px-2 py-2.5 text-center"><SectorMiniSparkline data={sparkValues} positive={(sector.averageChangePct ?? 0) >= 0} /></td>
-                    {sessionDates.map((date) => <td key={date} className="p-1 text-center"><RotationBadge value={historyMatrixMap.get(`${sector.sectorKey}:${date}`)?.rotationState ?? "unknown"} /></td>)}
-                    {[sector.ma10State, sector.ma20State, sector.ma50State].map((state, index) => <td key={index} className="px-2 py-2.5 text-center font-mono text-xs font-bold">{state === "up" ? <span className="text-emerald-400">▲</span> : state === "down" ? <span className="text-rose-400">▼</span> : <span className="text-slate-500">—</span>}</td>)}
+                    {sessionDates.map((date) => <td key={date} className="p-1.5 text-center"><RotationBadge value={historyMatrixMap.get(`${sector.sectorKey}:${date}`)?.rotationState ?? "unknown"} /></td>)}
+                    {[sector.ma10State, sector.ma20State, sector.ma50State].map((state, index) => <td key={index} className="px-2 py-2.5 text-center font-mono text-xs font-bold">{state === "up" ? <span className="text-emerald-400">▲</span> : state === "down" ? <span className="text-rose-400">▼</span> : <span className="text-slate-400">—</span>}</td>)}
                   </tr>
                 )
               })}
@@ -528,9 +528,9 @@ export function SectorMapPanel({
       </details>
 
       {hoveredEffortSector && effortTooltipPos ? (
-        <div className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full overflow-hidden rounded-xl border border-purple-500/50 bg-[#08151f] shadow-2xl" style={{ left: `${effortTooltipPos.x}px`, top: `${effortTooltipPos.y}px`, minWidth: "260px" }}>
-          <div className="bg-[#4c0d64] px-4 py-2 text-center"><strong className="font-mono text-xs font-black uppercase tracking-wider text-white">{hoveredEffortSector.displayName}</strong></div>
-          {(() => { const metrics = getSectorEffortMetrics(hoveredEffortSector); return <><div className="grid grid-cols-2 gap-3 bg-[#0d3420] p-3 font-mono text-xs"><div className="space-y-1"><strong className="mb-1 block text-white">Nỗ lực:</strong><p className="text-[11px] text-slate-200">Trước đó: <b>{formatNumber(metrics.prevVal, 2)} tỷ</b></p><p className="text-[11px] text-slate-200">Hiện tại: <b>{formatNumber(metrics.currVal, 2)} tỷ</b></p><p className="text-[11px] font-bold text-emerald-300">%Thay đổi: {formatSigned(metrics.effortPct, 2, "%")}</p><p className="text-[11px] text-slate-200">Thay đổi ròng: <b>{formatSigned(metrics.netChange, 2)} tỷ</b></p></div><div className="space-y-1"><strong className="mb-1 block text-white">Kết quả:</strong><p className="text-[11px] text-slate-200">%Thay đổi: <span className={cn("font-bold", (metrics.resultPct ?? 0) >= 0 ? "text-emerald-300" : "text-rose-300")}>{formatSigned(metrics.resultPct, 2, "%")}</span></p></div></div><div className="flex items-center justify-center gap-4 bg-white px-3 py-1.5 text-center font-mono text-xs font-bold text-slate-900"><span className="text-emerald-600">▲ {metrics.advances}</span><span className="text-amber-500">■ {metrics.unchanged}</span><span className="text-rose-600">▼ {metrics.declines}</span></div></> })()}
+        <div className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full overflow-hidden rounded-xl border border-white/15 bg-[#0a1420] shadow-2xl" style={{ left: `${effortTooltipPos.x}px`, top: `${effortTooltipPos.y}px`, minWidth: "280px" }}>
+          <div className="border-b border-white/10 bg-[#112031] px-4 py-2.5 text-center"><strong className="font-sans text-sm font-bold text-white">{hoveredEffortSector.displayName}</strong></div>
+          {(() => { const metrics = getSectorEffortMetrics(hoveredEffortSector); return <><div className="grid grid-cols-2 gap-3 p-3.5 font-mono text-xs tabular-nums"><div className="space-y-1.5"><strong className="mb-1 block text-slate-200">Nỗ lực:</strong><p className="text-slate-300">Trước đó: <b className="text-white">{formatNumber(metrics.prevVal, 2)} tỷ</b></p><p className="text-slate-300">Hiện tại: <b className="text-white">{formatNumber(metrics.currVal, 2)} tỷ</b></p><p className={cn("font-bold", (metrics.effortPct ?? 0) >= 0 ? "text-emerald-300" : "text-rose-300")}>%Thay đổi: {formatSigned(metrics.effortPct, 2, "%")}</p><p className="text-slate-300">Thay đổi ròng: <b className="text-white">{formatSigned(metrics.netChange, 2)} tỷ</b></p></div><div className="space-y-1.5"><strong className="mb-1 block text-slate-200">Kết quả:</strong><p className="text-slate-300">%Thay đổi: <span className={cn("font-bold", (metrics.resultPct ?? 0) >= 0 ? "text-emerald-300" : "text-rose-300")}>{formatSigned(metrics.resultPct, 2, "%")}</span></p></div></div><div className="flex items-center justify-center gap-5 border-t border-white/10 bg-[#0d1926] px-3 py-2 text-center font-mono text-xs font-bold tabular-nums"><span className="text-emerald-300">▲ {metrics.advances}</span><span className="text-amber-300">■ {metrics.unchanged}</span><span className="text-rose-300">▼ {metrics.declines}</span></div></> })()}
         </div>
       ) : null}
 

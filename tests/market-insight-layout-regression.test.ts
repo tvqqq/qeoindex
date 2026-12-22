@@ -192,9 +192,9 @@ test("gray supporting text in the refined market workspace is larger and higher 
 
   assert.match(dashboard, /PulseStat[\s\S]*text-xs font-medium text-slate-300/)
   assert.match(dashboard, /IndexTile[\s\S]*font-mono text-xs font-black text-slate-200/)
-  assert.match(dashboard, /text-\[10px\] text-slate-400/)
+  assert.match(dashboard, /text-xs\b[^\n]*text-slate-(?:300|400)/)
   assert.match(dashboard, /text-sm[^"\n]*text-slate-300/)
-  assert.doesNotMatch(dashboard, /text-\[8px\] text-slate-600/, "index metadata must no longer use tiny low-contrast gray text")
+  assert.doesNotMatch(dashboard, /text-\[(?:8|9|10)px\]/, "market dashboard must not use tiny sub-12px text")
 })
 
 test("sector rotation matrix is collapsed by default and reuses the same heading primitive", () => {

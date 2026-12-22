@@ -14,7 +14,7 @@ import type {
 } from "@/modules/research/market-insight/breadth-divergence"
 
 const GRID = "rgba(148,163,184,0.10)"
-const AXIS = "rgba(148,163,184,0.62)"
+const AXIS = "rgba(203,213,225,0.78)"
 const INDEX = "#5eead4"
 const BREADTH = "#fbbf24"
 
@@ -59,7 +59,7 @@ const badgeStyles: Record<BreadthDivergenceState, { label: string; className: st
 export function BreadthDivergenceBadge({ state }: { state: BreadthDivergenceState }) {
   const badge = badgeStyles[state]
   return (
-    <span className={`inline-flex whitespace-nowrap rounded-full border px-2.5 py-1 font-mono text-[10px] font-black uppercase tracking-wide ${badge.className}`}>
+    <span className={`inline-flex whitespace-nowrap rounded-full border px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wide ${badge.className}`}>
       {badge.label}
     </span>
   )
@@ -80,8 +80,8 @@ export function MaBreadthChart({
   ]
 
   return (
-    <div className="space-y-2.5">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 font-mono text-[10px] font-bold text-slate-400">
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 font-mono text-xs font-bold text-slate-300 tabular-nums">
         <span>10 phiên</span>
         <span className="text-teal-300">VNINDEX {formatSigned(context.vnindexChangePct, "%")}</span>
         <span className="text-amber-300">MA50 {formatSigned(context.ma50ChangePp, "pp")}</span>
@@ -89,18 +89,18 @@ export function MaBreadthChart({
       </div>
 
       {context.pairedSessions < 8 ? (
-        <div className="flex h-[150px] items-center justify-center rounded-xl border border-dashed border-white/[0.08] px-4 text-center text-xs text-slate-500">
+        <div className="flex h-[150px] items-center justify-center rounded-xl border border-dashed border-white/10 px-4 text-center text-xs text-slate-400">
           Cần ít nhất 8 phiên có đồng thời VNINDEX và độ rộng MA50 để xác định phân kỳ.
         </div>
       ) : (
         <ChartContainer config={breadthTrendConfig} className="h-[150px] w-full" initialDimension={{ width: 420, height: 150 }}>
-          <ComposedChart accessibilityLayer data={context.points} margin={{ top: 4, right: 4, left: -18, bottom: 0 }}>
+          <ComposedChart accessibilityLayer data={context.points} margin={{ top: 4, right: 6, left: 6, bottom: 0 }}>
             <CartesianGrid vertical={false} stroke={GRID} strokeDasharray="3 6" />
             <XAxis
               dataKey="sessionDate"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: AXIS, fontSize: 9 }}
+              tick={{ fill: AXIS, fontSize: 11 }}
               tickFormatter={shortDate}
               minTickGap={20}
             />
@@ -109,8 +109,8 @@ export function MaBreadthChart({
               domain={["dataMin - 8", "dataMax + 8"]}
               axisLine={false}
               tickLine={false}
-              tick={{ fill: AXIS, fontSize: 9 }}
-              width={42}
+              tick={{ fill: AXIS, fontSize: 11 }}
+              width={56}
             />
             <YAxis
               yAxisId="breadth"
@@ -118,9 +118,9 @@ export function MaBreadthChart({
               domain={[0, 100]}
               axisLine={false}
               tickLine={false}
-              tick={{ fill: AXIS, fontSize: 9 }}
+              tick={{ fill: AXIS, fontSize: 11 }}
               tickFormatter={(value) => `${value}%`}
-              width={34}
+              width={38}
             />
             <ChartTooltip
               cursor={{ stroke: "rgba(148,163,184,0.25)", strokeDasharray: "3 3" }}
@@ -128,11 +128,11 @@ export function MaBreadthChart({
                 const point = payload?.[0]?.payload as BreadthDivergenceContext["points"][number] | undefined
                 if (!active || !point) return null
                 return (
-                  <div className="min-w-36 rounded-lg border border-white/15 bg-[#08131e] p-2 font-mono text-[10px] shadow-xl">
-                    <p className="mb-1 font-bold text-slate-300">{point.sessionDate}</p>
+                  <div className="min-w-40 rounded-lg border border-white/15 bg-[#08131e] p-2.5 font-mono text-xs tabular-nums shadow-xl">
+                    <p className="mb-1 font-bold text-slate-200">{point.sessionDate}</p>
                     <p className="text-teal-300">VNINDEX: {point.vnindexClose?.toFixed(2) ?? "—"}</p>
                     <p className="text-amber-300">MA50: {point.aboveMa50Pct != null ? `${point.aboveMa50Pct.toFixed(1)}%` : "—"}</p>
-                    <p className="text-slate-300">MA20: {point.aboveMa20Pct != null ? `${point.aboveMa20Pct.toFixed(1)}%` : "—"}</p>
+                    <p className="text-slate-200">MA20: {point.aboveMa20Pct != null ? `${point.aboveMa20Pct.toFixed(1)}%` : "—"}</p>
                   </div>
                 )
               }}
@@ -161,11 +161,11 @@ export function MaBreadthChart({
         </ChartContainer>
       )}
 
-      <div className="grid grid-cols-4 gap-1.5" aria-label="Độ rộng thị trường hiện tại">
+      <div className="grid grid-cols-4 gap-2" aria-label="Độ rộng thị trường hiện tại">
         {snapshots.map((item) => (
-          <div key={item.name} className="rounded-lg border border-white/[0.07] bg-white/[0.025] px-1.5 py-1.5 text-center">
-            <p className="font-mono text-[9px] font-black text-slate-500">{item.name}</p>
-            <p className="mt-0.5 font-mono text-xs font-black text-slate-200">
+          <div key={item.name} className="rounded-lg border border-white/[0.08] bg-[#112031] px-2.5 py-2.5 text-center">
+            <p className="font-mono text-xs font-bold text-slate-300">{item.name}</p>
+            <p className="mt-1 font-mono text-base font-extrabold tabular-nums text-white">
               {item.value != null && Number.isFinite(item.value) ? `${item.value.toFixed(1)}%` : "—"}
             </p>
           </div>
