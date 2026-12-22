@@ -149,7 +149,8 @@ test("derived metrics identify exact formula ownership", () => {
   assert.ok(composite?.provenanceNote.includes("supabase/functions/kfsp-rating-sync/index.ts"))
 
   const regime = getMetricSemantic("vnindex_regime")
-  assert.ok(regime?.provenanceNote.includes("modules/ai-council/market.ts"))
+  assert.ok(regime?.provenanceNote.includes("SMA20"))
+  assert.ok(!regime?.provenanceNote.includes("modules/ai-council/"))
 })
 
 test("buildAiMetricDictionary compacts and deduplicates entries", () => {

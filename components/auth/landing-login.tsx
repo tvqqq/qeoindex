@@ -1,14 +1,14 @@
 "use client"
 
 import { type FormEvent, useState } from "react"
-import { ArrowRight, ArrowUpRight, Eye, EyeOff, LineChart, Radar, RadioTower } from "lucide-react"
+import { ArrowRight, ArrowUpRight, Eye, EyeOff, LineChart, Radar, Sparkles } from "lucide-react"
 import { BRAND } from "@/modules/shared/brand"
 import { getSupabaseBrowserClient, isSupabaseConfigured } from "@/modules/shared/supabase/client"
 
 const FEATURES = [
   { label: "Bảng điện realtime", icon: LineChart },
-  { label: "Wyckoff Insights", icon: Radar },
-  { label: "Signal Monitor", icon: RadioTower },
+  { label: "Insights thị trường", icon: Radar },
+  { label: "Qeo Rating & TTAI", icon: Sparkles },
 ] as const
 
 function friendlyAuthError(message: string) {
@@ -190,7 +190,7 @@ export function LandingLogin() {
               </h1>
 
               <p className="relative mt-6 max-w-xl font-ticker text-[15px] font-medium leading-7 text-slate-400 sm:text-base">
-                Một workspace gọn cho bảng điện realtime, Wyckoff insights và tín hiệu liên thị trường.
+                Một workspace gọn cho bảng điện realtime, insights thị trường và thông tin chi tiết cổ phiếu.
               </p>
 
               <div className="relative mt-7 flex flex-wrap gap-2.5">

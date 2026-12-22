@@ -991,7 +991,7 @@ export const INSIGHTS_METRIC_SEMANTICS: readonly InsightMetricSemantic[] = [
       interpretationRules: ["Serves as broad-market reference baseline for relative strength comparisons."],
       forbiddenInferences: ["Do not cite external intraday price levels not included in the evidence packet."],
     },
-    provenanceNote: "Market feed quote tại modules/ai-council/market.ts.",
+    provenanceNote: "Market feed quote từ dữ liệu đóng cửa VNIndex trên Supabase.",
   },
   {
     key: "vnindex_sma20",
@@ -1018,7 +1018,7 @@ export const INSIGHTS_METRIC_SEMANTICS: readonly InsightMetricSemantic[] = [
         "Close > SMA20 alone does not prove unconditional risk-on or guarantee breakout success.",
       ],
     },
-    provenanceNote: "Market benchmark derivation tại modules/ai-council/market.ts.",
+    provenanceNote: "Market benchmark derivation từ dữ liệu đóng cửa VNIndex.",
   },
   {
     key: "vnindex_return_20d_pct",
@@ -1043,7 +1043,7 @@ export const INSIGHTS_METRIC_SEMANTICS: readonly InsightMetricSemantic[] = [
       ],
       forbiddenInferences: ["Do not extrapolate trailing 20-session return as guaranteed future trajectory."],
     },
-    provenanceNote: "Market benchmark derivation tại modules/ai-council/market.ts.",
+    provenanceNote: "Market benchmark derivation từ dữ liệu đóng cửa VNIndex.",
   },
   {
     key: "vnindex_regime",
@@ -1071,7 +1071,7 @@ export const INSIGHTS_METRIC_SEMANTICS: readonly InsightMetricSemantic[] = [
         "Do not override deterministic risk gate based solely on favorable regime.",
       ],
     },
-    provenanceNote: "Derived per modules/ai-council/market.ts.",
+    provenanceNote: "Derived từ vị thế VNIndex so với SMA20 và return 20D.",
   },
   {
     key: "ma_breadth",
