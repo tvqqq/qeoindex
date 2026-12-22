@@ -18,6 +18,7 @@ begin
     'qeoindex-eod-pipeline-1515-ict',
     'qeoindex-chart-intraday-maintenance-1450-ict',
     'qeoindex-chart-archive-catchup-1645-ict',
+    'qeoindex-chart-universe-bootstrap-retry',
     'research-reports-daily-0705-ict',
     'kfsp-rating-daily-7am-ict',
     'kfsp-rating-daily-1505-ict',
@@ -44,6 +45,34 @@ $$;
 alter table if exists public.stock_orderbook_snapshots
   add column if not exists previous_session_volume bigint,
   add column if not exists previous_session_date date;
+
+-- Backfill prior-session volume/date from market_ohlcv_history before dropping it
+do $$
+begin
+  if to_regclass('public.stock_orderbook_snapshots') is not null
+     and to_regclass('public.market_ohlcv_history') is not null then
+    update public.stock_orderbook_snapshots s
+    set
+      previous_session_volume = prev.volume::bigint,
+      previous_session_date = prev.session_date
+    from (
+      select distinct on (s2.symbol)
+        s2.symbol,
+        h.volume,
+        (h.bar_time at time zone 'Asia/Ho_Chi_Minh')::date as session_date
+      from public.stock_orderbook_snapshots s2
+      join public.market_ohlcv_history h
+        on upper(h.ticker) = upper(s2.symbol)
+       and h.timeframe = '1D'
+       and h.volume > 0
+       and (h.bar_time at time zone 'Asia/Ho_Chi_Minh')::date < s2.session_date
+      order by s2.symbol, h.bar_time desc
+    ) prev
+    where s.symbol = prev.symbol
+      and (s.previous_session_volume is null or s.previous_session_date is null);
+  end if;
+end
+$$;
 
 -- ============================================================================
 -- 3. Drop retired triggers on kept tables (must precede function/table drops)
@@ -148,12 +177,14 @@ drop table if exists public.wyckoff_build_artifacts;
 drop table if exists public.wyckoff_analysis_snapshots;
 drop table if exists public.wyckoff_scan_runs;
 
--- Chart / OHLCV / Corporate Actions / Price Adjustments (13)
+-- Chart / OHLCV / Corporate Actions / Price Adjustments (15)
 drop table if exists public.chart_daily_history_state;
 drop table if exists public.chart_universe_bootstrap_tickers;
 drop table if exists public.chart_universe_bootstrap_transitions;
 drop table if exists public.corporate_actions;
 drop table if exists public.corporate_action_source_evidence;
+drop table if exists public.market_adjusted_daily_rollout;
+drop table if exists public.market_ohlcv_adjusted_daily;
 drop table if exists public.market_price_adjustment_factors;
 drop table if exists public.market_adjustment_factor_runs;
 drop table if exists public.market_ohlcv_daily_quarantine;
