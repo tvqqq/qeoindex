@@ -65,11 +65,11 @@ function getDistributionDayGuidance(value: number | null | undefined): { message
   return { message: "Ưu tiên phòng thủ", tone: "down" }
 }
 
-const surface = "insights-glass-panel border-white/[0.09] bg-[#0a1820]/90 shadow-[0_20px_60px_-48px_rgba(45,212,191,0.55)]"
+const surface = "rounded-2xl border border-white/[0.09] bg-[#0a1420] shadow-[0_12px_36px_-24px_rgba(0,0,0,0.8)]"
 
 export function MarketCloseDashboard({ data, ratings = [], bubbleStocks = [], bubbleAsOfDate = null, onOpenStockDetail }: MarketCloseDashboardProps) {
   if (!data) return (
-    <Card className={cn(surface, "py-12 text-center")}><CardContent className="space-y-3"><Activity className="mx-auto size-10 text-slate-500" /><CardTitle className="font-bold text-white font-sans">Chưa có dữ liệu phiên đóng cửa</CardTitle><CardDescription className="text-sm italic text-slate-300">Snapshot sau phiên được cập nhật tự động sau 15:15 vào ngày giao dịch.</CardDescription></CardContent></Card>
+    <Card className={cn(surface, "py-12 text-center")}><CardContent className="space-y-3"><Activity className="mx-auto size-10 text-slate-400" /><CardTitle className="font-sans text-xl font-bold text-white">Chưa có dữ liệu phiên đóng cửa</CardTitle><CardDescription className="text-sm not-italic text-slate-300">Snapshot sau phiên được cập nhật tự động sau 15:15 vào ngày giao dịch.</CardDescription></CardContent></Card>
   )
 
   const { sectors, sectorHistory = [], history } = data
@@ -81,7 +81,7 @@ export function MarketCloseDashboard({ data, ratings = [], bubbleStocks = [], bu
         #top-stocks-title {
           font-size: 1.25rem;
           line-height: 1.75rem;
-          font-weight: 700;
+          font-weight: 800;
           letter-spacing: -0.025em;
           font-family: var(--font-sans);
         }
@@ -89,8 +89,9 @@ export function MarketCloseDashboard({ data, ratings = [], bubbleStocks = [], bu
         [data-market-sector-workspace] p.font-mono + h3 + p,
         #top-stocks-title + p {
           color: #cbd5e1;
-          font-size: 0.8125rem;
-          line-height: 1.25rem;
+          font-size: 0.875rem;
+          line-height: 1.375rem;
+          font-style: normal;
         }
 
         [data-market-sector-workspace] .text-slate-400,
@@ -117,23 +118,23 @@ export function MarketCloseDashboard({ data, ratings = [], bubbleStocks = [], bu
       {/* 1. Market Bubbles Section (canonical Top Stocks universe, tối đa 200 mã) */}
       <section aria-labelledby="market-overview-title" aria-label="Top Stocks canonical" className="space-y-3">
         <Card className={cn(surface, "overflow-hidden py-0")}>
-          <CardHeader className="flex flex-row items-center border-b border-white/[0.07] bg-black/10 px-4 py-3.5 sm:px-5">
+          <CardHeader className="flex flex-row items-center border-b border-white/[0.08] bg-[#08101a] px-5 py-4 sm:px-6">
             <div className="flex items-center gap-3.5">
-              <span className="flex size-9 sm:size-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/[0.08] text-cyan-300 shadow-sm">
-                <CircleDot className="size-4 sm:size-5" />
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-300">
+                <CircleDot className="size-5" />
               </span>
               <div className="min-w-0">
-                <p className="font-mono text-[10px] font-black uppercase tracking-[0.22em] text-teal-300">
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-teal-300">
                   Market bubbles
                 </p>
-                <h2 id="market-overview-title" className="mt-0.5 text-base sm:text-lg font-bold tracking-tight text-white font-sans">
+                <h2 id="market-overview-title" className="mt-0.5 font-sans text-xl font-extrabold tracking-tight text-white sm:text-2xl">
                   Bubbles · Bản đồ giao dịch thị trường
                 </h2>
               </div>
             </div>
           </CardHeader>
-          <CardContent className="p-4 sm:p-5 min-h-[650px]">
-            <div data-market-index-strip className="mb-4 grid grid-cols-2 gap-2 xl:grid-cols-4">
+          <CardContent className="min-h-[650px] p-5 sm:p-6">
+            <div data-market-index-strip className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {data.indexes.map((item) => <IndexTile key={item.indexCode} item={item} />)}
             </div>
             <MarketBubbles
@@ -202,36 +203,36 @@ function MarketIntelligencePanel({ data }: { data: MarketCloseDashboardWithConte
   return (
     <section aria-labelledby="market-intelligence-title" data-market-intelligence-panel>
       <Card className={cn(surface, "overflow-hidden py-0")}>
-        <div className="flex items-center border-b border-white/[0.07] bg-black/10 px-4 py-3.5 sm:px-5">
-          <div className="flex items-center gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-400/[0.08] text-emerald-300 shadow-sm">
-              <Activity className="size-4 sm:size-5" />
+        <div className="flex items-center border-b border-white/[0.08] bg-[#08101a] px-5 py-4 sm:px-6">
+          <div className="flex items-center gap-3.5">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-400/10 text-emerald-300">
+              <Activity className="size-5" />
             </span>
             <div>
-              <span id="market-intelligence-title" className="block text-base font-bold tracking-wide text-white font-sans">
+              <span id="market-intelligence-title" className="block font-sans text-xl font-extrabold tracking-tight text-white sm:text-2xl">
                 Nhịp đập thị trường & Sức khoẻ thị trường
               </span>
-              <span className="text-sm font-medium italic text-slate-300 font-sans">
-                Chỉ báo sức khỏe & bối cảnh thị trường
+              <span className="mt-0.5 block font-sans text-sm not-italic leading-relaxed text-slate-300">
+                Chỉ báo sức khỏe, định giá, thanh khoản & bối cảnh thị trường
               </span>
             </div>
           </div>
         </div>
-        <CardContent className="p-5 sm:p-6">
+        <CardContent className="space-y-4 p-5 sm:p-6">
           <div data-market-session-changes><MarketSessionChangesStrip changes={sessionChanges} liquidityContext={liquidityContext} /></div>
           <Vn30FuturesBasisPulse pulse={data.futuresBasisPulse ?? null} />
           <CompactMacroPulse pulse={data.macroPulse ?? null} />
 
-          <div data-market-intelligence-overview-row className="mt-4 grid gap-4 xl:grid-cols-3 xl:items-stretch">
-            <div data-market-summary-column className="flex h-full items-center rounded-2xl border border-white/[0.08] bg-[#07131d]/90 p-4 shadow-xl sm:p-5">
-              <div className="flex w-full items-center gap-3">
-                <div className="flex size-20 shrink-0 items-center justify-center rounded-full border border-amber-300/20 bg-amber-300/[0.06] sm:size-24">
-                  <strong className="px-2 text-center text-xs font-black uppercase text-amber-300 font-sans sm:text-sm">{marketRegime || "Không suy diễn"}</strong>
+          <div data-market-intelligence-overview-row className="grid gap-4 pt-1 xl:grid-cols-3 xl:items-stretch">
+            <div data-market-summary-column className="flex h-full items-center rounded-2xl border border-white/[0.09] bg-[#0d1926] p-4 sm:p-5">
+              <div className="flex w-full flex-col gap-4 sm:flex-row sm:items-center">
+                <div className="flex size-24 shrink-0 items-center justify-center self-center rounded-full border-2 border-amber-300/25 bg-amber-300/[0.07] sm:size-26">
+                  <strong className="px-2 text-center font-sans text-xs font-black uppercase leading-tight text-amber-300 sm:text-sm">{marketRegime || "Chưa xác định"}</strong>
                 </div>
-                <div data-market-summary-stats className="grid min-w-0 flex-1 auto-rows-fr grid-cols-2 gap-2">
-                  <PulseStat label="Tâm lý" value={`${formatNumber(dailySummary.sentimentScore, 0)} · ${dailySummary.sentimentLabel || "—"}`} />
-                  <PulseStat label="Rủi ro" value={formatNumber(dailySummary.riskScore, 2)} tone={(dailySummary.riskScore ?? 0) >= 0.7 ? "down" : "up"} />
-                  <PulseStat label="Ngày phân phối" value={`${dailySummary.distributionCount ?? "—"} ngày`} tone={distributionGuidance.tone} />
+                <div data-market-summary-stats className="grid min-w-0 flex-1 auto-rows-fr grid-cols-2 gap-2.5">
+                  <PulseStat label="Tâm lý" value={`${formatNumber(dailySummary.sentimentScore, 0)} · ${dailySummary.sentimentLabel || "—"}`} numeric />
+                  <PulseStat label="Rủi ro" value={formatNumber(dailySummary.riskScore, 2)} tone={(dailySummary.riskScore ?? 0) >= 0.7 ? "down" : "up"} numeric />
+                  <PulseStat label="Ngày phân phối" value={`${dailySummary.distributionCount ?? "—"} ngày`} tone={distributionGuidance.tone} numeric />
                   <PulseStat label="Hành động" value={distributionGuidance.message} tone={distributionGuidance.tone} />
                 </div>
               </div>
@@ -246,19 +247,19 @@ function MarketIntelligencePanel({ data }: { data: MarketCloseDashboardWithConte
             </div>
           </div>
 
-          <div data-market-health-embedded className="mt-5 border-t border-white/[0.07] pt-5">
+          <div data-market-health-embedded className="border-t border-white/[0.08] pt-5">
             <MarketHealthView data={data} history={history} />
             <DistributionDayTimeline context={distributionTimeline}/>
           </div>
 
-          <div data-vnindex-contributors aria-label="Đóng góp VNINDEX · Top 5 / Top 10" className="mt-5">
+          <div data-vnindex-contributors aria-label="Đóng góp VNINDEX · Top 5 / Top 10" className="pt-1">
             <ChartPanel
               icon={BarChart3}
               title="Đóng góp VNINDEX"
               description="Ước tính từ vốn hóa & biến động giá KFSP · top mã kéo tăng/giảm"
               actions={<VnindexContributionBadge context={vnindexContributors} />}
             >
-              <div className="grid gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(320px,0.65fr)]">
+              <div className="grid gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(340px,0.65fr)]">
                 <div className="min-w-0">
                   <IndexImpactChart leaders={[...vnindexContributors.pullers.slice(0, 5), ...vnindexContributors.draggers.slice(0, 5)]} />
                 </div>
@@ -270,10 +271,10 @@ function MarketIntelligencePanel({ data }: { data: MarketCloseDashboardWithConte
             </ChartPanel>
           </div>
 
-          <div id="market-charts-title" className="mt-5">
+          <div id="market-charts-title" className="pt-1">
             <h3 className="sr-only">Nội lực thị trường & Phân tích chuyên sâu</h3>
           </div>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 2xl:grid-cols-4" data-market-close-chart-grid>
+          <div className="grid gap-4 lg:grid-cols-2" data-market-close-chart-grid>
             <ChartPanel icon={LineChart} title="Hiệu suất chỉ số" description="Biến động và giá trị giao dịch"><IndexPerformanceChart indexes={indexes} /></ChartPanel>
             <ChartPanel icon={BarChart3} title="Độ rộng thị trường" description="Mã tăng, đứng giá và giảm"><IndexBreadthChart indexes={indexes} /></ChartPanel>
             <ChartPanel
@@ -301,23 +302,23 @@ function MarketSessionChangesStrip({ changes, liquidityContext }: { changes: Mar
       : null
 
   return (
-    <div className="mt-4 rounded-2xl border border-cyan-400/15 bg-cyan-400/[0.035] p-3.5 sm:p-4">
-      <div className="flex flex-wrap items-start justify-between gap-2">
+    <div className="rounded-xl border border-white/[0.09] bg-[#0d1926] p-4 sm:p-5">
+      <div className="flex flex-wrap items-start justify-between gap-2.5">
         <div>
-          <p className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-cyan-300">Session change</p>
-          <h3 className="mt-0.5 text-sm font-bold text-white sm:text-base">Thay đổi so với phiên trước</h3>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-cyan-300">Session change</p>
+          <h3 className="mt-1 text-base font-bold tracking-tight text-white sm:text-[17px]">Thay đổi so với phiên trước</h3>
+          <p className="mt-0.5 text-xs text-slate-300">
             {changes.previousSessionDate ? `So với snapshot ${changes.previousSessionDate}` : "Chưa đủ dữ liệu phiên trước"}
           </p>
         </div>
         {reversalLabel ? (
-          <span className="rounded-full border border-amber-300/20 bg-amber-300/[0.08] px-2.5 py-1 text-[11px] font-bold text-amber-300">
+          <span className="rounded-full border border-amber-300/25 bg-amber-300/10 px-3 py-1 text-xs font-bold text-amber-200">
             {reversalLabel}
           </span>
         ) : null}
       </div>
 
-      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 2xl:grid-cols-6">
+      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 2xl:grid-cols-6">
         <SessionChangeMetric
           label="Tâm lý"
           value={formatNumber(changes.sentiment.current, 0)}
@@ -367,22 +368,22 @@ function LiquidityContextMetric({ liquidityContext }: { liquidityContext: Liquid
   const stateTone = liquidityContext.state === "confirmed" ? "up" : liquidityContext.state === "weak" ? "down" : undefined
 
   return (
-    <div data-market-liquidity-context className="min-w-0 rounded-xl border border-white/[0.06] bg-[#07131d]/70 px-3 py-2.5">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-semibold text-slate-400">Thanh khoản</span>
+    <div data-market-liquidity-context className="min-w-0 rounded-xl border border-white/[0.08] bg-[#112031] px-3.5 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-1.5">
+        <span className="text-xs font-semibold text-slate-300">Thanh khoản</span>
         <span className={cn(
-          "shrink-0 rounded-full border border-white/[0.08] px-1.5 py-0.5 text-[9px] font-bold text-slate-400",
-          stateTone === "up" && "border-emerald-300/20 bg-emerald-300/[0.08] text-emerald-300",
-          stateTone === "down" && "border-rose-300/20 bg-rose-300/[0.08] text-rose-300",
+          "shrink-0 rounded-full border border-white/10 px-2 py-0.5 text-[11px] font-bold text-slate-300",
+          stateTone === "up" && "border-emerald-300/25 bg-emerald-300/10 text-emerald-300",
+          stateTone === "down" && "border-rose-300/25 bg-rose-300/10 text-rose-300",
         )}>Tín hiệu · {stateLabel}</span>
       </div>
-      <strong className="mt-0.5 block truncate font-mono text-sm font-black text-white">{formatNumber(liquidityContext.current, 0)}</strong>
-      <span className="mt-0.5 block truncate text-[10px] font-semibold text-slate-400">
+      <strong className="mt-1.5 block truncate font-mono text-lg font-extrabold tabular-nums tracking-tight text-white sm:text-xl">{formatNumber(liquidityContext.current, 0)}</strong>
+      <span className="mt-1 block text-xs leading-snug text-slate-300 tabular-nums">
         {liquidityContext.vsMa20Pct == null ? "MA20 thanh khoản: chưa đủ dữ liệu" : `${formatSigned(liquidityContext.vsMa20Pct, 1, "%")} vs MA20 thanh khoản`}
       </span>
-      <span className="mt-0.5 block truncate text-[10px] font-semibold text-slate-500">
+      <span className="mt-0.5 block text-xs leading-snug text-slate-400 tabular-nums">
         {liquidityContext.percentile60 == null
-          ? `Percentile 60 phiên: chưa đủ dữ liệu (${liquidityContext.historyCount}/20 tối thiểu)`
+          ? `Percentile 60 phiên: chưa đủ (${liquidityContext.historyCount}/20)`
           : `Percentile 60 phiên: P${formatNumber(liquidityContext.percentile60, 0)}`}
       </span>
     </div>
@@ -410,11 +411,11 @@ function SessionChangeMetric({
   tone?: PulseTone
 }) {
   return (
-    <div className="min-w-0 rounded-xl border border-white/[0.06] bg-[#07131d]/70 px-3 py-2.5">
-      <span className="block text-[11px] font-semibold text-slate-400">{label}</span>
-      <strong className="mt-0.5 block truncate font-mono text-sm font-black text-white">{value}</strong>
+    <div className="min-w-0 rounded-xl border border-white/[0.08] bg-[#112031] px-3.5 py-3">
+      <span className="block text-xs font-semibold text-slate-300">{label}</span>
+      <strong className="mt-1.5 block truncate font-mono text-lg font-extrabold tabular-nums tracking-tight text-white sm:text-xl">{value}</strong>
       <span className={cn(
-        "mt-0.5 block truncate text-[10px] font-semibold text-slate-500",
+        "mt-1 block text-xs leading-snug text-slate-300/90 tabular-nums",
         tone === "up" && "text-emerald-300",
         tone === "warning" && "text-amber-300",
         tone === "down" && "text-rose-300",
@@ -423,13 +424,14 @@ function SessionChangeMetric({
   )
 }
 
-function PulseStat({ label, value, tone }: { label: string; value: string; tone?: PulseTone }) {
+function PulseStat({ label, value, tone, numeric }: { label: string; value: string; tone?: PulseTone; numeric?: boolean }) {
   return (
-    <div className="flex h-full min-h-[82px] flex-col rounded-lg border border-white/[0.06] bg-white/[0.025] p-2.5 sm:p-3">
+    <div className="flex h-full min-h-[88px] flex-col justify-between rounded-xl border border-white/[0.08] bg-[#112031] px-3.5 py-3">
       <span className="text-xs font-medium text-slate-300">{label}</span>
       <strong className={cn(
-        "mt-1 block font-mono text-sm font-bold leading-5 text-white sm:text-base",
-        tone === "up" && "text-teal-300",
+        "mt-1.5 block tracking-tight text-white",
+        numeric ? "font-mono text-lg font-extrabold leading-tight tabular-nums sm:text-xl" : "text-sm font-bold leading-snug sm:text-[15px]",
+        tone === "up" && "text-emerald-300",
         tone === "warning" && "text-amber-300",
         tone === "down" && "text-rose-300",
       )}>{value}</strong>
@@ -441,18 +443,42 @@ function IndexTile({ item }: { item: MarketCloseDashboardData["indexes"][number]
   const positive = (item.changePct ?? 0) >= 0
   const total = Math.max(1, item.advances + item.unchanged + item.declines)
   return (
-    <Card className={cn(surface, "group border border-white/[0.12] py-0 transition-colors hover:border-teal-300/30")}>
+    <Card className={cn(surface, "overflow-hidden border border-white/[0.12] bg-[#0c1826] py-0 transition-colors hover:border-cyan-300/35")}>
       <CardContent className="p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <span className="font-mono text-xs font-black text-slate-200">{item.indexCode}</span>
-            <span className="ml-1.5 text-[10px] text-slate-400">{item.indexCode === "VNINDEX" ? "HOSE" : item.indexCode === "VN30" ? "Rổ vốn hóa lớn" : item.indexCode}</span>
+            <span className="ml-2 text-xs text-slate-400">{item.indexCode === "VNINDEX" ? "HOSE" : item.indexCode === "VN30" ? "Rổ vốn hóa lớn" : item.indexCode}</span>
           </div>
-          <span className={cn("shrink-0 font-mono text-xs font-bold", positive ? "text-teal-300" : "text-rose-300")}>{formatSigned(item.changePct, 2, "%")}</span>
+          <span className={cn(
+            "shrink-0 rounded-md border px-2 py-0.5 font-mono text-xs font-bold tabular-nums sm:text-[13px]",
+            positive
+              ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-300"
+              : "border-rose-400/25 bg-rose-400/10 text-rose-300",
+          )}>
+            {formatSigned(item.changePct, 2, "%")}
+          </span>
         </div>
-        <strong className="mt-1.5 block font-mono text-xl font-black leading-none text-white">{formatNumber(item.value)}</strong>
-        <div className="mt-2 flex h-1 overflow-hidden rounded-full bg-slate-700/50"><span className="bg-teal-300" style={{ width: `${item.advances / total * 100}%` }} /><span className="bg-slate-500" style={{ width: `${item.unchanged / total * 100}%` }} /><span className="bg-rose-400" style={{ width: `${item.declines / total * 100}%` }} /></div>
-        <div className="mt-1.5 flex justify-between font-mono text-[10px] text-slate-400"><span>{item.advances} tăng</span><span>{item.declines} giảm</span></div>
+        <strong className="mt-2.5 block font-mono text-2xl font-extrabold leading-none tabular-nums tracking-tight text-white sm:text-[28px]">
+          {formatNumber(item.value)}
+        </strong>
+        <div className="mt-3 flex h-2 overflow-hidden rounded-full bg-slate-800/80">
+          <span className="bg-emerald-400" style={{ width: `${item.advances / total * 100}%` }} />
+          <span className="bg-amber-300/80" style={{ width: `${item.unchanged / total * 100}%` }} />
+          <span className="bg-rose-400" style={{ width: `${item.declines / total * 100}%` }} />
+        </div>
+        <div className="mt-2 flex items-center justify-between gap-2 font-mono text-xs font-semibold tabular-nums">
+          <div className="flex items-center gap-2.5">
+            <span className="text-emerald-300">▲ {item.advances}</span>
+            <span className="text-amber-300">■ {item.unchanged}</span>
+            <span className="text-rose-300">▼ {item.declines}</span>
+          </div>
+          {item.tradedValue != null && item.tradedValue > 0 ? (
+            <span className="truncate text-slate-300">
+              <strong className="font-bold text-white">{formatNumber(item.tradedValue / 1000, 1)}</strong> tỷ
+            </span>
+          ) : null}
+        </div>
       </CardContent>
     </Card>
   )
@@ -471,5 +497,5 @@ function ChartPanel({
   actions?: React.ReactNode
   children: React.ReactNode
 }) {
-  return <Card className={cn(surface, "py-0")}><MarketWidgetChildHeader icon={icon} title={title} description={description} actions={actions} /><CardContent className="p-3">{children}</CardContent></Card>
+  return <Card className={cn(surface, "py-0")}><MarketWidgetChildHeader icon={icon} title={title} description={description} actions={actions} /><CardContent className="p-4">{children}</CardContent></Card>
 }

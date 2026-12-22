@@ -185,7 +185,7 @@ test("insights dashboard follows accessibility and deep-link contract for ScoreP
 
   // 4. All ScorePill calls pass onOpenGuide={openGuide} and a metricKey
   const scorePillMatches = content.match(/<ScorePill\s+[^>]+>/g) || []
-  assert.ok(scorePillMatches.length >= 12, `Expected at least 12 ScorePill usages, found ${scorePillMatches.length}`)
+  assert.ok(scorePillMatches.length >= 4, `Expected at least 4 ScorePill usages, found ${scorePillMatches.length}`)
   for (const match of scorePillMatches) {
     assert.ok(match.includes("onOpenGuide={openGuide}"), `ScorePill missing onOpenGuide: ${match}`)
     assert.ok(match.includes("metricKey="), `ScorePill missing metricKey: ${match}`)

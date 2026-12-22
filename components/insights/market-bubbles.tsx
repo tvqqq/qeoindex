@@ -422,33 +422,33 @@ export function MarketBubbles({
         {/* Left Side: View Mode & Timeframe Controls */}
         <div className="flex flex-wrap items-center gap-3">
           {/* View Mode Switcher */}
-          <div className="flex items-center rounded-xl border border-white/[0.08] bg-[#070e17] p-1 shadow-inner">
+          <div className="flex items-center rounded-xl border border-white/[0.09] bg-[#08121d] p-1">
             <button
               type="button"
               onClick={() => setViewMode("bubbles")}
               className={cn(
-                "flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors",
+                "flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition-colors sm:text-sm",
                 viewMode === "bubbles"
-                  ? "bg-teal-400/20 text-teal-200 shadow-sm"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-teal-400/20 text-teal-200"
+                  : "text-slate-300 hover:text-white"
               )}
               aria-label="Chế độ Bubbles"
             >
-              <CircleDot className="size-3.5 text-teal-300" />
+              <CircleDot className="size-4 text-teal-300" />
               <span>Bubbles</span>
             </button>
             <button
               type="button"
               onClick={() => setViewMode("columns")}
               className={cn(
-                "flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors",
+                "flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition-colors sm:text-sm",
                 viewMode === "columns"
-                  ? "bg-teal-400/20 text-teal-200 shadow-sm"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-teal-400/20 text-teal-200"
+                  : "text-slate-300 hover:text-white"
               )}
               aria-label="Chế độ Columns"
             >
-              <LayoutGrid className="size-3.5 text-teal-300" />
+              <LayoutGrid className="size-4 text-teal-300" />
               <span>Columns</span>
             </button>
           </div>
@@ -460,18 +460,18 @@ export function MarketBubbles({
             onValueChange={setPeriod}
             variant="segment"
             ariaLabel="Chọn khung thời gian"
-            className="border-white/[0.08] bg-[#070e17] p-1 font-mono text-xs font-bold"
-            tabClassName="px-3 py-1.5 text-slate-400 data-[state=active]:text-white"
-            indicatorClassName="bg-white/[0.12] rounded-lg shadow-sm"
+            className="border-white/[0.09] bg-[#08121d] p-1 font-mono text-xs font-bold sm:text-sm"
+            tabClassName="px-3.5 py-2 text-slate-300 data-[state=active]:text-white"
+            indicatorClassName="bg-white/[0.12] rounded-lg"
           />
         </div>
 
         {/* Right Side: Status Badge */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-2 rounded-xl border border-cyan-400/20 bg-cyan-400/[0.07] px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-wide text-cyan-300 shadow-sm">
+          <div className="flex items-center gap-2 rounded-xl border border-cyan-400/20 bg-cyan-400/[0.08] px-3.5 py-2 font-mono text-xs font-bold tabular-nums tracking-wide text-cyan-200">
             <span className="relative flex size-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75 motion-reduce:animate-none" />
-              <span className="relative inline-flex size-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
+              <span className="relative inline-flex size-2 rounded-full bg-cyan-400" />
             </span>
             <span>Top {topStocks.length} · {period}{asOfDate ? ` · snapshot ${asOfDate}` : ""}</span>
           </div>
@@ -618,7 +618,7 @@ export function MarketBubbles({
           {/* Floating Rich Tooltip */}
           {hoveredBubble && tooltipPos && (
             <div
-              className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full rounded-xl border border-white/20 bg-[#08121c]/95 p-3.5 text-xs shadow-2xl backdrop-blur-none"
+              className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full rounded-xl border border-white/20 bg-[#0a1420] p-3.5 text-xs shadow-2xl"
               style={{
                 left: `${tooltipPos.x}px`,
                 top: `${tooltipPos.y}px`,
@@ -626,22 +626,22 @@ export function MarketBubbles({
             >
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono font-black text-white text-sm">{hoveredBubble.stock.ticker}</span>
-                  <span className="rounded bg-white/[0.08] px-1.5 py-0.5 text-[9px] font-bold text-teal-300">
+                  <span className="font-mono text-sm font-black text-white">{hoveredBubble.stock.ticker}</span>
+                  <span className="rounded bg-white/[0.08] px-2 py-0.5 text-xs font-bold text-teal-200">
                     {hoveredBubble.stock.sector}
                   </span>
                 </div>
-                <p className="line-clamp-1 text-[11px] text-slate-400 max-w-[200px] mt-0.5">
+                <p className="mt-1 line-clamp-1 max-w-[220px] text-xs text-slate-300">
                   {hoveredBubble.stock.companyName}
                 </p>
               </div>
 
-              <div className="mt-3 grid grid-cols-3 gap-2 border-t border-white/[0.08] pt-2 text-center font-mono">
+              <div className="mt-3 grid grid-cols-3 gap-3 border-t border-white/10 pt-2.5 text-center font-mono tabular-nums">
                 <div>
-                  <span className="block text-[9px] text-slate-500">1D</span>
+                  <span className="block text-xs text-slate-400">1D</span>
                   <strong
                     className={cn(
-                      "text-xs",
+                      "text-sm font-bold",
                       (hoveredBubble.stock.change1d ?? 0) >= 0 ? "text-emerald-300" : "text-rose-300"
                     )}
                   >
@@ -649,10 +649,10 @@ export function MarketBubbles({
                   </strong>
                 </div>
                 <div>
-                  <span className="block text-[9px] text-slate-500">1W</span>
+                  <span className="block text-xs text-slate-400">1W</span>
                   <strong
                     className={cn(
-                      "text-xs",
+                      "text-sm font-bold",
                       (hoveredBubble.stock.change1w ?? 0) >= 0 ? "text-emerald-300" : "text-rose-300"
                     )}
                   >
@@ -660,8 +660,8 @@ export function MarketBubbles({
                   </strong>
                 </div>
                 <div>
-                  <span className="block text-[9px] text-slate-500">KLGD</span>
-                  <strong className="text-xs text-white">
+                  <span className="block text-xs text-slate-400">KLGD</span>
+                  <strong className="text-sm font-bold text-white">
                     {hoveredBubble.stock.volume != null
                       ? `${(hoveredBubble.stock.volume / 1000000).toFixed(1)}M`
                       : "—"}
@@ -709,44 +709,44 @@ export function MarketBubbles({
                         type="button"
                         onClick={() => onOpenStockDetail?.(stock.ticker)}
                         className={cn(
-                          "group flex flex-col justify-between rounded-xl border p-2.5 sm:p-3 text-left transition-all duration-150 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300/50",
-                          isFuchsia && "border-fuchsia-500/40 bg-fuchsia-500/[0.07] hover:border-fuchsia-400/80 hover:bg-fuchsia-500/[0.14]",
-                          isEmerald && "border-emerald-500/40 bg-emerald-500/[0.07] hover:border-emerald-400/80 hover:bg-emerald-500/[0.14]",
-                          isRose && "border-rose-500/40 bg-rose-500/[0.07] hover:border-rose-400/80 hover:bg-rose-500/[0.14]",
-                          !isFuchsia && !isEmerald && !isRose && "border-white/[0.08] bg-white/[0.025] hover:border-white/25 hover:bg-white/[0.06]"
+                          "group flex flex-col justify-between rounded-xl border p-3 text-left transition-[transform,border-color,background-color] duration-150 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300/50",
+                          isFuchsia && "border-fuchsia-500/40 bg-fuchsia-500/[0.08] hover:border-fuchsia-400/80 hover:bg-fuchsia-500/[0.15]",
+                          isEmerald && "border-emerald-500/40 bg-emerald-500/[0.08] hover:border-emerald-400/80 hover:bg-emerald-500/[0.15]",
+                          isRose && "border-rose-500/40 bg-rose-500/[0.08] hover:border-rose-400/80 hover:bg-rose-500/[0.15]",
+                          !isFuchsia && !isEmerald && !isRose && "border-white/[0.09] bg-[#112031] hover:border-white/25 hover:bg-[#16293f]"
                         )}
                       >
                         {/* Top Row: Rank & Ticker & Sector Icon */}
                         <div className="flex items-center justify-between gap-1">
-                          <div className="flex items-center gap-1.5 min-w-0">
-                            <span className="font-mono text-xs font-bold text-slate-400">#{rank}</span>
-                            <strong className="font-mono text-sm sm:text-base font-black text-white group-hover:text-cyan-200 tracking-tight">
+                          <div className="flex min-w-0 items-center gap-1.5">
+                            <span className="font-mono text-xs font-bold tabular-nums text-slate-400">#{rank}</span>
+                            <strong className="font-mono text-base font-extrabold tracking-tight text-white group-hover:text-cyan-200">
                               {stock.ticker}
                             </strong>
                           </div>
                           <div
-                            className="flex items-center justify-center size-6 rounded-md bg-cyan-400/10 border border-cyan-400/20 shrink-0"
+                            className="flex size-6 shrink-0 items-center justify-center rounded-md border border-cyan-400/20 bg-cyan-400/10"
                             title={stock.sector}
                           >
-                            <SectorIcon className="size-3.5 text-cyan-400" />
+                            <SectorIcon className="size-3.5 text-cyan-300" />
                           </div>
                         </div>
 
                         {/* Bottom Row: Volume & % Change */}
-                        <div className="mt-2.5 flex items-baseline justify-between gap-1 font-mono">
-                          <span className="text-xs font-semibold text-slate-300 truncate">
+                        <div className="mt-2.5 flex items-baseline justify-between gap-1 font-mono tabular-nums">
+                          <span className="truncate text-xs font-semibold text-slate-300">
                             {stock.volume != null ? `${(stock.volume / 1000000).toFixed(1)}M` : "—"}
                           </span>
                           <strong
                             className={cn(
-                              "text-sm sm:text-base font-black",
+                              "text-base font-extrabold",
                               isFuchsia
                                 ? "text-fuchsia-300"
                                 : isEmerald
-                                ? "text-emerald-400"
+                                ? "text-emerald-300"
                                 : isRose
-                                ? "text-rose-400"
-                                : "text-slate-300"
+                                ? "text-rose-300"
+                                : "text-slate-200"
                             )}
                           >
                             {formatSigned(change, 2, "%")}

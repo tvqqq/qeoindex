@@ -164,24 +164,21 @@ body::after {
   position: relative;
   isolation: isolate;
   font-family: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  background-color: #061118;
+  background-color: #060d15;
   background-image:
-    radial-gradient(circle at 12% 6%, rgba(45, 212, 191, 0.09), transparent 26rem),
-    radial-gradient(circle at 88% 22%, rgba(56, 189, 248, 0.055), transparent 30rem),
-    linear-gradient(180deg, rgba(6, 17, 24, 0.82), #061118 38%, #050d13 100%);
+    radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.045), transparent 36rem),
+    linear-gradient(180deg, #071019 0%, #060d15 45%, #050b12 100%);
 }
 
-/* Optical glass for the chart-heavy Insights page: translucent color, edge
- * light and bounded shadows only. Avoid compositor-heavy visual layers. */
+/* Optical surface styling for the chart-heavy Insights page: crisp borders,
+ * calm slate depth and bounded neutral shadows only. Avoid compositor-heavy visual layers. */
 .insights-glass-header,
 .insights-glass-panel,
 .insights-glass-chip {
-  background-image:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.035), transparent 42%),
-    linear-gradient(180deg, rgba(45, 212, 191, 0.018), transparent 55%);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 48%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.045),
-    0 20px 55px -48px rgba(45, 212, 191, 0.5);
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 14px 36px -28px rgba(0, 0, 0, 0.75);
 }
 
 .insights-glass-panel {

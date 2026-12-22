@@ -220,8 +220,8 @@ export function MetricGuideDialog({ open, onOpenChange, initialMetricKey }: Metr
           {/* Quickstart Sequence view */}
           {activeTab === "quickstart" && !query && (
             <div className="space-y-4">
-              <div className="rounded-xl border border-brand/25 bg-brand/[0.05] p-4 text-xs text-muted-2 leading-5">
-                <div className="flex items-center gap-2 font-bold text-brand text-sm mb-1.5">
+              <div className="rounded-xl border border-brand/25 bg-brand/[0.06] p-4 text-sm leading-relaxed text-slate-200">
+                <div className="mb-1.5 flex items-center gap-2 text-base font-bold text-brand">
                   <Sparkles className="size-4 shrink-0" /> Thứ tự đọc chuẩn cho nhà đầu tư
                 </div>
                 Đọc theo trình tự: <strong>Thị trường → Ngành → Cổ phiếu → Xác nhận/Rủi ro</strong>. Điểm số cao là công cụ đối chiếu tương đối, không phải lệnh mua tự động.
@@ -229,14 +229,14 @@ export function MetricGuideDialog({ open, onOpenChange, initialMetricKey }: Metr
 
               <div className="space-y-3">
                 {QUICKSTART_STEPS.map((step) => (
-                  <div key={step.step} className="rounded-xl border border-white/[0.08] bg-[#0c1424] p-4">
-                    <h3 className="text-sm font-bold text-white flex items-center justify-between">
+                  <div key={step.step} className="rounded-xl border border-white/[0.08] bg-[#0d1926] p-4">
+                    <h3 className="flex items-center justify-between text-base font-bold text-white">
                       <span>{step.title}</span>
-                      <span className="text-[11px] font-mono text-muted-2">Bước {step.step}/4</span>
+                      <span className="font-mono text-xs text-slate-300">Bước {step.step}/4</span>
                     </h3>
-                    <p className="mt-1 text-xs text-muted-2">{step.desc}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{step.desc}</p>
 
-                    <div className="mt-3 flex flex-wrap gap-1.5">
+                    <div className="mt-3 flex flex-wrap gap-2">
                       {step.metrics.map((k) => {
                         const m = getMetricSemantic(k)
                         if (!m) return null
@@ -250,16 +250,16 @@ export function MetricGuideDialog({ open, onOpenChange, initialMetricKey }: Metr
                               setHighlightedKey(m.key)
                               setTimeout(() => scrollToMetric(m.key), 100)
                             }}
-                            className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[11px] font-medium text-cyan-300 hover:bg-white/[0.08] hover:text-white"
+                            className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-[#112031] px-2.5 py-1 text-xs font-semibold text-cyan-200 hover:bg-white/[0.1] hover:text-white"
                           >
-                            {m.label} <ChevronRight className="size-3 opacity-60" />
+                            {m.label} <ChevronRight className="size-3 opacity-70" />
                           </button>
                         )
                       })}
                     </div>
 
-                    <div className="mt-3 rounded-lg border border-white/[0.05] bg-black/20 p-2.5 text-[11px] text-muted-2 leading-4.5">
-                      <strong className="text-amber-300/90 font-semibold">Lời khuyên thực chiến:</strong> {step.advice}
+                    <div className="mt-3 rounded-lg border border-white/[0.06] bg-[#0a1420] p-3 text-xs leading-5 text-slate-300">
+                      <strong className="font-semibold text-amber-300">Lời khuyên thực chiến:</strong> {step.advice}
                     </div>
                   </div>
                 ))}
@@ -271,7 +271,7 @@ export function MetricGuideDialog({ open, onOpenChange, initialMetricKey }: Metr
           {(activeTab !== "quickstart" || query) && (
             <div className="space-y-4">
               {filteredMetrics.length === 0 ? (
-                <div className="py-12 text-center text-xs text-muted-2">
+                <div className="py-12 text-center text-sm text-slate-300">
                   Không tìm thấy chỉ số phù hợp với từ khóa &ldquo;{query}&rdquo;.
                 </div>
               ) : (
@@ -282,39 +282,39 @@ export function MetricGuideDialog({ open, onOpenChange, initialMetricKey }: Metr
                       key={metric.key}
                       id={`guide-metric-${metric.key}`}
                       className={cn(
-                        "rounded-xl border bg-[#0b1220] p-4 transition-colors",
+                        "rounded-xl border bg-[#0d1926] p-4 transition-colors",
                         isHighlighted
-                          ? "border-brand/60 bg-brand/[0.04] ring-1 ring-brand/40 shadow-[0_0_24px_-8px_rgba(34,211,238,0.4)]"
+                          ? "border-brand/60 bg-brand/[0.05] ring-1 ring-brand/40"
                           : "border-white/[0.08] hover:border-white/20",
                       )}
                     >
                       {/* Card Header */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5">
                         <div className="flex items-center gap-2">
-                          <h4 className="text-sm font-bold text-white">{metric.label}</h4>
+                          <h4 className="text-base font-bold text-white">{metric.label}</h4>
                           {sourceBadge(metric.source)}
                         </div>
-                        <div className="flex items-center gap-1.5 text-[11px] text-muted-2 font-mono">
-                          {metric.horizon && <span className="rounded bg-white/[0.04] px-1.5 py-0.5">{metric.horizon}</span>}
-                          <span className="rounded bg-white/[0.04] px-1.5 py-0.5">{metric.unit}</span>
+                        <div className="flex items-center gap-1.5 font-mono text-xs text-slate-300">
+                          {metric.horizon && <span className="rounded bg-[#112031] px-2 py-0.5">{metric.horizon}</span>}
+                          <span className="rounded bg-[#112031] px-2 py-0.5">{metric.unit}</span>
                         </div>
                       </div>
 
                       {/* Card Body */}
-                      <div className="mt-3 space-y-2.5 text-xs">
+                      <div className="mt-3 space-y-2.5 text-sm">
                         <div>
                           <span className="font-semibold text-cyan-300">Là gì:</span>{" "}
-                          <span className="text-foreground/90 leading-5">{metric.beginner.what}</span>
+                          <span className="leading-relaxed text-slate-200">{metric.beginner.what}</span>
                         </div>
 
                         <div>
                           <span className="font-semibold text-emerald-300">Cách đọc nhanh:</span>{" "}
-                          <span className="text-foreground/90 leading-5">{metric.beginner.read}</span>
+                          <span className="leading-relaxed text-slate-200">{metric.beginner.read}</span>
                         </div>
 
                         {metric.beginner.combineWith.length > 0 && (
                           <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                            <span className="text-[11px] text-muted-2">Nên kết hợp với:</span>
+                            <span className="text-xs text-slate-300">Nên kết hợp với:</span>
                             {metric.beginner.combineWith.map((relatedKey) => {
                               const related = getMetricSemantic(relatedKey)
                               return (
@@ -327,7 +327,7 @@ export function MetricGuideDialog({ open, onOpenChange, initialMetricKey }: Metr
                                       setTimeout(() => scrollToMetric(related.key), 50)
                                     }
                                   }}
-                                  className="rounded border border-white/10 bg-white/[0.03] px-1.5 py-0.5 text-[10px] text-muted-2 hover:bg-white/[0.08] hover:text-white"
+                                  className="rounded border border-white/10 bg-[#112031] px-2 py-0.5 text-xs text-slate-200 hover:bg-white/[0.1] hover:text-white"
                                 >
                                   {related?.label || relatedKey}
                                 </button>
@@ -337,15 +337,15 @@ export function MetricGuideDialog({ open, onOpenChange, initialMetricKey }: Metr
                         )}
 
                         {/* Anti-meaning warning callout */}
-                        <div className="mt-2.5 rounded-lg border border-rose-500/25 bg-rose-500/[0.07] p-2.5 text-[11px] text-rose-200 leading-4.5">
-                          <div className="flex items-center gap-1.5 font-bold text-rose-300 mb-0.5">
+                        <div className="mt-2.5 rounded-lg border border-rose-500/25 bg-rose-500/[0.08] p-3 text-xs leading-5 text-rose-100">
+                          <div className="mb-0.5 flex items-center gap-1.5 font-bold text-rose-300">
                             <ShieldAlert className="size-3.5 shrink-0" /> Không có nghĩa là:
                           </div>
                           {metric.beginner.notMeaning}
                         </div>
 
                         {/* Provenance note */}
-                        <div className="text-[10px] text-muted opacity-75 pt-1 border-t border-white/[0.04]">
+                        <div className="border-t border-white/[0.06] pt-2 text-xs text-slate-400">
                           Nguồn &amp; công thức: {metric.provenanceNote}
                         </div>
                       </div>

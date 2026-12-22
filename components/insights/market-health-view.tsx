@@ -32,8 +32,8 @@ interface MarketHealthViewProps {
   history: MarketHistoryPoint[]
 }
 
-const GRID_COLOR = "rgba(148, 163, 184, 0.08)"
-const AXIS_COLOR = "rgba(148, 163, 184, 0.55)"
+const GRID_COLOR = "rgba(148, 163, 184, 0.10)"
+const AXIS_COLOR = "rgba(203, 213, 225, 0.78)"
 
 function stableSvgCoordinate(value: number) {
   return Number(value.toFixed(6))
@@ -173,7 +173,7 @@ function SentimentGauge({ score }: SentimentGaugeProps) {
             textAnchor="middle"
             fill={scoreColor}
             className="font-mono font-black"
-            fontSize="42"
+            fontSize="44"
             style={{ fontWeight: 900 }}
           >
             {clampedScore.toFixed(0)}
@@ -181,30 +181,30 @@ function SentimentGauge({ score }: SentimentGaugeProps) {
 
           {/* Surrounding Labels */}
           {/* Top Center: Trung lập */}
-          <text x={cx} y="26" textAnchor="middle" fill="#cbd5e1" fontSize="10" fontWeight="600">
+          <text x={cx} y="24" textAnchor="middle" fill="#e2e8f0" fontSize="12" fontWeight="700">
             Trung lập
           </text>
 
           {/* Left Top: Sợ hãi */}
-          <text x="138" y="48" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="500">
+          <text x="134" y="48" textAnchor="middle" fill="#cbd5e1" fontSize="11" fontWeight="600">
             Sợ hãi
           </text>
 
           {/* Right Top: Tham lam */}
-          <text x="262" y="48" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="500">
+          <text x="266" y="48" textAnchor="middle" fill="#cbd5e1" fontSize="11" fontWeight="600">
             Tham lam
           </text>
 
           {/* Far Left: Sợ hãi tột độ */}
-          <text x="50" y="112" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="500">
-            <tspan x="50" dy="0">Sợ hãi</tspan>
-            <tspan x="50" dy="11">tột độ</tspan>
+          <text x="48" y="112" textAnchor="middle" fill="#cbd5e1" fontSize="11" fontWeight="600">
+            <tspan x="48" dy="0">Sợ hãi</tspan>
+            <tspan x="48" dy="13">tột độ</tspan>
           </text>
 
           {/* Far Right: Tham lam tột độ */}
-          <text x="350" y="112" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="500">
-            <tspan x="350" dy="0">Tham lam</tspan>
-            <tspan x="350" dy="11">tột độ</tspan>
+          <text x="352" y="112" textAnchor="middle" fill="#cbd5e1" fontSize="11" fontWeight="600">
+            <tspan x="352" dy="0">Tham lam</tspan>
+            <tspan x="352" dy="13">tột độ</tspan>
           </text>
         </svg>
       </div>
@@ -243,7 +243,7 @@ function RiskIndicatorChart({ data }: RiskChartProps) {
               dataKey="date"
               axisLine={{ stroke: "rgba(255,255,255,0.2)" }}
               tickLine={false}
-              tick={{ fill: AXIS_COLOR, fontSize: 9, fontFamily: "monospace" }}
+              tick={{ fill: AXIS_COLOR, fontSize: 11, fontFamily: "monospace" }}
               minTickGap={28}
             />
 
@@ -252,7 +252,7 @@ function RiskIndicatorChart({ data }: RiskChartProps) {
               ticks={[0, 0.2, 0.4, 0.6, 0.8, 1.0]}
               axisLine={false}
               tickLine={false}
-              tick={{ fill: AXIS_COLOR, fontSize: 9, fontFamily: "monospace" }}
+              tick={{ fill: AXIS_COLOR, fontSize: 11, fontFamily: "monospace" }}
             />
 
             {/* Threshold Line: Rủi ro cao (0.7) */}
@@ -264,9 +264,9 @@ function RiskIndicatorChart({ data }: RiskChartProps) {
               label={{
                 value: "Rủi ro cao",
                 position: "insideTopLeft",
-                fill: "#cbd5e1",
-                fontSize: 10,
-                fontWeight: 600,
+                fill: "#e2e8f0",
+                fontSize: 11,
+                fontWeight: 700,
                 offset: 6,
               }}
             />
@@ -280,9 +280,9 @@ function RiskIndicatorChart({ data }: RiskChartProps) {
               label={{
                 value: "Rủi ro thấp",
                 position: "insideTopLeft",
-                fill: "#cbd5e1",
-                fontSize: 10,
-                fontWeight: 600,
+                fill: "#e2e8f0",
+                fontSize: 11,
+                fontWeight: 700,
                 offset: 6,
               }}
             />
@@ -292,11 +292,11 @@ function RiskIndicatorChart({ data }: RiskChartProps) {
                 if (active && payload && payload.length) {
                   const item = payload[0].payload
                   return (
-                    <div className="rounded-lg border border-white/15 bg-[#08131e] p-2 shadow-xl font-mono text-xs">
-                      <p className="text-slate-400 text-[10px] mb-0.5">{item.date}</p>
+                    <div className="rounded-lg border border-white/15 bg-[#08131e] p-3 font-mono text-xs tabular-nums shadow-xl sm:text-[13px]">
+                      <p className="mb-1 text-xs text-slate-300">{item.date}</p>
                       <p className="font-bold text-white">
                         Rủi ro:{" "}
-                        <span className={item.risk >= 0.7 ? "text-rose-400" : item.risk <= 0.3 ? "text-emerald-400" : "text-amber-400"}>
+                        <span className={item.risk >= 0.7 ? "text-rose-400" : item.risk <= 0.3 ? "text-emerald-400" : "text-amber-300"}>
                           {item.risk.toFixed(2)}
                         </span>
                       </p>
@@ -364,11 +364,11 @@ function ValuationHeaderControls({
           id="market-valuation-range"
           value={rangeYears}
           onChange={(event) => onRangeYearsChange(Number(event.target.value) as ValuationRangeYears)}
-          className="h-8 appearance-none rounded-md border border-white/10 bg-[#08131e] px-2 pr-7 font-mono text-xs font-bold text-slate-200 outline-none focus:border-teal-400/50"
+          className="h-9 appearance-none rounded-lg border border-white/15 bg-[#0c1724] px-3 pr-8 font-mono text-xs font-bold text-slate-100 outline-none focus:border-teal-400/60 sm:text-[13px]"
         >
           {VALUATION_HISTORY_RANGES.map((range) => <option key={range.years} value={range.years}>{range.label}</option>)}
         </select>
-        <ChevronDown className="pointer-events-none absolute right-2 top-1/2 size-3.5 -translate-y-1/2 text-slate-400" />
+        <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 size-3.5 -translate-y-1/2 text-slate-300" />
       </div>
 
       <div className="relative">
@@ -377,32 +377,32 @@ function ValuationHeaderControls({
           id="market-valuation-metric"
           value={metric}
           onChange={(event) => onMetricChange(event.target.value as ValuationMetric)}
-          className="h-8 appearance-none rounded-md border border-white/10 bg-[#08131e] px-2 pr-7 font-mono text-xs font-bold text-slate-200 outline-none focus:border-teal-400/50"
+          className="h-9 appearance-none rounded-lg border border-white/15 bg-[#0c1724] px-3 pr-8 font-mono text-xs font-bold text-slate-100 outline-none focus:border-teal-400/60 sm:text-[13px]"
         >
           <option value="PE">P/E</option>
           <option value="PB">P/B</option>
         </select>
-        <ChevronDown className="pointer-events-none absolute right-2 top-1/2 size-3.5 -translate-y-1/2 text-slate-400" />
+        <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 size-3.5 -translate-y-1/2 text-slate-300" />
       </div>
 
-      <label htmlFor="market-valuation-1sd" className="flex cursor-pointer select-none items-center gap-2 text-xs font-semibold text-slate-300">
+      <label htmlFor="market-valuation-1sd" className="flex cursor-pointer select-none items-center gap-2 text-xs font-semibold text-slate-200 sm:text-[13px]">
         <input
           id="market-valuation-1sd"
           type="checkbox"
           checked={show1SD}
           onChange={(event) => onShow1SDChange(event.target.checked)}
-          className="size-3.5 cursor-pointer rounded border-white/20 bg-white/5 text-teal-400 focus:ring-0"
+          className="size-4 cursor-pointer rounded border-white/25 bg-white/5 text-teal-400 focus:ring-0"
         />
         <span>1 Độ lệch chuẩn</span>
       </label>
 
-      <label htmlFor="market-valuation-2sd" className="flex cursor-pointer select-none items-center gap-2 text-xs font-semibold text-slate-300">
+      <label htmlFor="market-valuation-2sd" className="flex cursor-pointer select-none items-center gap-2 text-xs font-semibold text-slate-200 sm:text-[13px]">
         <input
           id="market-valuation-2sd"
           type="checkbox"
           checked={show2SD}
           onChange={(event) => onShow2SDChange(event.target.checked)}
-          className="size-3.5 cursor-pointer rounded border-white/20 bg-white/5 text-teal-400 focus:ring-0"
+          className="size-4 cursor-pointer rounded border-white/25 bg-white/5 text-teal-400 focus:ring-0"
         />
         <span>2 Độ lệch chuẩn</span>
       </label>
@@ -456,7 +456,7 @@ function ValuationBandChart({ data, metric, show1SD, show2SD }: ValuationChartPr
 
   return (
     <div className="space-y-1" data-valuation-qeo-overlay>
-      <div className="flex flex-wrap items-center justify-start gap-x-3 gap-y-1 px-1 font-mono text-[10px] font-bold sm:text-xs">
+      <div className="flex flex-wrap items-center justify-start gap-x-4 gap-y-1.5 px-1 font-mono text-xs font-bold">
         <div className="flex items-center gap-1.5 text-blue-400">
           <span className="size-2 rounded-full bg-blue-400" />
           <span>VNINDEX</span>
@@ -487,7 +487,7 @@ function ValuationBandChart({ data, metric, show1SD, show2SD }: ValuationChartPr
               }}
               axisLine={{ stroke: "rgba(255,255,255,0.2)" }}
               tickLine={false}
-              tick={{ fill: AXIS_COLOR, fontSize: 10, fontFamily: "monospace" }}
+              tick={{ fill: AXIS_COLOR, fontSize: 11, fontFamily: "monospace" }}
               minTickGap={32}
             />
 
@@ -497,7 +497,7 @@ function ValuationBandChart({ data, metric, show1SD, show2SD }: ValuationChartPr
               domain={["dataMin - 50", "dataMax + 50"]}
               axisLine={false}
               tickLine={false}
-              tick={{ fill: AXIS_COLOR, fontSize: 10, fontFamily: "monospace" }}
+              tick={{ fill: AXIS_COLOR, fontSize: 11, fontFamily: "monospace" }}
             />
 
             <YAxis
@@ -507,7 +507,7 @@ function ValuationBandChart({ data, metric, show1SD, show2SD }: ValuationChartPr
               hide={metricPointCount === 0}
               axisLine={false}
               tickLine={false}
-              tick={{ fill: AXIS_COLOR, fontSize: 10, fontFamily: "monospace" }}
+              tick={{ fill: AXIS_COLOR, fontSize: 11, fontFamily: "monospace" }}
               tickFormatter={(value) => Number(value).toFixed(2)}
             />
 
@@ -523,19 +523,19 @@ function ValuationBandChart({ data, metric, show1SD, show2SD }: ValuationChartPr
                 const coverage = metric === "PE" ? item.qeoPeMarketCapCoveragePct : item.qeoPbMarketCapCoveragePct
                 const receivedTimestamp = receivedAt(item.qeoSourceObservedTo)
                 return (
-                  <div className="max-w-[min(280px,calc(100vw-112px))] break-words space-y-1 rounded-lg border border-white/15 bg-[#08131e] p-2.5 font-mono text-xs shadow-xl">
-                    <p className="mb-1 text-[11px] text-slate-400">{item.tradingDate}</p>
+                  <div className="max-w-[min(280px,calc(100vw-112px))] break-words space-y-1.5 rounded-lg border border-white/15 bg-[#08131e] p-3 font-mono text-xs tabular-nums shadow-xl sm:text-[13px]">
+                    <p className="text-xs font-semibold text-slate-300">{item.tradingDate}</p>
                     <p className="font-bold text-blue-400">VNINDEX: {item.vnindex?.toFixed(2) ?? "—"}</p>
                     <p className="font-bold text-lime-400">{metric} KFSP: {originalMetric?.toFixed(2) ?? "—"}</p>
                     <p className="font-bold text-orange-400">VNI (trừ VIN): {item.qeoEstimatedVnindexValue?.toFixed(2) ?? "—"}</p>
                     <p className="font-bold text-fuchsia-400">{qeoMetricTooltip}: {estimateMetric?.toFixed(2) ?? "—"}</p>
-                    <p className="text-[10px] text-slate-400">
+                    <p className="text-xs text-slate-300">
                       {count == null || total == null ? "— mã" : `${count}/${total} mã`}
                       {" · "}
                       {coverage == null ? "—" : `${coverage.toFixed(2)}% vốn hóa`}
                     </p>
                     {receivedTimestamp && (
-                      <p className="text-[10px] text-slate-500">
+                      <p className="text-xs leading-snug text-slate-400">
                         Hệ thống nhận snapshot lúc {receivedTimestamp} ICT; không phải timestamp cập nhật từ nhà cung cấp.
                       </p>
                     )}
@@ -719,14 +719,14 @@ export function MarketHealthView({ data, history = [] }: MarketHealthViewProps) 
     <div className="space-y-4 pt-1">
       {/* Risk and valuation form the second responsive market-health row. */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-2xl border border-white/[0.08] bg-[#07131d]/90 shadow-xl flex flex-col">
-          <MarketWidgetChildHeader icon={ShieldAlert} title="Chỉ báo rủi ro" description="Mức độ rủi ro phân phối ngắn hạn" asOf={data.asOf} quality={data.qualityStatus} actions={<span className="font-mono text-xs text-slate-400">Hiện tại: <strong className="font-bold text-rose-400">{currentRisk == null ? "—" : currentRisk.toFixed(2)}</strong></span>} />
+        <div className="flex flex-col rounded-2xl border border-white/[0.09] bg-[#0a1420] shadow-[0_12px_36px_-24px_rgba(0,0,0,0.8)]">
+          <MarketWidgetChildHeader icon={ShieldAlert} title="Chỉ báo rủi ro" description="Mức độ rủi ro phân phối ngắn hạn" asOf={data.asOf} quality={data.qualityStatus} actions={<span className="font-mono text-sm text-slate-300 tabular-nums">Hiện tại: <strong className="font-extrabold text-rose-300">{currentRisk == null ? "—" : currentRisk.toFixed(2)}</strong></span>} />
 
           {riskSeries.length === 0
-            ? <div className="flex h-[210px] items-center justify-center p-4 text-sm text-slate-500">KFSP chưa trả lịch sử rủi ro.</div>
+            ? <div className="flex h-[210px] items-center justify-center p-4 text-sm text-slate-400">KFSP chưa trả lịch sử rủi ro.</div>
             : <div className="px-4 pb-4 pt-2 sm:px-5 sm:pb-5 sm:pt-3"><RiskIndicatorChart data={riskSeries} /></div>}
         </div>
-        <div className="rounded-2xl border border-white/[0.08] bg-[#07131d]/90 shadow-xl">
+        <div className="rounded-2xl border border-white/[0.09] bg-[#0a1420] shadow-[0_12px_36px_-24px_rgba(0,0,0,0.8)]">
         <MarketWidgetChildHeader icon={Gauge}
           title="Định giá thị trường (P/E & P/B)"
           description="Đa dải độ lệch chuẩn P/E, P/B so với chỉ số VN-Index"
@@ -750,19 +750,19 @@ export function MarketHealthView({ data, history = [] }: MarketHealthViewProps) 
 
           <section className="mt-5 space-y-3 border-t border-white/[0.08] pt-4" data-qeo-ex-vnindex-estimate>
             <div className="space-y-1">
-              <h3 className="text-sm font-bold text-slate-100">VNI (trừ VIN) · HOSE loại VIC, VHM</h3>
-              <p className="text-[11px] leading-5 text-slate-400">
+              <h3 className="text-base font-bold text-white">VNI (trừ VIN) · HOSE loại VIC, VHM</h3>
+              <p className="text-xs leading-relaxed text-slate-300 sm:text-[13px]">
                 Ước tính độc lập từ dữ liệu cổ phiếu HOSE của KFSP; không phải VNINDEX chính thức hoặc danh sách thành phần chính thức. “Trừ VIN” ở đây nghĩa là loại đúng hai mã VIC và VHM. Thời điểm ghi nhận là lúc hệ thống nhận dữ liệu, không phải timestamp cập nhật từ nhà cung cấp.
               </p>
             </div>
               {latestQeoEstimate && latestQeoEstimate.tradingDate !== data.sessionDate && (
-              <p role="status" className="text-[11px] leading-5 text-amber-100/80">
+              <p role="status" className="text-xs leading-5 text-amber-200/90">
                 Chưa có ước tính cho phiên {data.sessionDate}; giá trị bên dưới thuộc phiên {latestQeoEstimate.tradingDate}.
               </p>
             )}
             {latestQeoEstimate && (
-              <div className="space-y-2 text-[11px] leading-5 text-slate-400">
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="space-y-2.5 text-xs leading-5 text-slate-300">
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {(["PE", "PB"] as const).map((metric) => {
                     const isPe = metric === "PE"
                     const value = isPe ? latestQeoEstimate.pe : latestQeoEstimate.pb
@@ -771,16 +771,16 @@ export function MarketHealthView({ data, history = [] }: MarketHealthViewProps) 
                     const coverage = isPe ? latestQeoEstimate.peMarketCapCoveragePct : latestQeoEstimate.pbMarketCapCoveragePct
                     const ratioName = isPe ? "P/E" : "P/B"
                     return (
-                      <div key={metric} className="rounded-lg border border-white/[0.07] bg-black/15 px-2.5 py-2">
-                        <p className="font-semibold text-amber-200">{ratioName} (trừ VIN) · nhóm có {ratioName} dương</p>
-                        <p className="font-mono text-slate-200">{value == null ? "—" : value.toFixed(2)}</p>
-                        <p>{memberCount}/{totalMemberCount} mã · {coverage == null ? "chưa có độ phủ vốn hóa" : `${coverage.toFixed(2)}% vốn hóa`}</p>
+                      <div key={metric} className="rounded-xl border border-white/[0.08] bg-[#112031] px-3.5 py-3">
+                        <p className="text-xs font-semibold text-amber-200">{ratioName} (trừ VIN) · nhóm có {ratioName} dương</p>
+                        <p className="mt-1 font-mono text-xl font-extrabold tabular-nums text-white">{value == null ? "—" : value.toFixed(2)}</p>
+                        <p className="mt-1 text-xs text-slate-300 tabular-nums">{memberCount}/{totalMemberCount} mã · {coverage == null ? "chưa có độ phủ vốn hóa" : `${coverage.toFixed(2)}% vốn hóa`}</p>
                       </div>
                     )
                   })}
                 </div>
                 {latestQeoEstimate.status === "unavailable" && (
-                  <p className="rounded-lg border border-amber-300/20 bg-amber-300/[0.05] px-3 py-2 text-amber-100/80">
+                  <p className="rounded-lg border border-amber-300/25 bg-amber-300/[0.08] px-3.5 py-2.5 text-xs text-amber-100">
                     Phiên {latestQeoEstimate.tradingDate}: {qeoUnavailableCopy(latestQeoEstimate.unavailableReason)}
                   </p>
                 )}
@@ -790,13 +790,13 @@ export function MarketHealthView({ data, history = [] }: MarketHealthViewProps) 
                   {` · ${latestQeoEstimate.sourceHoseCount} mã HOSE quan sát, ${latestQeoEstimate.retainedMemberCount} mã sau loại VIC/VHM`}
                   {latestQeoEstimate.providerBreadthCount == null ? "" : ` · đối chiếu độ rộng VNINDEX ${latestQeoEstimate.providerBreadthCount} mã`}
                 </p>
-                <p>
+                <p className="text-slate-400">
                   VNI (trừ VIN) nối phiên theo vốn hóa tham chiếu từ biến động giá KFSP; P/E/P/B (trừ VIN) là trung bình điều hòa theo vốn hóa của nhóm có bội số dương. “Trừ VIN” ở đây loại đúng hai mã VIC và VHM. Mã thiếu, bằng 0 hoặc âm không tham gia mẫu số; số mã và độ phủ vốn hóa được hiển thị ở trên.
                 </p>
               </div>
             )}
             {!latestQeoEstimate && (
-              <p className="text-[11px] leading-5 text-slate-500">
+              <p className="text-xs leading-5 text-slate-400">
                 Lịch sử chỉ lưu các phiên EOD thực tế sau khi nguồn đầy đủ. Phiên thiếu dữ liệu không được nối qua hoặc dựng ngược từ lịch sử cũ.
               </p>
             )}
@@ -811,9 +811,11 @@ export function MarketHealthView({ data, history = [] }: MarketHealthViewProps) 
 export function MarketSentimentCard({ data }: { data: MarketCloseDashboardData }) {
   const score = data.dailySummary.sentimentScore
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-[#07131d]/90 p-4 sm:p-5 shadow-xl">
+    <div className="rounded-2xl border border-white/[0.09] bg-[#0a1420] shadow-[0_12px_36px_-24px_rgba(0,0,0,0.8)]">
       <MarketWidgetChildHeader icon={HeartPulse} title="Chỉ báo tâm lý" description="Đo lường mức độ hưng phấn / sợ hãi" asOf={data.asOf} quality={data.qualityStatus} />
-      {score == null ? <div className="flex h-[210px] items-center justify-center text-sm text-slate-500">Chưa có dữ liệu chỉ báo tâm lý.</div> : <SentimentGauge score={score} />}
+      <div className="p-4 sm:p-5">
+        {score == null ? <div className="flex h-[210px] items-center justify-center text-sm text-slate-400">Chưa có dữ liệu chỉ báo tâm lý.</div> : <SentimentGauge score={score} />}
+      </div>
     </div>
   )
 }
@@ -845,10 +847,10 @@ function SentimentHistoryTooltip({ active, payload }: { active?: boolean; payloa
   if (!active || !point || point.value == null) return null
   const sentimentLabel = getSentimentHistoryLabel(point.value)
   return (
-    <div className="rounded-lg border border-white/15 bg-[#08131e] p-2.5 shadow-xl">
-      <p className="font-mono text-[11px] text-slate-400">{point.tradingDate}</p>
-      <div className="mt-1 flex items-center gap-2">
-        <span className={`rounded ${getSentimentScoreBadgeClass(point.value)} px-1.5 py-0.5 font-mono text-sm font-black text-slate-950`}>{point.value.toFixed(0)}</span>
+    <div className="rounded-lg border border-white/15 bg-[#08131e] p-3 shadow-xl">
+      <p className="font-mono text-xs text-slate-300">{point.tradingDate}</p>
+      <div className="mt-1.5 flex items-center gap-2">
+        <span className={`rounded ${getSentimentScoreBadgeClass(point.value)} px-2 py-0.5 font-mono text-sm font-black tabular-nums text-slate-950`}>{point.value.toFixed(0)}</span>
         <span className="text-sm font-semibold text-slate-100">{sentimentLabel}</span>
       </div>
     </div>
@@ -870,7 +872,7 @@ export function MarketSentimentHistoryCard({ data }: { data: MarketCloseDashboar
   }, [history, rangeDays])
 
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-[#07131d]/90 p-4 shadow-xl sm:p-5">
+    <div className="rounded-2xl border border-white/[0.09] bg-[#0a1420] shadow-[0_12px_36px_-24px_rgba(0,0,0,0.8)]">
       <MarketWidgetChildHeader
         icon={BarChart3}
         title="Lịch sử chỉ báo tâm lý"
@@ -879,27 +881,28 @@ export function MarketSentimentHistoryCard({ data }: { data: MarketCloseDashboar
         quality={data.qualityStatus}
         actions={
           <div className="flex items-center gap-2">
-            <label htmlFor="market-sentiment-history-range" className="text-xs font-medium text-slate-400">Hiển thị</label>
+            <label htmlFor="market-sentiment-history-range" className="text-xs font-medium text-slate-300">Hiển thị</label>
             <select
               id="market-sentiment-history-range"
               value={rangeDays}
               onChange={(event) => setRangeDays(Number(event.target.value))}
-              className="h-8 rounded-md border border-white/10 bg-[#08131e] px-2 font-mono text-xs font-bold text-slate-200 outline-none focus:border-cyan-400/50"
+              className="h-9 rounded-lg border border-white/15 bg-[#0c1724] px-3 font-mono text-xs font-bold text-slate-100 outline-none focus:border-cyan-400/60"
             >
               {SENTIMENT_HISTORY_RANGES.map((range) => <option key={range.days} value={range.days}>{range.label}</option>)}
             </select>
           </div>
         }
       />
+      <div className="p-4 sm:p-5">
       {visibleHistory.length === 0 ? (
-        <div className="flex h-[210px] items-center justify-center text-sm text-slate-500">Chưa có lịch sử chỉ báo tâm lý.</div>
+        <div className="flex h-[210px] items-center justify-center text-sm text-slate-400">Chưa có lịch sử chỉ báo tâm lý.</div>
       ) : (
-        <div className="mt-2 h-[210px] w-full">
+        <div className="h-[210px] w-full">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={visibleHistory} margin={{ top: 12, right: 8, left: -24, bottom: 0 }}>
               <CartesianGrid stroke={GRID_COLOR} vertical={false} strokeDasharray="3 3" />
-              <XAxis dataKey="tradingDate" axisLine={{ stroke: "rgba(255,255,255,0.16)" }} tickLine={false} tick={{ fill: AXIS_COLOR, fontSize: 9, fontFamily: "monospace" }} minTickGap={28} tickFormatter={(value) => String(value).slice(5)} />
-              <YAxis domain={[0, 100]} ticks={[0, 30, 45, 56, 71, 100]} axisLine={false} tickLine={false} tick={{ fill: AXIS_COLOR, fontSize: 9, fontFamily: "monospace" }} />
+              <XAxis dataKey="tradingDate" axisLine={{ stroke: "rgba(255,255,255,0.16)" }} tickLine={false} tick={{ fill: AXIS_COLOR, fontSize: 11, fontFamily: "monospace" }} minTickGap={28} tickFormatter={(value) => String(value).slice(5)} />
+              <YAxis domain={[0, 100]} ticks={[0, 30, 45, 56, 71, 100]} axisLine={false} tickLine={false} tick={{ fill: AXIS_COLOR, fontSize: 11, fontFamily: "monospace" }} />
               <ReferenceLine y={30} stroke="rgba(244,63,94,0.4)" strokeDasharray="3 3" />
               <ReferenceLine y={45} stroke="rgba(251,191,36,0.35)" strokeDasharray="3 3" />
               <ReferenceLine y={56} stroke="rgba(148,163,184,0.3)" strokeDasharray="3 3" />
@@ -917,6 +920,7 @@ export function MarketSentimentHistoryCard({ data }: { data: MarketCloseDashboar
           </ResponsiveContainer>
         </div>
       )}
+      </div>
     </div>
   )
 }

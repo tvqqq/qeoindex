@@ -333,11 +333,11 @@ export function StockRankingTable({
   return (
     <div className="w-full overflow-x-auto">
       <Table className="w-full min-w-[1400px] table-fixed font-ticker">
-        <colgroup><col className="w-[18%]" /><col className="w-[7%]" /><col className="w-[9%]" /><col className="w-[7%]" /><col className="w-[7%]" /><col className="w-[8%]" /><col className="w-[5%]" /><col className="w-[5%]" /><col className="w-[9%]" /><col className="w-[7%]" /><col className="w-[7%]" /><col className="w-[11%]" /></colgroup>
-        <TableHeader className="sticky top-0 z-20 bg-[#05090f]">
+        <colgroup><col className="w-[16%]" /><col className="w-[7%]" /><col className="w-[8.5%]" /><col className="w-[7%]" /><col className="w-[7%]" /><col className="w-[8%]" /><col className="w-[5%]" /><col className="w-[5%]" /><col className="w-[9%]" /><col className="w-[8.5%]" /><col className="w-[9%]" /><col className="w-[10%]" /></colgroup>
+        <TableHeader className="sticky top-0 z-20 bg-[#071019]">
           <TableRow className="border-white/[0.08] hover:bg-transparent">
-            <SortableHead sortKey="ticker" activeKey={sort.key} direction={sort.direction} onSort={onSort} label="# · Cổ phiếu / Ngành" className="h-14 px-2 text-xs font-extrabold uppercase text-muted-2" />
-            <SortableHead sortKey="price" activeKey={sort.key} direction={sort.direction} onSort={onSort} definition={overviewField("price")} metricKey="price" onOpenGuide={onOpenGuide} className="px-1 text-xs font-extrabold uppercase text-muted-2" />
+            <SortableHead sortKey="ticker" activeKey={sort.key} direction={sort.direction} onSort={onSort} label="# · Cổ phiếu / Ngành" className="h-14 px-2 text-xs font-extrabold uppercase text-slate-300" />
+            <SortableHead sortKey="price" activeKey={sort.key} direction={sort.direction} onSort={onSort} definition={overviewField("price")} metricKey="price" onOpenGuide={onOpenGuide} className="px-1 text-xs font-extrabold uppercase text-slate-300" />
             <SortableHead sortKey="marketCapBillion" activeKey={sort.key} direction={sort.direction} onSort={onSort} label="Vốn hóa" metricKey="market_cap_billion" onOpenGuide={onOpenGuide} className="px-1 text-xs font-extrabold uppercase text-cyan-200" />
             <SortableHead sortKey="canslimScore" activeKey={sort.key} direction={sort.direction} onSort={onSort} definition={overviewField("kfsp_canslim_score")} metricKey="kfsp_canslim_score" onOpenGuide={onOpenGuide} className="px-1 text-xs font-extrabold uppercase text-emerald-300" />
             <SortableHead sortKey="score4m" activeKey={sort.key} direction={sort.direction} onSort={onSort} definition={overviewField("kfsp_score_4m")} metricKey="kfsp_score_4m" onOpenGuide={onOpenGuide} className="px-1 text-xs font-extrabold uppercase text-amber-300" />
@@ -368,38 +368,38 @@ export function StockRankingTable({
                     onOpenStock(row)
                   }
                 }}
-                className="group cursor-pointer border-white/[0.065] bg-[#07101a]/35 outline-none transition-colors hover:bg-cyan-300/[0.035] hover:shadow-[inset_3px_0_0_rgba(103,232,249,.7),0_0_24px_-16px_rgba(103,232,249,.7)] focus-visible:bg-cyan-300/[0.04] focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-cyan-300/50"
+                className="group cursor-pointer border-white/[0.065] bg-[#07101a]/35 outline-none transition-colors hover:bg-cyan-300/[0.045] hover:shadow-[inset_3px_0_0_rgba(103,232,249,.7),0_0_24px_-16px_rgba(103,232,249,.7)] focus-visible:bg-cyan-300/[0.05] focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-cyan-300/50"
               >
-                <TableCell className="px-2 py-3.5">
+                <TableCell className="px-2.5 py-4">
                   <RatingTooltip row={row}>
-                    <div className="flex items-center gap-2">
-                      <span className="flex size-7 shrink-0 items-center justify-center rounded-md border border-white/[0.07] bg-white/[0.025] font-mono text-xs font-bold text-muted">{String(index + 1).padStart(2, "0")}</span>
+                    <div className="flex items-center gap-2.5">
+                      <span className="flex size-7 shrink-0 items-center justify-center rounded-md border border-white/[0.08] bg-white/[0.03] font-mono text-xs font-bold tabular-nums text-slate-300">{String(index + 1).padStart(2, "0")}</span>
                       <StockLogo symbol={row.ticker} size={36} className="shrink-0 rounded-full group-hover:shadow-[0_0_20px_-5px_rgba(103,232,249,.75)]" />
                       <div className="min-w-0">
                         <div className="flex items-center gap-1 font-ticker text-[16px] font-extrabold leading-none tracking-tight text-white group-hover:text-cyan-200">{row.ticker}</div>
-                        <div className="mt-1 flex items-center gap-1 text-[11px] font-bold uppercase text-cyan-300/80"><SectorIcon className="size-3 shrink-0" /><span className="truncate">{row.sector}</span></div>
+                        <div className="mt-1 flex items-center gap-1 text-xs font-semibold uppercase text-cyan-300/90"><SectorIcon className="size-3 shrink-0" /><span className="truncate">{row.sector}</span></div>
                       </div>
                     </div>
                   </RatingTooltip>
                 </TableCell>
                 <TableCell className="px-1 text-center">
-                  <div className={cn("font-mono text-[14px] font-bold leading-tight tracking-tight", rowPositive ? "text-up" : (row.changePercent ?? 0) < 0 ? "text-down" : "text-ref")}>{formatPrice(row.price)}</div>
+                  <div className={cn("font-mono text-[15px] font-bold leading-tight tabular-nums tracking-tight", rowPositive ? "text-up" : (row.changePercent ?? 0) < 0 ? "text-down" : "text-ref")}>{formatPrice(row.price)}</div>
                   <div className="mt-1 flex justify-center"><MarketChangePill value={row.changePercent} tone={rowTone} compact /></div>
                 </TableCell>
-                <TableCell className="px-1 text-center font-mono text-xs font-bold text-cyan-100">{formatMarketCapBillion(row.marketCapBillion)}</TableCell>
+                <TableCell className="px-1 text-center font-mono text-sm font-bold tabular-nums text-cyan-100">{formatMarketCapBillion(row.marketCapBillion)}</TableCell>
                 <TableCell className="px-1 text-center"><ScorePill value={row.canslimScore} tone="emerald" icon={Target} label="Điểm CANSLIM" description={overviewField("kfsp_canslim_score").description} metricKey="kfsp_canslim_score" onOpenGuide={onOpenGuide} /></TableCell>
                 <TableCell className="px-1 text-center"><ScorePill value={row.score4m} tone="amber" icon={Bolt} label="Điểm 4M" description={overviewField("kfsp_score_4m").description} metricKey="kfsp_score_4m" onOpenGuide={onOpenGuide} /></TableCell>
-                <TableCell className="px-1 text-center"><Badge variant="outline" className={cn("gap-1 border-white/10 bg-white/[0.03] px-1.5 text-xs font-bold", row.pricePotential?.startsWith("Tăng") ? "text-up" : row.pricePotential?.startsWith("Giảm") ? "text-down" : "text-ref")}>{row.pricePotential?.startsWith("Giảm") ? <TrendingDown className="size-3.5" /> : <TrendingUp className="size-3.5" />}{row.pricePotential || "—"}</Badge></TableCell>
+                <TableCell className="px-1 text-center"><Badge variant="outline" className={cn("gap-1 border-white/10 bg-white/[0.03] px-2 text-xs font-bold", row.pricePotential?.startsWith("Tăng") ? "text-up" : row.pricePotential?.startsWith("Giảm") ? "text-down" : "text-ref")}>{row.pricePotential?.startsWith("Giảm") ? <TrendingDown className="size-3.5" /> : <TrendingUp className="size-3.5" />}{row.pricePotential || "—"}</Badge></TableCell>
                 <TableCell className="px-1 text-center"><ScorePill value={row.rsShort ?? row.scoreComponents.momentum} tone="cyan" icon={Zap} label="RSs" description={overviewField("rs_short").description} metricKey="rs_short" onOpenGuide={onOpenGuide} /></TableCell>
                 <TableCell className="px-1 text-center"><ScorePill value={row.rsMedium ?? row.scoreComponents.moneyFlow} tone="violet" icon={Radar} label="RSm" description={overviewField("rs_medium").description} metricKey="rs_medium" onOpenGuide={onOpenGuide} /></TableCell>
                 <TableCell className="px-1 text-center"><RrgBadge value={row.stockRrgState} /></TableCell>
-                <TableCell className="px-1 text-center"><span className={cn("inline-flex items-center gap-1 font-mono text-xs font-bold sm:text-sm", metricTone(row.weeklyChangePercent, overviewField("weekly_change_pct")))}><CalendarDays className="size-3.5" />{formatPercent(row.weeklyChangePercent)}</span></TableCell>
-                <TableCell className="px-1 text-center"><span className={cn("inline-flex items-center gap-1 font-mono text-xs font-bold sm:text-sm", metricTone(row.monthlyChangePercent, overviewField("monthly_change_pct")))}><CalendarRange className="size-3.5" />{formatPercent(row.monthlyChangePercent)}</span></TableCell>
-                <TableCell className="px-1 text-center"><div className="flex items-center justify-center gap-1"><strong className={cn("flex size-9 items-center justify-center rounded-lg border font-mono text-base font-black sm:size-10", row.ratingScore >= 80 ? "border-up/35 bg-up/10 text-up" : row.ratingScore >= 65 ? "border-ref/35 bg-ref/10 text-ref" : "border-down/35 bg-down/10 text-down")}>{row.ratingScore}</strong><ArrowRight className="size-3.5 text-muted transition-transform group-hover:translate-x-1 group-hover:text-cyan-300" /></div></TableCell>
+                <TableCell className="px-1 text-center"><span className={cn("inline-flex items-center gap-1 font-mono text-sm font-bold tabular-nums", metricTone(row.weeklyChangePercent, overviewField("weekly_change_pct")))}><CalendarDays className="size-3.5" />{formatPercent(row.weeklyChangePercent)}</span></TableCell>
+                <TableCell className="px-1 text-center"><span className={cn("inline-flex items-center gap-1 font-mono text-sm font-bold tabular-nums", metricTone(row.monthlyChangePercent, overviewField("monthly_change_pct")))}><CalendarRange className="size-3.5" />{formatPercent(row.monthlyChangePercent)}</span></TableCell>
+                <TableCell className="px-1 text-center"><div className="flex items-center justify-center gap-1.5"><strong className={cn("flex size-10 items-center justify-center rounded-lg border font-mono text-base font-black tabular-nums sm:text-lg", row.ratingScore >= 80 ? "border-up/35 bg-up/10 text-up" : row.ratingScore >= 65 ? "border-ref/35 bg-ref/10 text-ref" : "border-down/35 bg-down/10 text-down")}>{row.ratingScore}</strong><ArrowRight className="size-4 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-cyan-300" /></div></TableCell>
               </TableRow>
             )
           })}
-          {!rows.length ? <TableRow><TableCell colSpan={12} className="h-32 text-center text-sm text-muted-2">{emptyMessage}</TableCell></TableRow> : null}
+          {!rows.length ? <TableRow><TableCell colSpan={12} className="h-32 text-center text-sm text-slate-300">{emptyMessage}</TableCell></TableRow> : null}
         </TableBody>
       </Table>
     </div>

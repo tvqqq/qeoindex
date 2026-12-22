@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Fragment, useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import {
   Activity,
   ArrowDown,
@@ -15,7 +15,6 @@ import {
   CalendarDays,
   CalendarRange,
   ChevronDown,
-  ChevronRight,
   ChevronsUpDown,
   CircleAlert,
   Compass,
@@ -67,7 +66,7 @@ import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import type { InsightsDashboardData, InsightsRatingRow, InsightsSectorSummary, KfspMetricValue } from "@/modules/research/insights/data"
+import type { InsightsDashboardData, InsightsRatingRow, KfspMetricValue } from "@/modules/research/insights/data"
 import { getMetricSemantic } from "@/modules/research/insights/metric-semantics"
 import { calculateRatingModel, historyDelta, type RatingDimension, type RatingModelSnapshot } from "@/modules/research/insights/rating-model"
 import { cn } from "@/modules/shared/ui/cn"
@@ -442,24 +441,6 @@ function ScorePill({
   )
 }
 
-function sectorSortValue(row: InsightsSectorSummary, key: RatingSortKey): string | number | null {
-  const mapping: Record<RatingSortKey, string | number | null> = {
-    ticker: row.sector,
-    price: row.averagePrice,
-    marketCapBillion: row.totalMarketCapBillion,
-    canslimScore: row.averageCanslimScore,
-    score4m: row.averageScore4m,
-    pricePotential: row.stockCount ? row.pricePotentialUpCount / row.stockCount * 100 : null,
-    rsShort: row.averageRsShort,
-    rsMedium: row.averageRsMedium,
-    stockRrgState: row.dominantRrgState,
-    weeklyChangePercent: row.averageWeeklyChangePercent,
-    monthlyChangePercent: row.averageMonthlyChangePercent,
-    ratingScore: row.averageRatingScore,
-  }
-  return mapping[key]
-}
-
 function RatingTooltip({ row, children }: { row: InsightsRatingRow; children: React.ReactElement }) {
   return (
     <Tooltip>
@@ -688,7 +669,7 @@ function AccumulationHeatmap({ row }: { row: InsightsRatingRow }) {
             <div className="w-36 shrink-0 font-ticker text-xs font-bold text-muted-2">Snapshot ngày</div>
             <div className="flex flex-1 gap-1.5">
               {columns.map((col) => (
-                <div key={col.fullDate} className="flex-1 text-center font-mono text-[10px] font-bold text-muted-2">
+                <div key={col.fullDate} className="flex-1 text-center font-mono text-xs font-semibold text-slate-300 tabular-nums">
                   {col.date}
                 </div>
               ))}
@@ -865,22 +846,22 @@ function RatingDialog({ row, onOpenChange }: { row: InsightsRatingRow | null; on
             <StockLogo
               symbol={row.ticker}
               size={32}
-              className="shrink-0 rounded-full border-white/40 drop-shadow-[0_0_8px_rgba(255,255,255,0.75)]"
+              className="shrink-0 rounded-full border-white/30"
             />
-            <DialogTitle className="font-ticker text-xl sm:text-2xl font-extrabold italic bg-gradient-to-br from-white via-cyan-100 to-emerald-200 bg-clip-text text-transparent pr-2 drop-shadow-[0_0_15px_rgba(34,211,238,0.2)] tracking-tight shrink-0 select-none m-0">
+            <DialogTitle className="m-0 shrink-0 select-none bg-gradient-to-br from-white via-cyan-100 to-emerald-200 bg-clip-text pr-2 font-ticker text-xl font-extrabold italic tracking-tight text-transparent sm:text-2xl">
               {row.ticker}
             </DialogTitle>
-            <span className="hidden sm:inline-block font-ticker text-xs font-semibold text-slate-300 truncate max-w-xs">
+            <span className="hidden max-w-xs truncate font-ticker text-xs font-semibold text-slate-200 sm:inline-block">
               {row.companyName}
             </span>
             {row.exchange ? (
-              <span className="hidden md:inline-flex rounded-full bg-white/[0.08] border border-white/[0.12] px-2 py-0.5 font-ticker text-[9.5px] font-bold text-white/70 uppercase tracking-wider shrink-0 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)]">
+              <span className="hidden shrink-0 rounded-full border border-white/15 bg-white/[0.08] px-2.5 py-0.5 font-ticker text-xs font-bold uppercase tracking-wider text-slate-200 md:inline-flex">
                 {row.exchange}
               </span>
             ) : null}
             {row.isTop100 && (
-              <Badge variant="outline" className="border-amber-400/40 bg-amber-400/10 text-amber-300 font-ticker text-[10px] font-bold shrink-0 hidden lg:inline-flex">
-                <Crown className="size-3" /> Top Stocks{row.top100Rank ? ` · #${row.top100Rank}` : ""}
+              <Badge variant="outline" className="hidden shrink-0 border-amber-400/40 bg-amber-400/10 font-ticker text-xs font-bold text-amber-200 lg:inline-flex">
+                <Crown className="size-3.5" /> Top Stocks{row.top100Rank ? ` · #${row.top100Rank}` : ""}
               </Badge>
             )}
           </div>
@@ -891,7 +872,7 @@ function RatingDialog({ row, onOpenChange }: { row: InsightsRatingRow | null; on
             <div className="flex items-center gap-2">
               <span
                 className={cn(
-                  "font-mono text-lg sm:text-xl font-black tracking-tight rounded px-1 transition-colors drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]",
+                  "rounded px-1 font-mono text-lg font-black tabular-nums tracking-tight transition-colors sm:text-xl",
                   (row.changePercent ?? 0) > 0 ? "text-up" : (row.changePercent ?? 0) < 0 ? "text-down" : "text-ref"
                 )}
               >
@@ -1031,12 +1012,12 @@ function RatingDialog({ row, onOpenChange }: { row: InsightsRatingRow | null; on
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-2">
-                      <div className="rounded-xl bg-white/[0.03] p-3"><span className="text-[11px] font-bold text-muted-2">Cách đỉnh 52W</span><div className="mt-1.5 font-mono text-base font-black text-white">{metricDisplay("distance_to_52w_high_pct")}</div></div>
-                      <div className="rounded-xl bg-white/[0.03] p-3"><span className="text-[11px] font-bold text-muted-2">Cách đáy 52W</span><div className="mt-1.5 font-mono text-base font-black text-white">{metricDisplay("distance_to_52w_low_pct")}</div></div>
-                      <div className="rounded-xl bg-white/[0.03] p-3"><span className="text-[11px] font-bold text-muted-2">Volume vs trước</span><div className="mt-1.5 font-mono text-base font-black text-white">{metricDisplay("volume_vs_previous_session_pct")}</div></div>
-                      <div className="rounded-xl bg-white/[0.03] p-3"><span className="text-[11px] font-bold text-muted-2">GTGD vs trước</span><div className="mt-1.5 font-mono text-base font-black text-white">{metricDisplay("traded_value_vs_previous_session_pct")}</div></div>
+                      <div className="rounded-xl bg-[#112031] p-3"><span className="text-xs font-semibold text-slate-300">Cách đỉnh 52W</span><div className="mt-1.5 font-mono text-base font-extrabold tabular-nums text-white">{metricDisplay("distance_to_52w_high_pct")}</div></div>
+                      <div className="rounded-xl bg-[#112031] p-3"><span className="text-xs font-semibold text-slate-300">Cách đáy 52W</span><div className="mt-1.5 font-mono text-base font-extrabold tabular-nums text-white">{metricDisplay("distance_to_52w_low_pct")}</div></div>
+                      <div className="rounded-xl bg-[#112031] p-3"><span className="text-xs font-semibold text-slate-300">Volume vs trước</span><div className="mt-1.5 font-mono text-base font-extrabold tabular-nums text-white">{metricDisplay("volume_vs_previous_session_pct")}</div></div>
+                      <div className="rounded-xl bg-[#112031] p-3"><span className="text-xs font-semibold text-slate-300">GTGD vs trước</span><div className="mt-1.5 font-mono text-base font-extrabold tabular-nums text-white">{metricDisplay("traded_value_vs_previous_session_pct")}</div></div>
                     </div>
-                    <div className="mt-2.5 rounded-xl border border-white/[0.06] bg-white/[0.02] p-2.5 text-[11px] font-semibold text-muted-2">KLGD TB 50P <strong className="font-mono text-white">{compactVolume(row.volume)}</strong> · Vốn hóa <strong className="font-mono text-white">{row.marketCapBillion == null ? "—" : formatMarketCapBillion(row.marketCapBillion)}</strong></div>
+                    <div className="mt-2.5 rounded-xl border border-white/[0.08] bg-[#0d1926] p-3 text-xs font-semibold text-slate-300 tabular-nums">KLGD TB 50P <strong className="font-mono text-white">{compactVolume(row.volume)}</strong> · Vốn hóa <strong className="font-mono text-white">{row.marketCapBillion == null ? "—" : formatMarketCapBillion(row.marketCapBillion)}</strong></div>
                   </div>
                 </div>
 
@@ -1325,7 +1306,6 @@ export function InsightsDashboard({ data, initialTicker }: { data: InsightsDashb
     if (!initialTicker) return null
     return data.ratings.find((r) => r.ticker.toUpperCase() === initialTicker.toUpperCase()) || null
   })
-  const [expandedSectors, setExpandedSectors] = useState<Set<string>>(new Set())
   const [guideOpen, setGuideOpen] = useState(false)
   const [guideMetricKey, setGuideMetricKey] = useState<string | null>(null)
 
@@ -1367,67 +1347,71 @@ export function InsightsDashboard({ data, initialTicker }: { data: InsightsDashb
       .sort((left, right) => compareRatingValues(left[sort.key], right[sort.key], sort.direction) || left.ticker.localeCompare(right.ticker))
   }, [data.ratings, query, sectorFilter, sort])
 
-  const showSectorGroups = false
-
-  const sortedSectorSummaries = useMemo(() => [...data.sectorSummaries]
-    .sort((left, right) => compareRatingValues(sectorSortValue(left, sort.key), sectorSortValue(right, sort.key), sort.direction) || left.sector.localeCompare(right.sector, "vi")), [data.sectorSummaries, sort])
-
-  // Sector child stocks map
-  const sectorChildStocksMap = useMemo(() => {
-    const map = new Map<string, InsightsRatingRow[]>()
-    for (const sector of sectors) {
-      const children = data.ratings
-        .filter((row) => row.sector === sector)
-        .sort((left, right) => compareRatingValues(left[sort.key], right[sort.key], sort.direction) || left.ticker.localeCompare(right.ticker))
-      map.set(sector, children)
-    }
-    return map
-  }, [data.ratings, sectors, sort])
-
   const handleSort = (key: RatingSortKey) => {
     setSort((current) => current.key === key
       ? { key, direction: current.direction === "asc" ? "desc" : "asc" }
       : { key, direction: "desc" })
   }
 
-  const toggleSector = (sector: string) => {
-    setExpandedSectors((prev) => {
-      const next = new Set(prev)
-      if (next.has(sector)) next.delete(sector)
-      else next.add(sector)
-      return next
-    })
-  }
-
   return (
     <div className="insights-liquid-shell min-h-screen bg-background text-foreground" data-insights-liquid-glass>
       <TopNav />
       <main className="relative mx-auto w-full max-w-[1880px] px-3 pb-16 pt-5 sm:px-5 lg:px-6">
-        <section className="insights-glass-header flex flex-col justify-between gap-5 rounded-2xl border border-white/[0.07] bg-[#08151c]/75 px-4 py-4 sm:px-5 lg:flex-row lg:items-center">
-          <div>
-            <div className="flex items-center gap-3.5 sm:gap-4">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-teal-300/20 bg-teal-300/[0.08]">
-                <Sparkles className="size-5 text-teal-200" />
+        <section className="insights-glass-header rounded-2xl border border-white/[0.09] bg-[#0a1420] px-5 py-5 sm:px-6 sm:py-6">
+          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
+            <div>
+              <div className="flex items-center gap-3.5 sm:gap-4">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-brand/25 bg-brand/10">
+                  <Sparkles className="size-5 text-brand" />
+                </div>
+                <div>
+                  <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-brand">QeoIndex Financial Center</p>
+                  <h1 className="font-ticker text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Insights thị trường</h1>
+                </div>
               </div>
-              <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.24em] text-teal-300/70">QeoIndex Financial Center</p>
-                <h1 className="font-ticker text-2xl font-extrabold tracking-[-0.03em] text-white sm:text-3xl">Insights thị trường</h1>
+              <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-slate-300 sm:ml-[60px] sm:text-base">
+                Một nhịp đọc rõ ràng từ sức khỏe thị trường đến ngành nghề và cổ phiếu dẫn dắt.
+              </p>
+            </div>
+            <div className="flex flex-col items-start gap-2.5 sm:items-end">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-[#0d1926] px-3.5 py-2 font-mono text-xs font-semibold text-slate-200 tabular-nums">
+                  <CalendarDays className="size-4 text-emerald-400" />
+                  <span>{DATE_FORMAT.format(new Date(data.generatedAt))}</span>
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => openGuide(null)}
+                  className="h-9 gap-1.5 border-white/15 bg-[#112031] px-3.5 text-xs font-bold text-white hover:border-brand/50 hover:bg-[#16293f] hover:text-white sm:text-sm"
+                >
+                  <BookOpen className="size-4 text-brand" /> Hướng dẫn chỉ số
+                </Button>
+              </div>
+              <div className={cn("flex items-center gap-2 rounded-lg border px-3.5 py-1.5 text-xs font-medium", data.marketClose?.isStale ? "border-amber-400/30 bg-amber-400/10 text-amber-100" : "border-white/10 bg-[#0d1926] text-slate-200")} role={data.marketClose?.isStale ? "status" : undefined}>
+                {data.marketClose?.isStale ? <CircleAlert className="size-4 shrink-0 text-amber-400" /> : <Database className="size-4 shrink-0 text-brand" />}
+                <span>{data.marketClose?.isStale ? <>Dữ liệu thị trường cũ (Stale) · phiên {data.marketClose.sessionDate}</> : "Snapshot sau phiên · dữ liệu đã chuẩn hóa"}</span>
               </div>
             </div>
-            <p className="mt-2 max-w-3xl text-xs font-medium leading-5 text-muted-2 sm:ml-14 sm:text-sm">
-              Một nhịp đọc từ sức khỏe thị trường đến ngành và cổ phiếu dẫn dắt.
-            </p>
           </div>
-          <div className="flex flex-col items-start gap-2.5 sm:items-end">
-            <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-muted-2">
-              <CalendarDays className="size-4 text-emerald-400" />
-              <span>{DATE_FORMAT.format(new Date(data.generatedAt))}</span>
-            </div>
-            <div className={cn("flex items-start gap-2 rounded-lg border px-3.5 py-2 text-xs", data.marketClose?.isStale ? "border-amber-400/30 bg-amber-400/[0.08] text-amber-100" : "border-white/[0.07] bg-white/[0.025] text-slate-500")} role={data.marketClose?.isStale ? "status" : undefined}>
-              {data.marketClose?.isStale ? <CircleAlert className="mt-0.5 size-3.5 shrink-0 text-amber-400" /> : <Database className="size-3.5 shrink-0 text-brand" />}
-              <span>{data.marketClose?.isStale ? <>Dữ liệu thị trường cũ (Stale) · phiên {data.marketClose.sessionDate}</> : "Snapshot sau phiên · dữ liệu đã chuẩn hóa"}</span>
-            </div>
-          </div>
+
+          <nav aria-label="Điều hướng nhanh Insights" className="mt-5 flex flex-wrap items-center gap-2 border-t border-white/[0.08] pt-4">
+            {[
+              { href: "#market-overview-title", label: "Bản đồ Bubbles" },
+              { href: "#market-intelligence-title", label: "Nhịp đập & Sức khỏe" },
+              { href: "#market-sectors-title", label: "Ngành nghề & Dòng tiền" },
+              { href: "#top-stocks-title", label: "Top cổ phiếu" },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="rounded-lg border border-white/[0.08] bg-[#0c1724] px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-brand/40 hover:bg-[#112031] hover:text-white"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
         </section>
 
         <section id="sau-phien" aria-labelledby="sau-phien-title" className="pt-6">
@@ -1451,264 +1435,88 @@ export function InsightsDashboard({ data, initialTicker }: { data: InsightsDashb
         </section>
 
         <section id="top-stocks" aria-labelledby="top-stocks-title" className="pt-8">
-          <details className="group rounded-2xl border border-white/[0.08] bg-[#07131d]/90 p-4 sm:p-5 open:bg-[#07131d] shadow-xl">
+          <details className="group rounded-2xl border border-white/[0.09] bg-[#0a1420] p-5 shadow-[0_12px_36px_-24px_rgba(0,0,0,0.8)] sm:p-6">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-brand/40">
               <div className="flex items-center gap-3.5 sm:gap-4">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-amber-400/20 bg-amber-400/[0.08] text-amber-300 shadow-sm">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-amber-300">
                   <Crown className="size-5" />
                 </div>
                 <div>
-                  <div className="text-[10px] font-mono font-black uppercase tracking-[0.2em] text-brand">Signal ranking & screener</div>
-                  <h2 id="top-stocks-title" className="mt-0.5 text-xl font-bold text-white tracking-tight sm:text-2xl font-sans">Top cổ phiếu theo Điểm tổng hợp</h2>
-                  <p className="mt-0.5 text-xs font-medium text-slate-400 italic">Bấm để mở bảng xếp hạng và bộ lọc cổ phiếu chuyên sâu.</p>
+                  <div className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-brand">Signal ranking & screener</div>
+                  <h2 id="top-stocks-title" className="mt-0.5 font-sans text-xl font-extrabold tracking-tight text-white sm:text-2xl">Top cổ phiếu theo Điểm tổng hợp</h2>
+                  <p className="mt-0.5 text-sm font-normal not-italic text-slate-300">Bấm để mở bảng xếp hạng và bộ lọc cổ phiếu chuyên sâu.</p>
                 </div>
               </div>
-              <span className="flex shrink-0 items-center gap-2 text-xs font-bold text-brand">
+              <span className="flex shrink-0 items-center gap-2 rounded-lg border border-brand/25 bg-brand/10 px-3 py-1.5 text-xs font-bold text-brand tabular-nums sm:text-sm">
                 {data.ratings.length} mã
-                <ChevronDown className="size-5 transition-transform duration-200 group-open:rotate-180" />
+                <ChevronDown className="size-4 transition-transform duration-200 group-open:rotate-180" />
               </span>
             </summary>
-            <div className="mt-5 border-t border-white/[0.07] pt-4">
+            <div className="mt-5 border-t border-white/[0.08] pt-4">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <p className="text-xs font-medium text-muted-2">Điểm cao hỗ trợ so sánh, không phải lệnh mua.</p>
+                <p className="text-sm font-medium text-slate-300">Điểm cao hỗ trợ so sánh, không phải lệnh mua.</p>
                 <div className="flex items-center gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => openGuide(null)}
-                className="h-7 gap-1.5 border-white/10 bg-white/[0.04] text-xs font-bold text-white hover:bg-white/10 hover:text-white"
-              >
-                <BookOpen className="size-3.5 text-brand" /> Hiểu các chỉ số
-              </Button>
-              <Badge variant="outline" className={cn("h-7 px-3", data.ratingMode === "supabase" ? "border-up/30 bg-up/10 text-up" : "border-ref/30 bg-ref/10 text-ref")}>
-                {data.ratingMode === "supabase" ? "Nguồn KFSP · điểm tổng hợp" : "Chưa có snapshot"}
-              </Badge>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => openGuide(null)}
+                    className="h-9 gap-1.5 border-white/15 bg-[#112031] px-3 text-xs font-bold text-white hover:bg-[#16293f] hover:text-white"
+                  >
+                    <BookOpen className="size-4 text-brand" /> Hiểu các chỉ số
+                  </Button>
+                  <Badge variant="outline" className={cn("h-9 px-3 text-xs font-bold", data.ratingMode === "supabase" ? "border-up/30 bg-up/10 text-up" : "border-ref/30 bg-ref/10 text-ref")}>
+                    {data.ratingMode === "supabase" ? "Nguồn KFSP · điểm tổng hợp" : "Chưa có snapshot"}
+                  </Badge>
                 </div>
               </div>
             </div>
 
-          <Card className="mt-5 border border-white/[0.07] bg-panel/95 py-0 ring-0">
-            <CardHeader className="flex-col gap-4 border-b border-white/[0.06] p-4 xl:flex-row xl:items-center xl:justify-between">
+          <Card className="mt-4 border border-white/[0.08] bg-[#08121d] py-0 ring-0">
+            <CardHeader className="flex flex-col gap-4 border-b border-white/[0.08] p-4 sm:p-5 xl:flex-row xl:items-center xl:justify-between">
               <div className="flex w-full flex-col gap-3 sm:flex-row xl:w-auto">
-                <Badge variant="outline" className="h-10 justify-center border-brand/30 bg-brand/10 px-3 text-sm font-bold text-brand sm:min-w-28">
-        Tất cả · {data.ratings.length} mã
-      </Badge>
-      <Select value={sectorFilter} onValueChange={(value) => setSectorFilter(value ?? "all")}>
-                  <SelectTrigger aria-label="Lọc theo ngành" className="h-10 w-full min-w-64 border-white/10 bg-cell px-3 text-sm sm:text-base font-bold text-white hover:bg-white/[0.05] sm:w-80">
+                <Badge variant="outline" className="h-10 justify-center border-brand/30 bg-brand/10 px-3 text-sm font-bold text-brand tabular-nums sm:min-w-28">
+                  Tất cả · {data.ratings.length} mã
+                </Badge>
+                <Select value={sectorFilter} onValueChange={(value) => setSectorFilter(value ?? "all")}>
+                  <SelectTrigger aria-label="Lọc theo ngành" className="h-10 w-full min-w-64 border-white/15 bg-cell px-3 text-sm font-bold text-white hover:bg-white/[0.05] sm:w-80 sm:text-base">
                     <SelectValue>{sectorFilter === "all" ? "Ngành: Tất cả ngành" : `Ngành: ${sectorFilter}`}</SelectValue>
                   </SelectTrigger>
-                  <SelectContent align="start" className="max-h-96 border border-white/10 bg-[#111724] p-1 font-ticker text-sm sm:text-base text-white shadow-2xl">
+                  <SelectContent align="start" className="max-h-96 border border-white/10 bg-[#111724] p-1 font-ticker text-sm text-white shadow-2xl sm:text-base">
                     <SelectGroup>
-                      <SelectLabel className="px-2 py-2 font-bold uppercase tracking-wider text-muted-2 text-xs">Danh sách ngành</SelectLabel>
-                      <SelectItem value="all" className="px-3 py-2.5 text-sm sm:text-base focus:bg-brand/15 focus:text-brand">Tất cả ngành</SelectItem>
-                      {sectors.map((sector) => <SelectItem key={sector} value={sector} className="px-3 py-2.5 text-sm sm:text-base focus:bg-brand/15 focus:text-brand">Ngành: {sector}</SelectItem>)}
+                      <SelectLabel className="px-2 py-2 text-xs font-bold uppercase tracking-wider text-slate-300">Danh sách ngành</SelectLabel>
+                      <SelectItem value="all" className="px-3 py-2.5 text-sm focus:bg-brand/15 focus:text-brand sm:text-base">Tất cả ngành</SelectItem>
+                      {sectors.map((sector) => <SelectItem key={sector} value={sector} className="px-3 py-2.5 text-sm focus:bg-brand/15 focus:text-brand sm:text-base">Ngành: {sector}</SelectItem>)}
                     </SelectGroup>
                   </SelectContent>
                 </Select>
               </div>
               <div className="relative w-full lg:w-80">
-                <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
-                <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Tìm mã hoặc tên..." aria-label="Tìm mã cổ phiếu" className="h-10 border-white/10 bg-cell pl-9 text-sm sm:text-base text-white placeholder:text-muted focus-visible:border-brand/50 focus-visible:ring-brand/20" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+                <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Tìm mã hoặc tên..." aria-label="Tìm mã cổ phiếu" className="h-10 border-white/15 bg-cell pl-9 text-sm text-white placeholder:text-slate-400 focus-visible:border-brand/50 focus-visible:ring-brand/20 sm:text-base" />
               </div>
             </CardHeader>
             <CardContent className="p-0">
               <Table className="w-full table-fixed font-ticker">
-                <colgroup><col className="w-[18%]" /><col className="w-[7%]" /><col className="w-[9%]" /><col className="w-[7%]" /><col className="w-[7%]" /><col className="w-[8%]" /><col className="w-[5%]" /><col className="w-[5%]" /><col className="w-[9%]" /><col className="w-[7%]" /><col className="w-[7%]" /><col className="w-[11%]" /></colgroup>
-                <TableHeader className="sticky top-0 z-20 bg-[#05090f]">
+                <colgroup><col className="w-[16%]" /><col className="w-[7%]" /><col className="w-[8.5%]" /><col className="w-[7%]" /><col className="w-[7%]" /><col className="w-[8%]" /><col className="w-[5%]" /><col className="w-[5%]" /><col className="w-[9%]" /><col className="w-[8.5%]" /><col className="w-[9%]" /><col className="w-[10%]" /></colgroup>
+                <TableHeader className="sticky top-0 z-20 bg-[#071019]">
                   <TableRow className="border-white/[0.08] hover:bg-transparent">
-                    <SortableHead sortKey="ticker" activeKey={sort.key} direction={sort.direction} onSort={handleSort} label="# · Cổ phiếu / Ngành" className="h-14 px-2 text-xs font-extrabold uppercase text-muted-2" />
-                    <SortableHead sortKey="price" activeKey={sort.key} direction={sort.direction} onSort={handleSort} definition={overviewField("price")} metricKey="price" onOpenGuide={openGuide} className="px-1 text-xs font-extrabold uppercase text-muted-2" />
+                    <SortableHead sortKey="ticker" activeKey={sort.key} direction={sort.direction} onSort={handleSort} label="# · Cổ phiếu / Ngành" className="h-14 px-2 text-xs font-extrabold uppercase text-slate-300" />
+                    <SortableHead sortKey="price" activeKey={sort.key} direction={sort.direction} onSort={handleSort} definition={overviewField("price")} metricKey="price" onOpenGuide={openGuide} className="px-1 text-xs font-extrabold uppercase text-slate-300" />
                     <SortableHead sortKey="marketCapBillion" activeKey={sort.key} direction={sort.direction} onSort={handleSort} label="Vốn hóa" metricKey="market_cap_billion" onOpenGuide={openGuide} className="px-1 text-xs font-extrabold uppercase text-cyan-200" />
                     <SortableHead sortKey="canslimScore" activeKey={sort.key} direction={sort.direction} onSort={handleSort} definition={overviewField("kfsp_canslim_score")} metricKey="kfsp_canslim_score" onOpenGuide={openGuide} className="px-1 text-xs font-extrabold uppercase text-emerald-300" />
                     <SortableHead sortKey="score4m" activeKey={sort.key} direction={sort.direction} onSort={handleSort} definition={overviewField("kfsp_score_4m")} metricKey="kfsp_score_4m" onOpenGuide={openGuide} className="px-1 text-xs font-extrabold uppercase text-amber-300" />
                     <SortableHead sortKey="pricePotential" activeKey={sort.key} direction={sort.direction} onSort={handleSort} definition={overviewField("kfsp_price_potential")} metricKey="kfsp_price_potential" onOpenGuide={openGuide} className="px-1 text-xs font-extrabold uppercase text-ref" />
                     <SortableHead sortKey="rsShort" activeKey={sort.key} direction={sort.direction} onSort={handleSort} definition={overviewField("rs_short")} metricKey="rs_short" onOpenGuide={openGuide} className="px-1 text-xs font-extrabold uppercase text-cyan-300" />
                     <SortableHead sortKey="rsMedium" activeKey={sort.key} direction={sort.direction} onSort={handleSort} definition={overviewField("rs_medium")} metricKey="rs_medium" onOpenGuide={openGuide} className="px-1 text-xs font-extrabold uppercase text-violet-300" />
-                    <SortableHead sortKey="stockRrgState" activeKey={sort.key} direction={sort.direction} onSort={handleSort} definition={showSectorGroups ? RRG_FIELD_DEFINITIONS.sectorRrgState : RRG_FIELD_DEFINITIONS.stockRrgState} metricKey={showSectorGroups ? "kfsp_sector_rrg_state" : "kfsp_stock_rrg_state"} onOpenGuide={openGuide} className="px-1 text-xs font-extrabold uppercase text-cyan-300" />
+                    <SortableHead sortKey="stockRrgState" activeKey={sort.key} direction={sort.direction} onSort={handleSort} definition={RRG_FIELD_DEFINITIONS.stockRrgState} metricKey="kfsp_stock_rrg_state" onOpenGuide={openGuide} className="px-1 text-xs font-extrabold uppercase text-cyan-300" />
                     <SortableHead sortKey="weeklyChangePercent" activeKey={sort.key} direction={sort.direction} onSort={handleSort} definition={overviewField("weekly_change_pct")} metricKey="weekly_change_pct" onOpenGuide={openGuide} className="px-1 text-xs font-extrabold uppercase text-cyan-200" />
                     <SortableHead sortKey="monthlyChangePercent" activeKey={sort.key} direction={sort.direction} onSort={handleSort} definition={overviewField("monthly_change_pct")} metricKey="monthly_change_pct" onOpenGuide={openGuide} className="px-1 text-xs font-extrabold uppercase text-violet-200" />
                     <SortableHead sortKey="ratingScore" activeKey={sort.key} direction={sort.direction} onSort={handleSort} label="Điểm tổng hợp" metricKey="kfsp_composite_score" onOpenGuide={openGuide} className="px-1 text-xs font-extrabold uppercase text-brand" />
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {showSectorGroups && sortedSectorSummaries.map((sectorSummary, index) => {
-                    const isExpanded = expandedSectors.has(sectorSummary.sector)
-                    const SectorIcon = getSectorIcon(sectorSummary.sector)
-                    const childRows = sectorChildStocksMap.get(sectorSummary.sector) || []
-                    return (
-                      <Fragment key={sectorSummary.sector}>
-                        {/* Expandable Sector Parent Row */}
-                        <TableRow
-                          tabIndex={0}
-                          role="button"
-                          aria-expanded={isExpanded}
-                          aria-controls={`sector-children-${index}`}
-                          aria-label={`Nhóm ngành ${sectorSummary.sector}, ${sectorSummary.stockCount} mã, ${isExpanded ? "đang mở rộng" : "đang thu gọn"}`}
-                          onClick={() => toggleSector(sectorSummary.sector)}
-                          onKeyDown={(event) => {
-                            if (event.key === "Enter" || event.key === " ") {
-                              event.preventDefault()
-                              toggleSector(sectorSummary.sector)
-                            }
-                          }}
-                          className={cn(
-                            "group cursor-pointer border-white/[0.07] bg-[#07101a]/60 outline-none transition-colors hover:bg-cyan-300/[0.05] focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-cyan-300/50",
-                            isExpanded && "bg-[#0b1626]/80 border-cyan-300/20"
-                          )}
-                        >
-                          <TableCell className="px-2 py-3.5">
-                            <div className="flex items-center gap-2">
-                              <span className="flex size-6 shrink-0 items-center justify-center text-muted-2 group-hover:text-cyan-300 transition-colors">
-                                {isExpanded ? <ChevronDown className="size-4 text-cyan-300" /> : <ChevronRight className="size-4" />}
-                              </span>
-                              <span className="flex size-7 shrink-0 items-center justify-center rounded-md border border-cyan-300/15 bg-cyan-300/[0.06] font-mono text-xs font-bold text-cyan-300">
-                                {String(index + 1).padStart(2, "0")}
-                              </span>
-                              <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-violet-300/25 bg-violet-300/10 text-violet-300">
-                                <SectorIcon className="size-4" />
-                              </span>
-                              <div className="min-w-0">
-                                <div className="truncate text-sm sm:text-base font-extrabold uppercase text-white group-hover:text-cyan-200">
-                                  {sectorSummary.sector}
-                                </div>
-                                <div className="mt-0.5 truncate text-xs text-muted-2">
-                                  Σ {sectorSummary.stockCount} mã ({childRows.length} nạp) · Top Stocks {sectorSummary.stockCount} · Vốn hóa Σ {formatMarketCapBillion(sectorSummary.totalMarketCapBillion)}
-                                </div>
-                              </div>
-                            </div>
-                          </TableCell>
-                          <TableCell className="px-1 text-center font-mono text-xs text-muted-2 font-bold">—</TableCell>
-                          <TableCell className="px-1 text-center">
-                            <ScorePill value={sectorSummary.averageCanslimScore} tone="emerald" icon={Target} label="CANSLIM TB ngành" description="Điểm CANSLIM trung bình của ngành" metricKey="kfsp_canslim_score" onOpenGuide={openGuide} />
-                          </TableCell>
-                          <TableCell className="px-1 text-center">
-                            <ScorePill value={sectorSummary.averageScore4m} tone="amber" icon={Bolt} label="4M TB ngành" description="Điểm 4M trung bình của ngành" metricKey="kfsp_score_4m" onOpenGuide={openGuide} />
-                          </TableCell>
-                          <TableCell className="px-1 text-center">
-                            <Badge variant="outline" className="gap-1 border-up/25 bg-up/[0.08] px-1.5 text-xs font-bold text-up">
-                              <TrendingUp className="size-3.5" />{Math.round(sectorSummary.pricePotentialUpCount / Math.max(1, sectorSummary.stockCount) * 100)}% tăng
-                            </Badge>
-                          </TableCell>
-                          <TableCell className="px-1 text-center">
-                            <ScorePill value={sectorSummary.averageRsShort} tone="cyan" icon={Zap} label="RSs TB ngành" description={overviewField("rs_short").description} metricKey="rs_short" onOpenGuide={openGuide} />
-                          </TableCell>
-                          <TableCell className="px-1 text-center">
-                            <ScorePill value={sectorSummary.averageRsMedium} tone="violet" icon={Radar} label="RSm TB ngành" description={overviewField("rs_medium").description} metricKey="rs_medium" onOpenGuide={openGuide} />
-                          </TableCell>
-                          <TableCell className="px-1 text-center"><RrgBadge value={sectorSummary.dominantRrgState} /></TableCell>
-                          <TableCell className="px-1 text-center">
-                            <span className={cn("inline-flex items-center gap-1 font-mono text-xs sm:text-sm font-bold", (sectorSummary.averageWeeklyChangePercent || 0) >= 0 ? "text-up" : "text-down")}>
-                              <CalendarDays className="size-3.5" />{formatPercent(sectorSummary.averageWeeklyChangePercent)}
-                            </span>
-                          </TableCell>
-                          <TableCell className="px-1 text-center">
-                            <span className={cn("inline-flex items-center gap-1 font-mono text-xs sm:text-sm font-bold", (sectorSummary.averageMonthlyChangePercent || 0) >= 0 ? "text-up" : "text-down")}>
-                              <CalendarRange className="size-3.5" />{formatPercent(sectorSummary.averageMonthlyChangePercent)}
-                            </span>
-                          </TableCell>
-                          <TableCell className="px-1 text-center">
-                            <strong className={cn("inline-flex size-9 sm:size-10 items-center justify-center rounded-lg border font-mono text-base font-black", (sectorSummary.averageRatingScore || 0) >= 70 ? "border-up/30 bg-up/10 text-up" : "border-ref/30 bg-ref/10 text-ref")}>
-                              {sectorSummary.averageRatingScore == null ? "—" : Math.round(sectorSummary.averageRatingScore)}
-                            </strong>
-                          </TableCell>
-                        </TableRow>
-
-                        {isExpanded && childRows.length === 0 && (
-                          <TableRow className="border-white/[0.04] bg-[#050b14]/50">
-                            <TableCell colSpan={12} className="py-3 pl-12 text-xs italic text-muted-2">
-                              Chưa có mã chi tiết nạp sẵn từ dataset canonical Top Stocks cho ngành này.
-                            </TableCell>
-                          </TableRow>
-                        )}
-
-                        {isExpanded && childRows.map((child) => {
-                          const ChildSectorIcon = getSectorIcon(child.sector)
-                          const childPositive = (child.changePercent ?? 0) > 0
-                          const childTone = (child.changePercent ?? 0) > 0 ? "up" : (child.changePercent ?? 0) < 0 ? "down" : "ref"
-                          return (
-                            <TableRow
-                              key={`${sectorSummary.sector}-${child.ticker}-${child.asOfDate}`}
-                              tabIndex={0}
-                              role="button"
-                              aria-label={`Mở hồ sơ rating ${child.ticker}`}
-                              onClick={() => setSelectedRating(child)}
-                              onKeyDown={(event) => {
-                                if (event.key === "Enter" || event.key === " ") {
-                                  event.preventDefault()
-                                  setSelectedRating(child)
-                                }
-                              }}
-                              className="group cursor-pointer border-white/[0.045] bg-[#040810]/70 outline-none transition-colors hover:bg-cyan-300/[0.04] hover:shadow-[inset_3px_0_0_rgba(103,232,249,.7),0_0_24px_-16px_rgba(103,232,249,.7)] focus-visible:bg-cyan-300/[0.04] focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-cyan-300/50"
-                            >
-                              <TableCell className="px-2 py-3 pl-7 sm:pl-9">
-                                <RatingTooltip row={child}>
-                                  <div className="relative flex items-center gap-2">
-                                    <div className="pointer-events-none absolute -left-4 top-1/2 -mt-2.5 h-5 w-3 rounded-bl-sm border-b-2 border-l-2 border-cyan-500/30" />
-                                    <StockLogo symbol={child.ticker} size={34} className="shrink-0 rounded-full group-hover:shadow-[0_0_18px_-4px_rgba(103,232,249,.75)]" />
-                                    <div className="min-w-0">
-                                      <div className="flex items-center gap-1 font-ticker text-[16px] font-extrabold leading-none tracking-tight text-white group-hover:text-cyan-200">
-                                        {child.ticker}
-                                      </div>
-                                      <div className="mt-1 flex items-center gap-1 text-[11px] font-bold uppercase text-cyan-300/80">
-                                        <ChildSectorIcon className="size-3 shrink-0" />
-                                        <span className="truncate">{child.sector}</span>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </RatingTooltip>
-                              </TableCell>
-                              <TableCell className="px-1 text-center">
-                                <div className={cn("font-mono text-[14px] font-bold leading-tight tracking-tight", childPositive ? "text-up" : (child.changePercent ?? 0) < 0 ? "text-down" : "text-ref")}>
-                                  {formatPrice(child.price)}
-                                </div>
-                                <div className="mt-1 flex justify-center">
-                                  <MarketChangePill value={child.changePercent} tone={childTone} compact />
-                                </div>
-                              </TableCell>
-                              <TableCell className="px-1 text-center">
-                                <ScorePill value={child.canslimScore} tone="emerald" icon={Target} label="Điểm CANSLIM" description={overviewField("kfsp_canslim_score").description} metricKey="kfsp_canslim_score" onOpenGuide={openGuide} />
-                              </TableCell>
-                              <TableCell className="px-1 text-center">
-                                <ScorePill value={child.score4m} tone="amber" icon={Bolt} label="Điểm 4M" description={overviewField("kfsp_score_4m").description} metricKey="kfsp_score_4m" onOpenGuide={openGuide} />
-                              </TableCell>
-                              <TableCell className="px-1 text-center">
-                                <Badge variant="outline" className={cn("gap-1 border-white/10 bg-white/[0.03] px-1.5 text-xs font-bold", child.pricePotential?.startsWith("Tăng") ? "text-up" : child.pricePotential?.startsWith("Giảm") ? "text-down" : "text-ref")}>
-                                  {child.pricePotential?.startsWith("Giảm") ? <TrendingDown className="size-3.5" /> : <TrendingUp className="size-3.5" />}{child.pricePotential || "—"}
-                                </Badge>
-                              </TableCell>
-                              <TableCell className="px-1 text-center">
-                                <ScorePill value={child.rsShort ?? child.scoreComponents.momentum} tone="cyan" icon={Zap} label="RSs" description={overviewField("rs_short").description} metricKey="rs_short" onOpenGuide={openGuide} />
-                              </TableCell>
-                              <TableCell className="px-1 text-center">
-                                <ScorePill value={child.rsMedium ?? child.scoreComponents.moneyFlow} tone="violet" icon={Radar} label="RSm" description={overviewField("rs_medium").description} metricKey="rs_medium" onOpenGuide={openGuide} />
-                              </TableCell>
-                              <TableCell className="px-1 text-center"><RrgBadge value={child.stockRrgState} /></TableCell>
-                              <TableCell className="px-1 text-center">
-                                <span className={cn("inline-flex items-center gap-1 font-mono text-xs sm:text-sm font-bold", metricTone(child.weeklyChangePercent, overviewField("weekly_change_pct")))}>
-                                  <CalendarDays className="size-3.5" />{formatPercent(child.weeklyChangePercent)}
-                                </span>
-                              </TableCell>
-                              <TableCell className="px-1 text-center">
-                                <span className={cn("inline-flex items-center gap-1 font-mono text-xs sm:text-sm font-bold", metricTone(child.monthlyChangePercent, overviewField("monthly_change_pct")))}>
-                                  <CalendarRange className="size-3.5" />{formatPercent(child.monthlyChangePercent)}
-                                </span>
-                              </TableCell>
-                              <TableCell className="px-1 text-center">
-                                <div className="flex items-center justify-center gap-1">
-                                  <strong className={cn("flex size-9 sm:size-10 items-center justify-center rounded-lg border font-mono text-base font-black", child.ratingScore >= 80 ? "border-up/35 bg-up/10 text-up" : child.ratingScore >= 65 ? "border-ref/35 bg-ref/10 text-ref" : "border-down/35 bg-down/10 text-down")}>
-                                    {child.ratingScore}
-                                  </strong>
-                                  <ArrowRight className="size-3.5 text-muted transition-transform group-hover:translate-x-1 group-hover:text-cyan-300" />
-                                </div>
-                              </TableCell>
-                            </TableRow>
-                          )
-                        })}
-                      </Fragment>
-                    )
-                  })}
-                  {!showSectorGroups && filteredRatings.map((row, index) => {
+                  {filteredRatings.map((row, index) => {
                     const SectorIcon = getSectorIcon(row.sector)
                     const rowPositive = (row.changePercent ?? 0) > 0
                     const rowTone = (row.changePercent ?? 0) > 0 ? "up" : (row.changePercent ?? 0) < 0 ? "down" : "ref"
@@ -1725,18 +1533,18 @@ export function InsightsDashboard({ data, initialTicker }: { data: InsightsDashb
                             setSelectedRating(row)
                           }
                         }}
-                        className="group cursor-pointer border-white/[0.065] bg-[#07101a]/35 outline-none transition-colors hover:bg-cyan-300/[0.035] hover:shadow-[inset_3px_0_0_rgba(103,232,249,.7),0_0_24px_-16px_rgba(103,232,249,.7)] focus-visible:bg-cyan-300/[0.04] focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-cyan-300/50"
+                        className="group cursor-pointer border-white/[0.065] bg-[#07101a]/35 outline-none transition-colors hover:bg-cyan-300/[0.045] hover:shadow-[inset_3px_0_0_rgba(103,232,249,.7),0_0_24px_-16px_rgba(103,232,249,.7)] focus-visible:bg-cyan-300/[0.05] focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-cyan-300/50"
                       >
-                        <TableCell className="px-2 py-3.5">
+                        <TableCell className="px-2.5 py-4">
                           <RatingTooltip row={row}>
-                            <div className="flex items-center gap-2">
-                              <span className="flex size-7 shrink-0 items-center justify-center rounded-md border border-white/[0.07] bg-white/[0.025] font-mono text-xs font-bold text-muted">{String(index + 1).padStart(2, "0")}</span>
+                            <div className="flex items-center gap-2.5">
+                              <span className="flex size-7 shrink-0 items-center justify-center rounded-md border border-white/[0.08] bg-white/[0.03] font-mono text-xs font-bold tabular-nums text-slate-300">{String(index + 1).padStart(2, "0")}</span>
                               <StockLogo symbol={row.ticker} size={36} className="shrink-0 rounded-full group-hover:shadow-[0_0_20px_-5px_rgba(103,232,249,.75)]" />
                               <div className="min-w-0">
                                 <div className="flex items-center gap-1 font-ticker text-[16px] font-extrabold leading-none tracking-tight text-white group-hover:text-cyan-200">
                                   {row.ticker}
                                 </div>
-                                <div className="mt-1 flex items-center gap-1 text-[11px] font-bold uppercase text-cyan-300/80">
+                                <div className="mt-1 flex items-center gap-1 text-xs font-semibold uppercase text-cyan-300/90">
                                   <SectorIcon className="size-3 shrink-0" />
                                   <span className="truncate">{row.sector}</span>
                                 </div>
@@ -1745,14 +1553,14 @@ export function InsightsDashboard({ data, initialTicker }: { data: InsightsDashb
                           </RatingTooltip>
                         </TableCell>
                         <TableCell className="px-1 text-center">
-                          <div className={cn("font-mono text-[14px] font-bold leading-tight tracking-tight", rowPositive ? "text-up" : (row.changePercent ?? 0) < 0 ? "text-down" : "text-ref")}>
+                          <div className={cn("font-mono text-[15px] font-bold leading-tight tabular-nums tracking-tight", rowPositive ? "text-up" : (row.changePercent ?? 0) < 0 ? "text-down" : "text-ref")}>
                             {formatPrice(row.price)}
                           </div>
                           <div className="mt-1 flex justify-center">
                             <MarketChangePill value={row.changePercent} tone={rowTone} compact />
                           </div>
                         </TableCell>
-                        <TableCell className="px-1 text-center font-mono text-xs font-bold text-cyan-100">
+                        <TableCell className="px-1 text-center font-mono text-sm font-bold tabular-nums text-cyan-100">
                           {formatMarketCapBillion(row.marketCapBillion)}
                         </TableCell>
                         <TableCell className="px-1 text-center">
@@ -1762,7 +1570,7 @@ export function InsightsDashboard({ data, initialTicker }: { data: InsightsDashb
                           <ScorePill value={row.score4m} tone="amber" icon={Bolt} label="Điểm 4M" description={overviewField("kfsp_score_4m").description} metricKey="kfsp_score_4m" onOpenGuide={openGuide} />
                         </TableCell>
                         <TableCell className="px-1 text-center">
-                          <Badge variant="outline" className={cn("gap-1 border-white/10 bg-white/[0.03] px-1.5 text-xs font-bold", row.pricePotential?.startsWith("Tăng") ? "text-up" : row.pricePotential?.startsWith("Giảm") ? "text-down" : "text-ref")}>
+                          <Badge variant="outline" className={cn("gap-1 border-white/10 bg-white/[0.03] px-2 text-xs font-bold", row.pricePotential?.startsWith("Tăng") ? "text-up" : row.pricePotential?.startsWith("Giảm") ? "text-down" : "text-ref")}>
                             {row.pricePotential?.startsWith("Giảm") ? <TrendingDown className="size-3.5" /> : <TrendingUp className="size-3.5" />}{row.pricePotential || "—"}
                           </Badge>
                         </TableCell>
@@ -1774,40 +1582,35 @@ export function InsightsDashboard({ data, initialTicker }: { data: InsightsDashb
                         </TableCell>
                         <TableCell className="px-1 text-center"><RrgBadge value={row.stockRrgState} /></TableCell>
                         <TableCell className="px-1 text-center">
-                          <span className={cn("inline-flex items-center gap-1 font-mono text-xs sm:text-sm font-bold", metricTone(row.weeklyChangePercent, overviewField("weekly_change_pct")))}>
+                          <span className={cn("inline-flex items-center gap-1 font-mono text-sm font-bold tabular-nums", metricTone(row.weeklyChangePercent, overviewField("weekly_change_pct")))}>
                             <CalendarDays className="size-3.5" />{formatPercent(row.weeklyChangePercent)}
                           </span>
                         </TableCell>
                         <TableCell className="px-1 text-center">
-                          <span className={cn("inline-flex items-center gap-1 font-mono text-xs sm:text-sm font-bold", metricTone(row.monthlyChangePercent, overviewField("monthly_change_pct")))}>
+                          <span className={cn("inline-flex items-center gap-1 font-mono text-sm font-bold tabular-nums", metricTone(row.monthlyChangePercent, overviewField("monthly_change_pct")))}>
                             <CalendarRange className="size-3.5" />{formatPercent(row.monthlyChangePercent)}
                           </span>
                         </TableCell>
                         <TableCell className="px-1 text-center">
-                          <div className="flex items-center justify-center gap-1">
-                            <strong className={cn("flex size-9 sm:size-10 items-center justify-center rounded-lg border font-mono text-base font-black", row.ratingScore >= 80 ? "border-up/35 bg-up/10 text-up" : row.ratingScore >= 65 ? "border-ref/35 bg-ref/10 text-ref" : "border-down/35 bg-down/10 text-down")}>
+                          <div className="flex items-center justify-center gap-1.5">
+                            <strong className={cn("flex size-10 items-center justify-center rounded-lg border font-mono text-base font-black tabular-nums sm:text-lg", row.ratingScore >= 80 ? "border-up/35 bg-up/10 text-up" : row.ratingScore >= 65 ? "border-ref/35 bg-ref/10 text-ref" : "border-down/35 bg-down/10 text-down")}>
                               {row.ratingScore}
                             </strong>
-                            <ArrowRight className="size-3.5 text-muted transition-transform group-hover:translate-x-1 group-hover:text-cyan-300" />
+                            <ArrowRight className="size-4 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-cyan-300" />
                           </div>
                         </TableCell>
                       </TableRow>
                     )
                   })}
-                  {!showSectorGroups && !filteredRatings.length && <TableRow><TableCell colSpan={12} className="h-32 text-center text-sm text-muted-2">Không có mã phù hợp với bộ lọc.</TableCell></TableRow>}
+                  {!filteredRatings.length && <TableRow><TableCell colSpan={12} className="h-32 text-center text-sm text-slate-300">Không có mã phù hợp với bộ lọc.</TableCell></TableRow>}
                 </TableBody>
               </Table>
             </CardContent>
-            <div className="flex flex-col gap-2 border-t border-white/[0.06] px-4 py-4 text-xs font-medium text-muted-2 sm:flex-row sm:items-center sm:justify-between">
-              <span>{showSectorGroups ? <>Hiển thị <strong className="text-white">{sortedSectorSummaries.length}</strong> nhóm ngành · click dòng hoặc icon mở rộng để xem chi tiết mã</> : <>Hiển thị <strong className="text-white">{filteredRatings.length}</strong> / {data.ratings.length} mã</>}</span>
+            <div className="flex flex-col gap-2 border-t border-white/[0.08] px-5 py-4 text-xs font-medium text-slate-300 sm:flex-row sm:items-center sm:justify-between sm:text-sm">
+              <span>Hiển thị <strong className="tabular-nums text-white">{filteredRatings.length}</strong> / <span className="tabular-nums">{data.ratings.length}</span> mã</span>
             </div>
           </Card>
           </details>
-        </section>
-
-        <section id="nghien-cuu" aria-labelledby="nghien-cuu-title" className="scroll-mt-32 pt-10">
-          <div className="space-y-8">
-          </div>
         </section>
       </main>
       <RatingDialog key={selectedRating?.ticker ?? "closed"} row={selectedRating} onOpenChange={(open) => { if (!open) setSelectedRating(null) }} />

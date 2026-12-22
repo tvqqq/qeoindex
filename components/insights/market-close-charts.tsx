@@ -32,7 +32,7 @@ import type {
 import type { InstitutionalFlowPersistenceContext, InstitutionalFlowPersistenceRow } from "@/modules/research/market-insight/institutional-flow-persistence"
 
 const GRID = "rgba(148,163,184,0.10)"
-const AXIS = "rgba(148,163,184,0.62)"
+const AXIS = "rgba(203,213,225,0.78)"
 const POSITIVE = "#34d399"
 const NEGATIVE = "#fb7185"
 const NEUTRAL = "#94a3b8"
@@ -57,7 +57,7 @@ export function IndexBreadthChart({ indexes }: { indexes: MarketIndexCard[] }) {
       <BarChart accessibilityLayer data={data} layout="vertical" margin={{ left: 4, right: 10 }}>
         <CartesianGrid horizontal={false} stroke={GRID} />
         <XAxis type="number" hide />
-        <YAxis dataKey="name" type="category" width={62} axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 11, fontWeight: 700 }} />
+        <YAxis dataKey="name" type="category" width={68} axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 12, fontWeight: 700 }} />
         <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
         <ChartLegend content={<ChartLegendContent />} />
         <Bar dataKey="advances" stackId="breadth" fill="var(--color-advances)" radius={[5, 0, 0, 5]} />
@@ -86,8 +86,8 @@ export function VnindexHistoryChart({ history }: { history: MarketHistoryPoint[]
     <ChartContainer config={vnindexHistoryConfig} className="h-[260px] w-full" initialDimension={{ width: 860, height: 260 }}>
       <AreaChart accessibilityLayer data={data} margin={{ top: 12, right: 12, left: -20, bottom: 0 }}>
         <CartesianGrid vertical={false} stroke={GRID} strokeDasharray="3 6" />
-        <XAxis dataKey="sessionDate" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 10 }} tickFormatter={shortDate} minTickGap={28} />
-        <YAxis domain={["dataMin - 8", "dataMax + 8"]} axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 10 }} />
+        <XAxis dataKey="sessionDate" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 11 }} tickFormatter={shortDate} minTickGap={28} />
+        <YAxis domain={["dataMin - 8", "dataMax + 8"]} axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 11 }} />
         <ChartTooltip content={<ChartTooltipContent indicator="line" labelFormatter={(value) => shortDate(String(value))} />} />
         <Area dataKey="vnindexClose" type="monotone" fill="var(--color-vnindexClose)" fillOpacity={0.08} stroke="var(--color-vnindexClose)" strokeWidth={2.5} dot={false} activeDot={{ r: 4 }} connectNulls />
       </AreaChart>
@@ -106,9 +106,9 @@ export function IndexPerformanceChart({ indexes }: { indexes: MarketIndexCard[] 
     <ChartContainer config={indexConfig} className="h-[220px] w-full" initialDimension={{ width: 420, height: 220 }}>
       <ComposedChart accessibilityLayer data={data} margin={{ top: 8, right: 6, left: -18, bottom: 0 }}>
         <CartesianGrid vertical={false} stroke={GRID} />
-        <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 11, fontWeight: 700 }} />
-        <YAxis yAxisId="change" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 10 }} tickFormatter={(value) => `${value}%`} />
-        <YAxis yAxisId="value" orientation="right" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 10 }} tickFormatter={(value) => `${Math.round(value / 1000)}k`} />
+        <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 12, fontWeight: 700 }} />
+        <YAxis yAxisId="change" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 11 }} tickFormatter={(value) => `${value}%`} />
+        <YAxis yAxisId="value" orientation="right" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 11 }} tickFormatter={(value) => `${Math.round(value / 1000)}k`} />
         <ReferenceLine yAxisId="change" y={0} stroke="rgba(148,163,184,.28)" />
         <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
         <Bar yAxisId="value" dataKey="tradedValue" fill="var(--color-tradedValue)" fillOpacity={0.18} radius={[5, 5, 0, 0]} />
@@ -134,8 +134,8 @@ export function MaBreadthChart({ daily }: { daily: MarketCloseDashboardData["dai
     <ChartContainer config={maConfig} className="h-[220px] w-full" initialDimension={{ width: 420, height: 220 }}>
       <BarChart accessibilityLayer data={data} margin={{ top: 8, right: 6, left: -18, bottom: 0 }}>
         <CartesianGrid vertical={false} stroke={GRID} />
-        <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 11, fontWeight: 700 }} />
-        <YAxis domain={[0, 100]} axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 10 }} tickFormatter={(value) => `${value}%`} />
+        <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 12, fontWeight: 700 }} />
+        <YAxis domain={[0, 100]} axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 11 }} tickFormatter={(value) => `${value}%`} />
         <ReferenceLine y={50} stroke="rgba(148,163,184,.45)" strokeDasharray="4 5" />
         <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
         <Bar dataKey="value" radius={[7, 7, 0, 0]}>
@@ -173,9 +173,9 @@ function FlowPersistenceValue({ value, maxAbs }: { value: number | null; maxAbs:
   const barTone = !available || value === 0 ? "bg-slate-500" : value > 0 ? "bg-emerald-400" : "bg-rose-400"
 
   return (
-    <div className="min-w-[78px] px-2 py-2.5">
-      <span className={`block whitespace-nowrap font-mono text-[11px] font-bold ${tone}`}>{formatFlowValue(value)}</span>
-      <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/[0.05]">
+    <div className="min-w-[82px] px-2.5 py-3">
+      <span className={`block whitespace-nowrap font-mono text-sm font-bold tabular-nums ${tone}`}>{formatFlowValue(value)}</span>
+      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
         {width > 0 ? <span className={`block h-full rounded-full ${barTone}`} style={{ width: `${width}%` }} /> : null}
       </div>
     </div>
@@ -192,23 +192,23 @@ export function InstitutionalFlowChart({ context }: { context: InstitutionalFlow
   const twentyDayMax = maxFor("twentyDay")
 
   return (
-    <div data-institutional-flow-persistence className="overflow-x-auto rounded-xl border border-white/[0.07] bg-[#07131d]/70" role="table" aria-label="Institutional flow persistence · Khối ngoại · Tự doanh · Khác · Today · 5D · 20D · Chưa đủ dữ liệu khi window thiếu observation">
+    <div data-institutional-flow-persistence className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#0d1926]" role="table" aria-label="Institutional flow persistence · Khối ngoại · Tự doanh · Khác · Today · 5D · 20D · Chưa đủ dữ liệu khi window thiếu observation">
       <div className="min-w-[640px]">
-        <div className="grid grid-cols-[minmax(92px,1.15fr)_repeat(3,minmax(88px,1fr))_minmax(132px,1.35fr)] border-b border-white/[0.07] bg-black/10 px-2 text-[10px] font-black uppercase tracking-[0.12em] text-slate-400" role="row">
-          <span className="px-2 py-2.5">Nhóm</span>
-          <span className="px-2 py-2.5">Today</span>
-          <span className="px-2 py-2.5">5D</span>
-          <span className="px-2 py-2.5">20D</span>
-          <span className="px-2 py-2.5">Xu hướng</span>
+        <div className="grid grid-cols-[minmax(96px,1.15fr)_repeat(3,minmax(92px,1fr))_minmax(140px,1.35fr)] border-b border-white/[0.08] bg-[#08121d] px-2 text-xs font-bold uppercase tracking-wider text-slate-300" role="row">
+          <span className="px-2.5 py-3">Nhóm</span>
+          <span className="px-2.5 py-3">Today</span>
+          <span className="px-2.5 py-3">5D</span>
+          <span className="px-2.5 py-3">20D</span>
+          <span className="px-2.5 py-3">Xu hướng</span>
         </div>
         {context.rows.map((row) => (
-          <div key={row.key} className="grid grid-cols-[minmax(92px,1.15fr)_repeat(3,minmax(88px,1fr))_minmax(132px,1.35fr)] items-center border-b border-white/[0.05] px-2 last:border-b-0" role="row">
-            <strong className="px-2 py-2.5 text-xs font-bold text-white">{row.label}</strong>
+          <div key={row.key} className="grid grid-cols-[minmax(96px,1.15fr)_repeat(3,minmax(92px,1fr))_minmax(140px,1.35fr)] items-center border-b border-white/[0.06] px-2 last:border-b-0" role="row">
+            <strong className="px-2.5 py-3 text-sm font-bold text-white">{row.label}</strong>
             <FlowPersistenceValue value={row.today} maxAbs={todayMax} />
             <FlowPersistenceValue value={row.fiveDay} maxAbs={fiveDayMax} />
             <FlowPersistenceValue value={row.twentyDay} maxAbs={twentyDayMax} />
-            <div className="px-2 py-2.5">
-              <span className={`inline-flex rounded-full border px-2 py-1 text-[10px] font-bold ${flowStateClass(row)}`}>
+            <div className="px-2.5 py-3">
+              <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-bold ${flowStateClass(row)}`}>
                 {flowStateLabel(row)}
               </span>
             </div>
@@ -236,8 +236,8 @@ export function SectorPerformanceChart({ sectors }: { sectors: MarketSectorRow[]
     <ChartContainer config={sectorConfig} className="h-[310px] w-full" initialDimension={{ width: 680, height: 310 }}>
       <BarChart accessibilityLayer data={data} layout="vertical" margin={{ left: 18, right: 12 }}>
         <CartesianGrid horizontal={false} stroke={GRID} />
-        <XAxis type="number" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 10 }} tickFormatter={(value) => `${value}%`} />
-        <YAxis dataKey="name" type="category" width={112} axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 10 }} />
+        <XAxis type="number" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 11 }} tickFormatter={(value) => `${value}%`} />
+        <YAxis dataKey="name" type="category" width={118} axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 11 }} />
         <ReferenceLine x={0} stroke="rgba(148,163,184,.38)" />
         <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
         <Bar dataKey="change" radius={[0, 6, 6, 0]}>
@@ -262,7 +262,7 @@ export function SectorBreadthChart({ sectors }: { sectors: MarketSectorRow[] }) 
       <BarChart accessibilityLayer data={data} layout="vertical" margin={{ left: 18, right: 12 }}>
         <CartesianGrid horizontal={false} stroke={GRID} />
         <XAxis type="number" hide />
-        <YAxis dataKey="name" type="category" width={112} axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 10 }} />
+        <YAxis dataKey="name" type="category" width={118} axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 11 }} />
         <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
         <ChartLegend content={<ChartLegendContent />} />
         <Bar dataKey="advances" stackId="sector" fill="var(--color-advances)" radius={[5, 0, 0, 5]} />
@@ -290,8 +290,8 @@ export function LiquidityLeadersChart({ leaders }: { leaders: MarketLeaderItem[]
     <ChartContainer config={leaderConfig} className="h-[300px] w-full" initialDimension={{ width: 560, height: 300 }}>
       <BarChart accessibilityLayer data={data} layout="vertical" margin={{ left: 2, right: 12 }}>
         <CartesianGrid horizontal={false} stroke={GRID} />
-        <XAxis type="number" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 10 }} tickFormatter={(value) => `${Math.round(value / 1_000_000)}M`} />
-        <YAxis dataKey="ticker" type="category" width={52} axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 11, fontWeight: 800 }} />
+        <XAxis type="number" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 11 }} tickFormatter={(value) => `${Math.round(value / 1_000_000)}M`} />
+        <YAxis dataKey="ticker" type="category" width={56} axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 12, fontWeight: 800 }} />
         <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
         <Bar dataKey="volume" fill="var(--color-volume)" radius={[0, 6, 6, 0]} />
       </BarChart>
@@ -315,8 +315,8 @@ export function IndexImpactChart({ leaders }: { leaders: MarketLeaderItem[] }) {
     <ChartContainer config={impactConfig} className="h-[300px] w-full" initialDimension={{ width: 560, height: 300 }}>
       <BarChart accessibilityLayer data={data} layout="vertical" margin={{ left: 2, right: 12 }}>
         <CartesianGrid horizontal={false} stroke={GRID} />
-        <XAxis type="number" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 10 }} />
-        <YAxis dataKey="ticker" type="category" width={52} axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 11, fontWeight: 800 }} />
+        <XAxis type="number" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 11 }} />
+        <YAxis dataKey="ticker" type="category" width={56} axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 12, fontWeight: 800 }} />
         <ReferenceLine x={0} stroke="rgba(148,163,184,.38)" />
         <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
         <Bar dataKey="impact" radius={[0, 5, 5, 0]}>
@@ -345,8 +345,8 @@ export function MarketHistoryChart({ history }: { history: MarketHistoryPoint[] 
     <ChartContainer config={historyConfig} className="h-[280px] w-full" initialDimension={{ width: 720, height: 280 }}>
       <AreaChart accessibilityLayer data={history} margin={{ top: 10, right: 8, left: -18, bottom: 0 }}>
         <CartesianGrid vertical={false} stroke={GRID} />
-        <XAxis dataKey="sessionDate" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 10 }} tickFormatter={shortDate} />
-        <YAxis domain={[0, 100]} axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 10 }} />
+        <XAxis dataKey="sessionDate" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 11 }} tickFormatter={shortDate} />
+        <YAxis domain={[0, 100]} axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 11 }} />
         <ReferenceLine y={50} stroke="rgba(148,163,184,.45)" strokeDasharray="4 5" />
         <ChartTooltip content={<ChartTooltipContent indicator="line" labelFormatter={(value) => shortDate(String(value))} />} />
         <ChartLegend content={<ChartLegendContent />} />
@@ -370,8 +370,8 @@ export function MarketHistoryFlowChart({ history }: { history: MarketHistoryPoin
     <ChartContainer config={historyFlowConfig} className="h-[280px] w-full" initialDimension={{ width: 720, height: 280 }}>
       <BarChart accessibilityLayer data={history} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
         <CartesianGrid vertical={false} stroke={GRID} />
-        <XAxis dataKey="sessionDate" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 10 }} tickFormatter={shortDate} />
-        <YAxis axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 10 }} />
+        <XAxis dataKey="sessionDate" axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 11 }} tickFormatter={shortDate} />
+        <YAxis axisLine={false} tickLine={false} tick={{ fill: AXIS, fontSize: 11 }} />
         <ReferenceLine y={0} stroke="rgba(148,163,184,.38)" />
         <ChartTooltip content={<ChartTooltipContent indicator="line" labelFormatter={(value) => shortDate(String(value))} />} />
         <ChartLegend content={<ChartLegendContent />} />
