@@ -108,7 +108,7 @@ jobs:
       - name: Ops dashboard build
         run: pnpm ops-dashboard:build
       - name: Production build
-        run: pnpm exec next build
+        run: pnpm build
       - name: Enforce historical secret gate
         if: always() && steps.historical-secret-scan.outcome == 'failure'
         run: |

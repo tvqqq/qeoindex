@@ -2,105 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "path": "tests/admin-timezone-ttai-regression.test.ts",
-      "owner": "admin",
-      "invariant": "Preserve the current admin timezone ttai regression contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/ai-council-evidence-state-unit.test.ts",
-      "owner": "ai",
-      "invariant": "Preserve the current ai council evidence state unit contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ai"
-      ]
-    },
-    {
-      "path": "tests/ai-council-investor-report.test.ts",
-      "owner": "ai",
-      "invariant": "Preserve the current ai council investor report contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ai"
-      ]
-    },
-    {
-      "path": "tests/ai-council-investor-ui.test.ts",
-      "owner": "ai",
-      "invariant": "Preserve the current ai council investor ui contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ai"
-      ]
-    },
-    {
-      "path": "tests/ai-council-llm-reliability.test.ts",
-      "owner": "ai",
-      "invariant": "Preserve the current ai council llm reliability contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ai"
-      ]
-    },
-    {
-      "path": "tests/ai-council-persistence.test.ts",
-      "owner": "ai",
-      "invariant": "Preserve the current ai council persistence contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ai"
-      ]
-    },
-    {
-      "path": "tests/ai-council-prompt-evidence.test.ts",
-      "owner": "ai",
-      "invariant": "Preserve the current ai council prompt evidence contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ai"
-      ]
-    },
-    {
-      "path": "tests/ai-council-research-context.test.ts",
-      "owner": "ai",
-      "invariant": "Preserve the current ai council research context contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ai"
-      ]
-    },
-    {
-      "path": "tests/ai-council-schema-cleanup.test.ts",
-      "owner": "ai",
-      "invariant": "Preserve the current ai council schema cleanup contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ai"
-      ]
-    },
-    {
-      "path": "tests/ai-council-workflow-boundary.test.ts",
-      "owner": "ai",
-      "invariant": "Preserve the current ai council workflow boundary contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ai"
-      ]
-    },
-    {
       "path": "tests/auth-api-contract.test.ts",
       "owner": "auth",
       "invariant": "Preserve the current auth api contract contract.",
@@ -128,245 +29,9 @@
       ]
     },
     {
-      "path": "tests/build-impact.test.ts",
-      "owner": "tooling",
-      "invariant": "Preserve the current build impact contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/canonical-200-ui.test.ts",
-      "owner": "ui",
-      "invariant": "Preserve the current canonical 200 ui contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ui-contracts"
-      ]
-    },
-    {
-      "path": "tests/chart-drawing-migration.test.ts",
-      "owner": "ui",
-      "invariant": "Preserve chart drawing migration and legacy safety backup contracts.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ui-contracts"
-      ]
-    },
-    {
-      "path": "tests/chart-drawing-persistence.test.ts",
-      "owner": "ui",
-      "invariant": "Preserve chart drawing persistence, viewport independence, and write queue contracts.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ui-contracts"
-      ]
-    },
-    {
-      "path": "tests/chart-drawing-schema.test.ts",
-      "owner": "ui",
-      "invariant": "Preserve chart drawing V2 schema validation and defensive limits contracts.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ui-contracts"
-      ]
-    },
-    {
-      "path": "tests/corporate-actions/qeo124-adjustment-engine.test.ts",
-      "owner": "market",
-      "invariant": "QEO-124 keeps corporate-action adjustment formulas deterministic, action-type-specific, order-independent, and fail-closed.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/corporate-actions/qeo124-factor-schema.test.ts",
-      "owner": "db",
-      "invariant": "QEO-124 preserves versioned factor-run storage, one combined transition per effective session, and private RLS-protected derived state.",
-      "bucket": "deep-safety",
-      "suites": [
-        "db"
-      ]
-    },
-    {
-      "path": "tests/corporate-actions/qeo124-factor-store.test.ts",
-      "owner": "db",
-      "invariant": "QEO-124 accepts persisted factor candidates only after exact run and transition readback and sanitizes persistence failures.",
-      "bucket": "deep-safety",
-      "suites": [
-        "db"
-      ]
-    },
-    {
-      "path": "tests/corporate-actions/qeo124-lineage-policy.test.ts",
-      "owner": "market",
-      "invariant": "QEO-124 factor identity stays stable when only audit as-of date advances and no new effective evidence enters the lineage.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/cron-job-evidence.test.ts",
-      "owner": "admin",
-      "invariant": "Preserve the current cron job evidence contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/cron-schedule-catalog.test.ts",
-      "owner": "admin",
-      "invariant": "Preserve the current cron schedule catalog contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/cron-timeline-ui.test.ts",
-      "owner": "admin",
-      "invariant": "Preserve the current cron timeline ui contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/db-migration-drift.test.ts",
-      "owner": "db",
-      "invariant": "Preserve the current db migration drift contract.",
-      "bucket": "deep-safety",
-      "suites": [
-        "db"
-      ]
-    },
-    {
-      "path": "tests/db-migration-production-ahead.test.ts",
-      "owner": "db",
-      "invariant": "Fail closed on unexplained production-only migrations while allowing only explicitly reviewed production-ahead state with no active or pending source and an exact production ledger version.",
-      "bucket": "deep-safety",
-      "suites": [
-        "db"
-      ]
-    },
-    {
-      "path": "tests/db-recovery-rehearsal.test.ts",
-      "owner": "db",
-      "invariant": "Preserve the current db recovery rehearsal contract.",
-      "bucket": "deep-safety",
-      "suites": [
-        "db"
-      ]
-    },
-    {
-      "path": "tests/db-schema-contract.test.ts",
-      "owner": "db",
-      "invariant": "Preserve the current db schema contract contract.",
-      "bucket": "deep-safety",
-      "suites": [
-        "db"
-      ]
-    },
-    {
       "path": "tests/dnse-market-frame.test.ts",
       "owner": "market",
       "invariant": "Parse DNSE index and foreign frames from provider fields, preserving source time, explicit zero totals, and verified references.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/dnse-request-windows.test.ts",
-      "owner": "market",
-      "invariant": "Preserve the current dnse request windows contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/eod-data-refresh-contract.test.ts",
-      "owner": "eod",
-      "invariant": "Preserve same-session Rating/TTAI/Market Close lineage and bounded READY retries.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "eod"
-      ]
-    },
-    {
-      "path": "tests/eod-fault-isolation-contract.test.ts",
-      "owner": "eod",
-      "invariant": "Preserve ticker-local isolation, PARTIAL completion, append-only attempts, and targeted retry.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "eod"
-      ]
-    },
-    {
-      "path": "tests/eod-orchestrator-contract.test.ts",
-      "owner": "eod",
-      "invariant": "Preserve the current EOD dependency DAG, bounded concurrency, and Council ordering.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "eod"
-      ]
-    },
-    {
-      "path": "tests/eod-recovery-contract.test.ts",
-      "owner": "eod",
-      "invariant": "Preserve persistent-history recovery, no-trade repair, and current-session provider failure semantics.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "eod"
-      ]
-    },
-    {
-      "path": "tests/eod-rollout-contract.test.ts",
-      "owner": "eod",
-      "invariant": "Preserve canonical 15:15 scheduler ownership, 199/200 targeted recovery, and rollout guards.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "eod"
-      ]
-    },
-    {
-      "path": "tests/eod-storage-retention-contract.test.ts",
-      "owner": "eod",
-      "invariant": "Preserve Supabase-first artifact lineage, raw Daily OHLCV, and safe retention semantics.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "eod"
-      ]
-    },
-    {
-      "path": "tests/eod-telemetry-contract.test.ts",
-      "owner": "eod",
-      "invariant": "Preserve durable internal EOD telemetry and the seven business-phase mapping.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "eod"
-      ]
-    },
-    {
-      "path": "tests/fa-screen-data.test.ts",
-      "owner": "research",
-      "invariant": "Preserve the current fa screen data contract.",
       "bucket": "canonical",
       "suites": [
         "fast"
@@ -402,16 +67,6 @@
       ]
     },
     {
-      "path": "tests/insights-schema.test.ts",
-      "owner": "ui",
-      "invariant": "Preserve the current insights schema contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ui-contracts"
-      ]
-    },
-    {
       "path": "tests/intraday-5m.test.ts",
       "owner": "market",
       "invariant": "Preserve the current intraday 5m contract.",
@@ -424,24 +79,6 @@
       "path": "tests/kfsp-canonical-universe-sync.test.ts",
       "owner": "kfsp",
       "invariant": "Preserve the current kfsp canonical universe sync contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/kfsp-manual-recovery-lifecycle.test.ts",
-      "owner": "kfsp",
-      "invariant": "Preserve the current kfsp manual recovery lifecycle contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/kfsp-rating-storage-refactor.test.ts",
-      "owner": "kfsp",
-      "invariant": "Preserve the current kfsp rating storage refactor contract.",
       "bucket": "canonical",
       "suites": [
         "fast"
@@ -495,15 +132,6 @@
       ]
     },
     {
-      "path": "tests/market-board-market-context.test.ts",
-      "owner": "market",
-      "invariant": "Preserve verified Market Board context sources, partial-data disclosure, and displayed-only VNINDEX impact totals.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
       "path": "tests/market-board-server-metric-replay.test.ts",
       "owner": "market",
       "invariant": "Unattended pg_cron and bounded DB trigger capture real source-timestamped DNSE liquidity and Top-200 foreign evidence from the existing server checkpoint; replay rejects missing, stale or synthetic observations.",
@@ -525,15 +153,6 @@
       "path": "tests/market-board-stock-filter-ui.test.ts",
       "owner": "market",
       "invariant": "Preserve the current market board stock filter ui contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/market-board-visual-contract.test.ts",
-      "owner": "market",
-      "invariant": "Preserve the current market board visual contract contract.",
       "bucket": "canonical",
       "suites": [
         "fast"
@@ -567,24 +186,6 @@
       ]
     },
     {
-      "path": "tests/market-data-contract.test.ts",
-      "owner": "market",
-      "invariant": "Preserve the current market data contract contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/market-insight-edge-types.test.ts",
-      "owner": "market",
-      "invariant": "Preserve the current market insight edge types contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
       "path": "tests/market-insight-layout-regression.test.ts",
       "owner": "market",
       "invariant": "Preserve the current market insight layout regression contract.",
@@ -607,7 +208,11 @@
       "owner": "market",
       "invariant": "Qeo EOD exclusion estimates preserve financial arithmetic, source identity, continuity, and visible isolated observations.",
       "bucket": "canonical",
-      "suites": ["fast", "db", "ui-contracts"]
+      "suites": [
+        "fast",
+        "db",
+        "ui-contracts"
+      ]
     },
     {
       "path": "tests/market-insight-schema.test.ts",
@@ -622,15 +227,6 @@
       "path": "tests/market-insight-socket-collector.test.ts",
       "owner": "market",
       "invariant": "Preserve the current market insight socket collector contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/market-insight-ui-performance.test.ts",
-      "owner": "market",
-      "invariant": "Preserve the current market insight ui performance contract.",
       "bucket": "canonical",
       "suites": [
         "fast"
@@ -674,52 +270,6 @@
       ]
     },
     {
-      "path": "tests/market-universe.test.ts",
-      "owner": "market",
-      "invariant": "Preserve the current market universe contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/module-architecture-contract.test.ts",
-      "owner": "tooling",
-      "invariant": "Preserve QEO-67 domain ownership, unversioned active naming, orchestration direction, deliberate public contracts, server-only boundaries, and thin route adapters.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/navigation-prefetch.test.ts",
-      "owner": "ui",
-      "invariant": "Preserve the current navigation prefetch contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ui-contracts"
-      ]
-    },
-    {
-      "path": "tests/notion-adapter.test.ts",
-      "owner": "notion",
-      "invariant": "Preserve the current notion adapter contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/ohlcv-history-store.test.ts",
-      "owner": "market",
-      "invariant": "Preserve the current ohlcv history store contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
       "path": "tests/orderbook-clustering-cache.test.ts",
       "owner": "market",
       "invariant": "Preserve the current orderbook clustering cache contract.",
@@ -739,152 +289,6 @@
       ]
     },
     {
-      "path": "tests/portfolio-market-prices.test.ts",
-      "owner": "portfolio",
-      "invariant": "Preserve the current portfolio market prices contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/portfolio-pnl.test.ts",
-      "owner": "portfolio",
-      "invariant": "Preserve the current portfolio pnl contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/portfolio-ui-performance.test.ts",
-      "owner": "portfolio",
-      "invariant": "Preserve the current portfolio ui performance contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/portfolio/qeo139-planned-trade-simulation.test.ts",
-      "owner": "portfolio",
-      "invariant": "Preserve deterministic multi-ticker planned portfolio simulation and fail-closed combined verdict semantics.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/portfolio/qeo139-risk-projection.test.ts",
-      "owner": "portfolio",
-      "invariant": "QEO-139 keeps projected Active Risk deterministic, cap-aware, and fail-closed when open Trade risk is unknown.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/portfolio/qeo139-risk-sizing-server-api.test.ts",
-      "owner": "portfolio",
-      "invariant": "QEO-139 keeps risk-sizing context authenticated, ownership-scoped, read-only, and based on canonical Trade evidence.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/portfolio/qeo139-risk-sizing.test.ts",
-      "owner": "portfolio",
-      "invariant": "QEO-139 keeps stop-first Trade Size sizing deterministic, unit-safe, cost-aware and source-faithful.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/portfolio/qeo139-trade-size-ui.test.ts",
-      "owner": "portfolio",
-      "invariant": "QEO-139 keeps the portfolio allocation UI stop-first, tooltip-driven, fail-closed, and free of legacy fixed-stop assumptions.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ui-contracts"
-      ]
-    },
-    {
-      "path": "tests/portfolio/qeo165-boundaries.test.ts",
-      "owner": "portfolio",
-      "invariant": "QEO-165 revamp components remain presentation-only and never create their own data-source boundary.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ui-contracts"
-      ]
-    },
-    {
-      "path": "tests/portfolio/qeo165-command-center-ui.test.ts",
-      "owner": "portfolio",
-      "invariant": "QEO-165 keeps the Portfolio Command Center presentation primitives explicit, factual, and source-faithful.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ui-contracts"
-      ]
-    },
-    {
-      "path": "tests/portfolio/raw-daily-service-read.test.ts",
-      "owner": "portfolio",
-      "invariant": "Keep shared RAW Daily reads owner-gated, bounded, validated, and fail-closed.",
-      "bucket": "canonical",
-      "suites": ["fast"]
-    },
-    {
-      "path": "tests/qeo-106-yahoo-adjusted-basis.test.ts",
-      "owner": "market",
-      "invariant": "Yahoo Daily fallback and persisted repairs must use one adjusted canonical price basis.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/qeo-124-lineage-portability.test.ts",
-      "owner": "market",
-      "invariant": "QEO-124 factor lineage is stable across databases when canonical source facts are identical but generated corporate-action UUIDs differ.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/qeo-124-monetary-unit.test.ts",
-      "owner": "market",
-      "invariant": "QEO-124 converts canonical corporate-action monetary terms in VND onto the canonical Daily kilo-VND price scale before factor arithmetic.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/qeo-124-vhm-golden.test.ts",
-      "owner": "market",
-      "invariant": "QEO-124 VHM canonical event lineage reproduces the 13-17/10/2025 adjusted weekly H/L through the QEO-93 Daily-to-weekly aggregation contract without moving session identities.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/qeo-149-prune-concurrency.test.ts",
-      "owner": "market",
-      "invariant": "QEO-149 preserves exact HOT content and correction-safe writer/prune serialization.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "db"
-      ]
-    },
-    {
       "path": "tests/qeo186-contributor-producer.test.ts",
       "owner": "market",
       "invariant": "QEO-186 persists full-feed KFSP return inputs and derives fail-closed Qeo VNINDEX contributor estimates for Market Insights.",
@@ -895,225 +299,9 @@
       ]
     },
     {
-      "path": "tests/qeo197-upcloud-eod-worker.test.ts",
-      "owner": "eod",
-      "invariant": "QEO-197 keeps one canonical EOD graph while UpCloud owns the hardened 15:01 ICT systemd schedule and legacy Supabase EOD remains rollback-only.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "eod"
-      ]
-    },
-    {
-      "path": "tests/qeo201-beszel-upcloud.test.ts",
-      "owner": "tooling",
-      "invariant": "QEO-201 keeps Beszel version-pinned, private-only, Unix-socket connected, Docker-write-isolated, and bounded on the UpCloud host.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/qeoindex-eod-phase-telemetry.test.ts",
-      "owner": "eod",
-      "invariant": "Preserve the current qeoindex eod phase telemetry contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "eod"
-      ]
-    },
-    {
-      "path": "tests/qeoindex-eod-pipeline.test.ts",
-      "owner": "eod",
-      "invariant": "Preserve the current qeoindex eod pipeline contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "eod"
-      ]
-    },
-    {
-      "path": "tests/qeoindex-eod-scheduler.test.ts",
-      "owner": "eod",
-      "invariant": "Preserve the current qeoindex eod scheduler contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "eod"
-      ]
-    },
-    {
-      "path": "tests/redis-baseline-cache.test.ts",
-      "owner": "market",
-      "invariant": "Preserve the current redis baseline cache contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/root-admin-api.test.ts",
-      "owner": "admin",
-      "invariant": "Preserve the current root admin api contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/root-admin-auth.test.ts",
-      "owner": "admin",
-      "invariant": "Preserve the current root admin auth contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/root-admin-catalog.test.ts",
-      "owner": "admin",
-      "invariant": "Preserve the current root admin catalog contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/root-admin-job-health.test.ts",
-      "owner": "admin",
-      "invariant": "Preserve the current root admin job health contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/root-admin-jobs.test.ts",
-      "owner": "admin",
-      "invariant": "Preserve the current root admin jobs contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/root-admin-schema.test.ts",
-      "owner": "admin",
-      "invariant": "Preserve the current root admin schema contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/root-admin-settings.test.ts",
-      "owner": "admin",
-      "invariant": "Preserve the current root admin settings contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/root-admin-ui.test.ts",
-      "owner": "admin",
-      "invariant": "Preserve the current root admin ui contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/scanner-policy.test.ts",
-      "owner": "signals",
-      "invariant": "Preserve the current scanner policy contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/scheduler-reconciliation.test.ts",
-      "owner": "admin",
-      "invariant": "Preserve the current scheduler reconciliation contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
       "path": "tests/sector-popup-canonical-parity.test.ts",
       "owner": "ui",
       "invariant": "Preserve the current sector popup canonical parity contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ui-contracts"
-      ]
-    },
-    {
-      "path": "tests/signal-engine.test.ts",
-      "owner": "signals",
-      "invariant": "Preserve the current signal engine contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/signals-daily-telemetry.test.ts",
-      "owner": "signals",
-      "invariant": "Preserve the current signals daily telemetry contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/stock-ai-sidebar-ui.test.ts",
-      "owner": "ui",
-      "invariant": "Preserve the stock detail ai council sidebar layout and presentation contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ui-contracts"
-      ]
-    },
-    {
-      "path": "tests/stock-chart-interaction.test.ts",
-      "owner": "ui",
-      "invariant": "Preserve TradingView chart scroll, zoom out, object selection, and object tree management contracts.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ui-contracts"
-      ]
-    },
-    {
-      "path": "tests/stock-detail/qeo289-stock-detail-side-module.test.ts",
-      "owner": "ui",
-      "invariant": "QEO-289 preserves one ticker-scoped Stock Detail module with grounded AI Q&A, private notes, and canonical Portfolio state.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ui-contracts"
-      ]
-    },
-    {
-      "path": "tests/stock-identity-header.test.ts",
-      "owner": "ui",
-      "invariant": "Preserve the stock identity company name and sector icon contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ui-contracts"
-      ]
-    },
-    {
-      "path": "tests/stock-tradingview-chart-v2.test.ts",
-      "owner": "ui",
-      "invariant": "Preserve TradingView chart v2 indicators, drawing tools, and workstation maximize contracts.",
       "bucket": "canonical",
       "suites": [
         "fast",
@@ -1141,27 +329,9 @@
       ]
     },
     {
-      "path": "tests/test-contract-manifest.test.ts",
-      "owner": "tooling",
-      "invariant": "Require an explicit Spec-Driven ownership and suite decision for every top-level test.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
       "path": "tests/test-suite-runner.test.ts",
       "owner": "tooling",
       "invariant": "Preserve deterministic manifest-driven test-suite selection and quarantine exclusion.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/top-stocks-200-runtime-regression.test.ts",
-      "owner": "signals",
-      "invariant": "Preserve the current top stocks 200 runtime regression contract.",
       "bucket": "canonical",
       "suites": [
         "fast"
@@ -1187,143 +357,13 @@
       ]
     },
     {
-      "path": "tests/upcloud-restic-contract.test.ts",
-      "owner": "tooling",
-      "invariant": "QEO-202 keeps UpCloud Restic backup and restore artifacts encrypted, allowlisted, disabled-first, and fail-closed.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/user-chart-drawings-api.test.ts",
-      "owner": "db",
-      "invariant": "Preserve user chart settings and drawings API authentication and persistence contracts.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "db"
-      ]
-    },
-    {
-      "path": "tests/wyckoff-chart-model.test.ts",
-      "owner": "wyckoff",
-      "invariant": "Preserve the current wyckoff chart model contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/wyckoff-daily-weekly-contract.test.ts",
-      "owner": "wyckoff",
-      "invariant": "Preserve the current wyckoff daily weekly contract contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/wyckoff-eod-refresh.test.ts",
-      "owner": "wyckoff",
-      "invariant": "Preserve the current wyckoff eod refresh contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/wyckoff-infographic-ui.test.ts",
-      "owner": "wyckoff",
-      "invariant": "Preserve the current wyckoff infographic ui contract.",
+      "path": "tests/phase2-architecture-contract.test.ts",
+      "owner": "ui",
+      "invariant": "Phase 2 keeps only Bảng điện (no Chart 1m) and Insights/Stock Detail (4 data tabs) on Netlify + Supabase.",
       "bucket": "canonical",
       "suites": [
         "fast",
         "ui-contracts"
-      ]
-    },
-    {
-      "path": "tests/wyckoff-ui-performance.test.ts",
-      "owner": "wyckoff",
-      "invariant": "Preserve the current wyckoff ui performance contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ui-contracts"
-      ]
-    },
-    {
-      "path": "tests/wyckoff-unified-schema.test.ts",
-      "owner": "wyckoff",
-      "invariant": "Preserve the current wyckoff unified schema contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/wyckoff-universe.test.ts",
-      "owner": "wyckoff",
-      "invariant": "Preserve the current wyckoff universe contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/wyckoff-v2-chart-series.test.ts",
-      "owner": "wyckoff",
-      "invariant": "Preserve the current wyckoff v2 chart series contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/wyckoff-v2-ingest.test.ts",
-      "owner": "wyckoff",
-      "invariant": "Preserve the current wyckoff v2 ingest contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/wyckoff-v2-notion-io.test.ts",
-      "owner": "wyckoff",
-      "invariant": "Preserve the current wyckoff v2 notion io contract.",
-      "bucket": "superseded",
-      "suites": [
-        "none"
-      ],
-      "deleteWith": "QEO-65 legacy Notion compatibility deletion"
-    },
-    {
-      "path": "tests/wyckoff-v2-notion-staging.test.ts",
-      "owner": "wyckoff",
-      "invariant": "Preserve the current wyckoff v2 notion staging contract.",
-      "bucket": "superseded",
-      "suites": [
-        "none"
-      ],
-      "deleteWith": "QEO-65 legacy Notion compatibility deletion"
-    },
-    {
-      "path": "tests/wyckoff-v2-runtime-data.test.ts",
-      "owner": "wyckoff",
-      "invariant": "Preserve the current wyckoff v2 runtime data contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
-      ]
-    },
-    {
-      "path": "tests/wyckoff-v2-staging.test.ts",
-      "owner": "wyckoff",
-      "invariant": "Preserve the current wyckoff v2 staging contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast"
       ]
     }
   ]

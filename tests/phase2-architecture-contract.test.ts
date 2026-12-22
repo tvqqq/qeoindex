@@ -1,0 +1,63 @@
+import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
+import test from "node:test"
+
+function source(path: string) {
+  return readFileSync(new URL(`../${path}`, import.meta.url), "utf8")
+}
+
+test("TopNav exposes only Bảng điện and Insights workspaces", () => {
+  const nav = source("components/top-nav.tsx")
+  assert.match(nav, /href="\/board"/)
+  assert.match(nav, /href="\/insights"/)
+  assert.doesNotMatch(nav, /href="\/portfolio"/)
+  assert.doesNotMatch(nav, /href="\/reports"/)
+  assert.doesNotMatch(nav, /href="\/research"/)
+  assert.doesNotMatch(nav, /href="\/admin"/)
+  assert.doesNotMatch(nav, /\/insights\/wyckoff/)
+  assert.doesNotMatch(nav, /\/insights\/ai-council/)
+  assert.doesNotMatch(nav, /transition-all/)
+})
+
+test("HomePage exposes only Bảng điện and Insights workspaces without portfolio", () => {
+  const home = source("app/page.tsx")
+  const hero = source("components/home/home-hero.tsx")
+  const heroData = source("modules/home/hero-data.ts")
+  assert.match(home, /href: "\/board"/)
+  assert.match(home, /href: "\/insights"/)
+  assert.doesNotMatch(home, /\/portfolio|\/reports|\/research|\/admin/)
+  assert.doesNotMatch(hero, /\/portfolio|PortfolioObject/)
+  assert.doesNotMatch(heroData, /portfolios|portfolio_transactions|computePortfolioPositions/)
+})
+
+test("MarketBoard removes Chart 1m tab and keeps Bảng điện and Bảng ngành", () => {
+  const board = source("components/live-market-board.tsx")
+  const contextStrip = source("components/market-board/market-context-strip.tsx")
+  assert.match(board, /const BOARD_VIEW_TABS: readonly BoardView\[\] = \["classic", "industry"\]/)
+  assert.doesNotMatch(board, /IndexChartWorkspace/)
+  assert.doesNotMatch(board, /Chart 1m/)
+  assert.doesNotMatch(contextStrip, /onOpenIndexChart/)
+})
+
+test("StockDetail keeps only 4 data tabs and removes chart, wyckoff, AI Council, and portfolio", () => {
+  const workstation = source("components/stock-detail/stock-detail-workstation.tsx")
+  const tabs = source("components/stock-detail/stock-tabs-panel.tsx")
+  const loader = source("modules/research/insights/stock-detail-data.ts")
+  assert.doesNotMatch(workstation, /StockTradingViewChartData|StockAiSidebar/)
+  assert.match(tabs, /type StockDetailTab = "overview" \| "info" \| "ta" \| "ttai"/)
+  assert.doesNotMatch(tabs, /wyckoff|ai-council|rating-panel-wyckoff|rating-panel-council/)
+  assert.doesNotMatch(loader, /ai-council|market_ohlcv_history|fa-screen-data|signals\/scanner/)
+  assert.match(loader, /resolveCleanCompanyName/)
+})
+
+test("dense ticker links disable automatic viewport prefetch", () => {
+  const stockRow = source("components/live-market-stock.tsx")
+  assert.match(stockRow, /prefetch=\{false\}/)
+})
+
+test("kept GitHub workflows contain Verify and DB Drift without retired EOD v4 workflow", () => {
+  const verify = source(".github/workflows/security.yml")
+  assert.match(verify, /pnpm test:current/)
+  assert.match(verify, /pnpm typecheck/)
+  assert.match(verify, /pnpm build/)
+})

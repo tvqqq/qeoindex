@@ -12,6 +12,15 @@
 
 export type CanonicalTradeSide = "BUY" | "SELL" | "REF"
 
+export interface OhlcvBar {
+  time: number
+  open: number
+  high: number
+  low: number
+  close: number
+  volume: number
+}
+
 export interface CanonicalIntradayPoint {
   time: string | number
   open: number

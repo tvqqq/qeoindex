@@ -1,8 +1,8 @@
+import Link from "next/link"
 import { memo } from "react"
 import { ExternalLink, Star } from "lucide-react"
 import { MarketChangePill } from "@/components/market-change-pill"
 import { Sparkline } from "@/components/sparkline"
-import { TickerResearchLink } from "@/components/ticker-research-link"
 import { normalizeMarketPrice } from "@/modules/market/realtime/intraday-5m"
 import {
   marketToneFromChange,
@@ -296,14 +296,15 @@ export const LiveStockRow = memo(function LiveStockRow({
         {quote ? <MarketChangePill value={quote.changePercent} tone={tone} compact title="% thay đổi so với giá tham chiếu (đóng cửa phiên trước)" /> : <span className="text-[10px] text-muted">Chờ giá</span>}
       </div>
 
-      <TickerResearchLink
-        ticker={stock.ticker}
+      <Link
+        href={`/insights/${stock.ticker.toLowerCase()}`}
+        prefetch={false}
         onClick={(event) => event.stopPropagation()}
         className="absolute right-1 top-1 rounded p-1 text-muted opacity-0 transition-opacity hover:bg-panel hover:text-foreground group-hover:opacity-100 focus:opacity-100"
         aria-label={`Mở phân tích ${stock.ticker}`}
       >
         <ExternalLink className="h-3 w-3" />
-      </TickerResearchLink>
+      </Link>
     </div>
   )
 }, areStockPropsEqual)

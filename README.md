@@ -1,55 +1,34 @@
-# QeoIndex
+# QeoIndex — Phase 2 Architecture
 
-**Đọc thị trường. Giữ kỷ luật.**
+QeoIndex is a Vietnamese stock market workspace focused on two fast, reliable core surfaces:
 
-QeoIndex is a Vietnamese market board and research workspace built with Next.js 16, React 19, Supabase, DNSE, KFSP, Yahoo Finance, TradingView, and optional Upstash Redis.
+1. **Bảng điện (`/board`)** — Realtime priceboard (`Bảng điện`, `Bảng ngành`), 4-card market context strip, Filter CP, mini sparklines, and Orderbook popup.
+2. **Insights thị trường (`/insights`) & Chi tiết cổ phiếu (`/insights/[ticker]`)** — Market Close dashboard (including Market AI Conclusion), Qeo Rating table, Sector Map, Market Bubbles, TTAI dashboard, and 4-tab Stock Detail view (`Tổng quan`, `Thông tin doanh nghiệp`, `Phân tích TA`, `TTAI`) with Watchlist & Stock Notes.
 
-Official domain: <https://qeoindex.qeoqeo.com>.
+## Stack
 
-## Start here
+- **Frontend:** Next.js 16 on **Netlify** (`@netlify/plugin-nextjs`). No Vercel, GCP, Firebase App Hosting, or Upstash Redis.
+- **Backend:** **100% Supabase** (`glwhhrmejlonhyorvtzm`, Singapore) — Postgres, Auth, Storage (`stock-logo`), Edge Functions, and `pg_cron` scheduling.
+- **Realtime WS (Hybrid):** `services/market-realtime-worker` (Go) runs on VPS **`qeo-onidel`**, maintaining a single centralized set of DNSE upstream WebSockets, writing recovery checkpoints to Supabase `market_realtime_bus`, and serving the authenticated browser relay `wss://realtime.qeoqeo.com/ws`.
 
-Agents and maintainers should read these files in order:
+## Active Supabase Edge Functions
 
-0. [`CLAUDE.md`](./CLAUDE.md) — Claude Cowork / Claude Code entry point (open its linked files explicitly).
-1. [`AGENTS.md`](./AGENTS.md) — repository invariants and Next.js version warning.
-2. [`docs/README.md`](./docs/README.md) — documentation map, source-of-truth hierarchy, and lifecycle rules.
-3. [`docs/HANDOVER.md`](./docs/HANDOVER.md) — canonical active production architecture and release/operations contract.
-4. [`docs/market-board.md`](./docs/market-board.md) — realtime/EOD market-board data flow and performance invariants.
-5. [`docs/security.md`](./docs/security.md) and [`docs/auth.md`](./docs/auth.md) — security, auth, and RLS boundaries.
+Scheduled via `pg_cron` inside Supabase:
+- `orderbook-sync` — intraday & EOD orderbook snapshots (preserves `previous_session_volume` / `previous_session_date`).
+- `kfsp-rating-sync` — daily stock ratings & canonical universe candidates (15:05 ICT weekdays).
+- `market-insight-eod-sync` — daily market-close insight snapshot (15:10 ICT weekdays).
+- `market-ai-conclusion` — daily Market AI conclusion (15:18 ICT weekdays via `dispatch_market_ai_conclusion`).
+- `kfsp-ttai-history-sync` — quarterly TTAI history refresh (07:10 ICT daily).
+- `market-universe-sync` — monthly Top Stocks 200 universe refresh (07:10 ICT, 1st of month).
+- `market-session` — trading session helper.
 
-Current work status belongs in Linear. Historical implementation context belongs in Git history and the explicitly historical `docs/superpowers/specs` / `docs/superpowers/plans` records, not in competing next-agent handoff files.
-
-For the complete onboarding sequence, engineering handoff roles, code map, configuration, troubleshooting and evidence requirements, read **Claude Cowork: start here** in [`docs/HANDOVER.md`](./docs/HANDOVER.md).
-
-## Local setup
-
-The commands below describe developer setup; agents follow the inline-only execution policy in `AGENTS.md` and do not run shell/build/test commands by default. Do not copy existing secret-bearing environment files into a handoff.
-
+## Local commands
 
 ```bash
 pnpm install
-cp .env.example .env.local
 pnpm dev
-```
-
-Missing required persistent-data configuration must fail closed or render an explicit unavailable state; do not silently replace production data with fixtures.
-
-## Required validation
-
-For a normal source/docs release, run the repository PR gate and production build:
-
-```bash
 pnpm verify:pr
 pnpm build
-git diff --check
 ```
 
-Use the more specific test suites documented in the touched domain. Database-changing work additionally requires the DB gates from `docs/HANDOVER.md`.
-
-## Production deployment
-
-The latest approved cutover evidence in [QEO-45](https://linear.app/qeoindex/issue/QEO-45) records Firebase App Hosting production on 2026-11-05: project `qeoindex-vn`, backend `qeoindex-web`, Singapore. The official domain remains <https://qeoindex.qeoqeo.com>. Vercel `tvqqq/stockos` is the preserved former frontend, with Cron Jobs disabled in that acceptance record.
-
-Read the canonical [handover](./docs/HANDOVER.md#hosting-evidence-and-ownership) and [hosting runbook](./docs/hosting-firebase.md) before release work. Older AGENTS/provider-specific prose still needs reconciliation with the actual active provider; do not infer today's deployment or scheduler state from a historical document.
-
-The routine release contract remains feature branch → reviewed PR → exact-head required GitHub Actions/reviews green → squash merge to `main` → one configured Git rollout → verify serving SHA and runtime smoke. Never bypass protections or manually redeploy the same release to verify it. Realtime and EOD worker images are independently deployed; a frontend merge does not update them.
+See [docs/README.md](./docs/README.md) and [docs/HANDOVER.md](./docs/HANDOVER.md).

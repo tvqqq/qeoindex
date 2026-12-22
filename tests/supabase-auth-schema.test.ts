@@ -8,7 +8,7 @@ const migration = readFileSync(
 )
 
 const watchlistServer = readFileSync(
-  new URL("../modules/portfolio/watchlist/server.ts", import.meta.url),
+  new URL("../modules/watchlist/server.ts", import.meta.url),
   "utf8",
 )
 

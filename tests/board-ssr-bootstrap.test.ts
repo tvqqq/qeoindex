@@ -64,7 +64,7 @@ test("the authenticated board renders through its cache-only history path withou
     "@/modules/shared/cache/ui-data-cache": "export const readThroughUiCache = (...args) => globalThis.__boardSsrMocks.readThroughUiCache(...args)",
     "@/modules/market/realtime/intraday-5m-service": "export const getCachedIntraday5mSnapshot = (...args) => globalThis.__boardSsrMocks.getCachedIntraday5mSnapshot(...args); export const getIntraday5mSnapshot = (...args) => globalThis.__boardSsrMocks.getIntraday5mSnapshot(...args)",
     "@/modules/market/realtime/session-ui": "export const miniChartPointsForDisplay = (...args) => globalThis.__boardSsrMocks.miniChartPointsForDisplay(...args)",
-    "@/modules/eod/shares": "export const getEodForeignRoom = (...args) => globalThis.__boardSsrMocks.getEodForeignRoom(...args)",
+    "@/modules/market/board/shares": "export const getEodForeignRoom = (...args) => globalThis.__boardSsrMocks.getEodForeignRoom(...args)",
     "@/modules/market/board/vn30-membership": "export const getVn30Membership = (...args) => globalThis.__boardSsrMocks.getVn30Membership(...args)",
     "@/modules/market/board/previous-session-volume": "export const getPreviousSessionVolumes = (...args) => globalThis.__boardSsrMocks.getPreviousSessionVolumes(...args)",
     "@/modules/market/board/industry-priceboard": "export const verifiedBoardSessionVolume = (quote, day) => quote?.volumeSessionDay === day && Number.isInteger(quote?.volume) && quote?.volume >= 0 && quote?.volumeAsOf ? quote : null",

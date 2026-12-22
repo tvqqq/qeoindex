@@ -26,4 +26,4 @@ node_modules
 /.swc
 .vercel
 .env*
-services/eod-worker/dist/
+services/ops-dashboard/dist/

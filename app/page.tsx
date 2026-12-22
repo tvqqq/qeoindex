@@ -3,14 +3,9 @@ import Link from "next/link"
 import {
   Activity,
   BarChart3,
-  BookOpenText,
-  Briefcase,
-  CandlestickChart,
-  FileText,
   LayoutDashboard,
   LineChart,
   Radar,
-  SearchCheck,
   Sparkles,
   TrendingUp,
   type LucideIcon,
@@ -47,7 +42,7 @@ const HOME_MENU_ITEMS: HomeMenuItem[] = [
   {
     href: "/board",
     title: "Bảng điện",
-    description: "Theo dõi giá, thanh khoản, sổ lệnh và diễn biến realtime của Top Stocks 200.",
+    description: "Theo dõi giá, thanh khoản, bảng ngành, sổ lệnh và diễn biến realtime của Top Stocks 200.",
     icon: LayoutDashboard,
     miniIcons: [BarChart3, LineChart, Activity],
     borderAccentColor: "#b7f64d",
@@ -59,25 +54,11 @@ const HOME_MENU_ITEMS: HomeMenuItem[] = [
     mainIconShadowClassName: "group-hover/card:shadow-[0_26px_48px_-22px_rgba(132,204,22,0.65)]",
   },
   {
-    href: "/portfolio",
-    title: "Danh mục",
-    description: "Quản lý danh mục, kế hoạch giao dịch, hiệu suất và kỷ luật rủi ro trong một workspace.",
-    icon: Briefcase,
-    miniIcons: [TrendingUp, CandlestickChart, BarChart3],
-    borderAccentColor: "#c084fc",
-    borderClassName: "hover:border-violet-400/35",
-    glowClassName: "from-violet-400/12 via-fuchsia-400/5 to-transparent",
-    miniIconAccentClassName: "text-[#c084fc]",
-    mainIconGradientClassName: "from-[#f3e8ff] via-[#c084fc] to-[#8b5cf6]",
-    mainIconBorderClassName: "border-[#c084fc]/35",
-    mainIconShadowClassName: "group-hover/card:shadow-[0_26px_48px_-22px_rgba(168,85,247,0.62)]",
-  },
-  {
     href: "/insights",
     title: "Insights thị trường",
-    description: "Đọc VNINDEX, Qeo Rating, dòng tiền, Wyckoff và AI Council từ cùng một góc nhìn thị trường.",
+    description: "Đọc VNINDEX, Qeo Rating, dòng tiền, TTAI và thông tin chi tiết từng cổ phiếu từ cùng một góc nhìn.",
     icon: Sparkles,
-    miniIcons: [CandlestickChart, Radar, TrendingUp],
+    miniIcons: [BarChart3, Radar, TrendingUp],
     borderAccentColor: "#67e8f9",
     borderClassName: "hover:border-cyan-400/35",
     glowClassName: "from-cyan-400/12 via-emerald-400/5 to-transparent",
@@ -85,20 +66,6 @@ const HOME_MENU_ITEMS: HomeMenuItem[] = [
     mainIconGradientClassName: "from-[#cffafe] via-[#67e8f9] to-[#06b6d4]",
     mainIconBorderClassName: "border-[#67e8f9]/35",
     mainIconShadowClassName: "group-hover/card:shadow-[0_26px_48px_-22px_rgba(6,182,212,0.62)]",
-  },
-  {
-    href: "/reports",
-    title: "Báo cáo Research",
-    description: "Tra cứu báo cáo vĩ mô, chiến lược và ngành cùng trạng thái ingest, phân tích AI và bằng chứng nguồn.",
-    icon: FileText,
-    miniIcons: [BookOpenText, SearchCheck, BarChart3],
-    borderAccentColor: "#fbbf24",
-    borderClassName: "hover:border-amber-400/35",
-    glowClassName: "from-amber-400/12 via-emerald-400/5 to-transparent",
-    miniIconAccentClassName: "text-[#fbbf24]",
-    mainIconGradientClassName: "from-[#fef3c7] via-[#fbbf24] to-[#f59e0b]",
-    mainIconBorderClassName: "border-[#fbbf24]/35",
-    mainIconShadowClassName: "group-hover/card:shadow-[0_26px_48px_-22px_rgba(245,158,11,0.62)]",
   },
 ]
 
@@ -117,7 +84,7 @@ function MenuCard({ item }: { item: HomeMenuItem }) {
       className={[
         workspaceCardStyles.card,
         "group/card relative min-h-[250px] overflow-hidden rounded-3xl border border-white/[0.09] bg-panel/60 p-6 shadow-[0_22px_55px_-38px_rgba(0,0,0,0.95)]",
-        "transition-[border-color,background-color,transform,opacity,filter] duration-300 ease-out group-hover/home:blur-[2px] group-hover/home:opacity-40 hover:!blur-none hover:!opacity-100 hover:-translate-y-1 hover:bg-panel/80 focus-visible:!blur-none focus-visible:!opacity-100 motion-reduce:transform-none motion-reduce:transition-none",
+        "transition-[border-color,background-color,transform,opacity] duration-300 ease-out hover:-translate-y-1 hover:bg-panel/80 motion-reduce:transform-none motion-reduce:transition-none",
         item.borderClassName,
       ].join(" ")}
     >
@@ -201,7 +168,7 @@ export default async function HomePage() {
         <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
           <WorkspaceDivider />
 
-          <section className="group/home grid gap-4 md:grid-cols-2" aria-label="Các khu vực chính">
+          <section className="grid gap-4 md:grid-cols-2" aria-label="Các khu vực chính">
             {HOME_MENU_ITEMS.map((item) => <MenuCard key={item.href} item={item} />)}
           </section>
 

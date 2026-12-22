@@ -4,7 +4,7 @@ import {
   handleWatchlistPatch,
   handleWatchlistPost,
   handleWatchlistPut,
-} from "@/modules/portfolio/watchlist/server"
+} from "@/modules/watchlist/server"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
