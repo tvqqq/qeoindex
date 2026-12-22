@@ -289,16 +289,19 @@ const FloatingMarketStatus = memo(function FloatingMarketStatus({
   const [expanded, setExpanded] = useState(false)
 
   return (
-    <div className="fixed bottom-3 right-3 z-30 flex flex-col items-end select-none" data-screenshot-exclude="true">
+    <div
+      className="fixed bottom-14 left-3 z-30 flex max-w-[calc(100vw-1.5rem)] flex-col items-start select-none sm:bottom-3"
+      data-screenshot-exclude="true"
+    >
       {copiedToast ? (
-        <div className="mb-2 flex items-center gap-2 rounded-full border border-emerald-500/40 bg-[#091811]/95 px-3.5 py-1.5 text-xs text-emerald-300 shadow-[0_10px_30px_rgba(16,185,129,0.35),inset_0_1px_0_0_rgba(255,255,255,0.2)] backdrop-blur-2xl animate-in fade-in slide-in-from-bottom-2 duration-200 select-none">
+        <div className="mb-2 flex items-center gap-2 rounded-full border border-emerald-500/40 bg-[#091811]/95 px-3.5 py-1.5 text-xs text-emerald-300 shadow-[0_10px_30px_rgba(16,185,129,0.35),inset_0_1px_0_0_rgba(255,255,255,0.2)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 duration-200 select-none">
           <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
           <span className="font-semibold">Đã sao chép ảnh bảng điện vào Clipboard!</span>
         </div>
       ) : null}
 
       {expanded ? (
-        <div className="mb-2 w-72 rounded-2xl border border-white/[0.12] bg-[#0b0f14]/95 p-3.5 shadow-[0_20px_60px_rgba(0,0,0,0.9),inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-blur-2xl text-xs space-y-2.5 animate-in fade-in slide-in-from-bottom-2 duration-150">
+        <div className="mb-2 w-72 max-w-full rounded-2xl border border-white/[0.12] bg-[#0b0f14]/95 p-3.5 shadow-[0_20px_60px_rgba(0,0,0,0.9),inset_0_1px_0_0_rgba(255,255,255,0.12)] text-xs space-y-2.5 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 duration-150">
           <div className="flex items-center justify-between border-b border-white/[0.08] pb-2">
             <span className="font-bold text-foreground flex items-center gap-1.5">
               <Activity className="h-3.5 w-3.5 text-brand" />
@@ -361,14 +364,14 @@ const FloatingMarketStatus = memo(function FloatingMarketStatus({
         </div>
       ) : null}
 
-      <div className="flex items-center gap-1 rounded-full border border-white/[0.12] bg-[#0c1015]/90 pl-1.5 pr-3 py-1 shadow-[0_12px_36px_rgba(0,0,0,0.75),inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-blur-2xl text-[11px]">
+      <div className="flex max-w-full items-center gap-1 rounded-full border border-white/[0.12] bg-[#0c1015]/95 pl-1.5 pr-3 py-1 shadow-[0_12px_36px_rgba(0,0,0,0.75),inset_0_1px_0_0_rgba(255,255,255,0.12)] text-[11px]">
         <button
           type="button"
           onClick={(e) => {
             e.stopPropagation()
             onToggleSound()
           }}
-          className={`flex h-6 w-6 items-center justify-center rounded-full transition-all ${
+          className={`flex h-6 w-6 items-center justify-center rounded-full transition-colors ${
             soundEnabled
               ? "bg-amber-500/20 text-amber-300 hover:bg-amber-500/30"
               : "text-muted-2 hover:text-foreground hover:bg-white/[0.08]"
@@ -385,7 +388,7 @@ const FloatingMarketStatus = memo(function FloatingMarketStatus({
             onCaptureScreenshot()
           }}
           disabled={isCapturing}
-          className={`flex h-6 w-6 items-center justify-center rounded-full transition-all ${
+          className={`flex h-6 w-6 items-center justify-center rounded-full transition-colors ${
             copiedToast
               ? "bg-emerald-500/25 text-emerald-300 shadow-[0_0_10px_rgba(16,185,129,0.4)]"
               : isCapturing
@@ -408,7 +411,7 @@ const FloatingMarketStatus = memo(function FloatingMarketStatus({
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="flex items-center gap-2 pl-1 hover:opacity-90 transition-opacity"
+          className="flex min-w-0 items-center gap-2 pl-1 hover:opacity-90 transition-opacity"
           title={isLunch ? "Đang trong giờ nghỉ trưa (11:30 - 13:00) — Tạm dừng cập nhật giá & nến" : "Bấm để xem chi tiết trạng thái hệ thống"}
         >
           <span
@@ -424,7 +427,7 @@ const FloatingMarketStatus = memo(function FloatingMarketStatus({
                       : "bg-down"
             }`}
           />
-          <span className="font-semibold text-foreground">
+          <span className="truncate font-semibold text-foreground">
             {isLunch
               ? "Giờ nghỉ trưa"
               : streamState === "LIVE"

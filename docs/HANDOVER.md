@@ -17,7 +17,7 @@ Last updated: 2026-12-22 (ICT).
 
 - `/` — Streamlined Home with VNINDEX pulse, stock quick-finder, and 2 workspace cards (`Bảng điện`, `Insights thị trường`).
 - `/board` — Full Market Board: `Bảng điện` (6-sector grid, Top movers, mini sparklines), `Bảng ngành` (draggable rail, VN30, watchlist, prior-session volume bar from `stock_orderbook_snapshots.previous_session_volume`), 4-card `MarketContextStrip`, `Filter CP`, `Orderbook` popup. (`Chart 1m` tab removed.)
-- `/insights` — Market Close dashboard (including Market AI Conclusion), Qeo Rating / Ranking table, Sector Map, Market Bubbles, TTAI Dashboard, Metric Guide.
+- `/insights` — Market Close dashboard, Qeo Rating / Ranking table, Sector Map, Market Bubbles, TTAI Dashboard, Metric Guide.
 - `/insights/[ticker]` — Header + 4 data tabs (`Tổng quan`, `Thông tin doanh nghiệp`, `Phân tích TA`, `TTAI`) + Stock Notes + Watchlist sidebar. (TradingView/OHLCV chart, Wyckoff, AI Council, Portfolio removed.)
 
 ## Database cleanup migration
@@ -28,13 +28,25 @@ Last updated: 2026-12-22 (ICT).
 - Adds `previous_session_volume bigint` and `previous_session_date date` to `stock_orderbook_snapshots`.
 - Schedules active `pg_cron` jobs for `sync-universe-eod-1450-ict`, `kfsp-rating-daily-1505-ict`, `market-insight-eod-1510-ict`, `market-ai-conclusion-1518-ict`, and `kfsp-ttai-history-daily-0710-ict` alongside existing `sync-universe-5m`, `sync-universe-5m-afternoon`, `qeo-board-intraday-minute`, and `market-universe-monthly-0710-ict`.
 
+`supabase/migrations/20261222193000_optimize_pg_cron_and_remove_market_ai.sql`:
+- Consolidates `pg_cron` from **9 → 4 grouped active jobs**:
+  1. `qeo-intraday-orderbook-5m` (`*/5 2-4,6-7 * * 1-5`) — merges morning, afternoon, and 14:50 EOD orderbook sync (55s timeout, skips lunch hour 12:00–12:59 ICT).
+  2. `qeo-board-intraday-minute` (`* 2-4,6-7 * * 1-5`) — skips lunch hour 12:00–12:59 ICT.
+  3. `qeo-insights-eod-daily` (`5 8 * * 1-5`, 15:05 ICT T2–T6) — calls `insights-eod-pipeline` (`kfsp-rating-sync` → parallel `market-insight-eod-sync` + `kfsp-ttai-history-sync`).
+  4. `market-universe-monthly-0710-ict` (`10 0 1 * *`, 07:10 ICT 1st of month).
+- Removes `market-ai-conclusion-1518-ict` (AI features retired).
+
+`supabase/migrations/20261222194500_remove_all_market_ai.sql`:
+- Removes all AI features 100%: drops `public.market_ai_conclusions`, all Market AI RPCs/trigger function, leftover `qeo_trigger_ai_council_debate_backfill`, `system_settings` key `ai_council.llm_enabled`, and Vault secrets `market_ai_conclusion_secret` / `market_ai_supabase_url` (leaving **32 active tables**).
+- Deletes Edge Function `market-ai-conclusion` and unsets `OPENAI_API_KEY` and all `MARKET_AI_*` secrets.
+
 ## Active Supabase Edge Functions
 
 - `orderbook-sync` (uses `stock_orderbook_snapshots` instead of `market_ohlcv_history`, preserves `previous_session_volume` / `previous_session_date`)
+- `insights-eod-pipeline` (sequential EOD orchestrator: `kfsp-rating-sync` → parallel `market-insight-eod-sync` + `kfsp-ttai-history-sync`)
 - `kfsp-rating-sync`
 - `kfsp-ttai-history-sync`
 - `market-insight-eod-sync`
-- `market-ai-conclusion`
 - `market-universe-sync`
 - `market-session`
 

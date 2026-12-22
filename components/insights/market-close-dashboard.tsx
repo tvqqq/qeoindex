@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Activity, BarChart3, BrainCircuit, CircleDollarSign, CircleDot, Gauge, LineChart } from "lucide-react"
+import { Activity, BarChart3, CircleDollarSign, CircleDot, Gauge, LineChart } from "lucide-react"
 
 import {
   IndexBreadthChart, IndexImpactChart, IndexPerformanceChart, InstitutionalFlowChart,
@@ -18,7 +18,6 @@ import type { MarketCloseDashboardData } from "@/modules/research/market-insight
 import type { FuturesBasisPulse } from "@/modules/research/market-insight/futures-basis-pulse"
 import type { CompactMacroPulseData } from "@/modules/research/market-insight/macro-pulse"
 import type { InsightsRatingRow } from "@/modules/research/insights/data"
-import type { MarketAiConclusionView } from "@/modules/research/market-insight/ai-conclusion-loader"
 import { cn } from "@/modules/shared/ui/cn"
 import { buildMarketSessionChanges, type MarketSessionChanges } from "@/modules/research/market-insight/session-changes"
 import { buildLiquidityContext, type LiquidityContext } from "@/modules/research/market-insight/liquidity-context"
@@ -42,7 +41,6 @@ interface MarketCloseDashboardProps {
   bubbleStocks?: MarketBubbleStock[]
   bubbleAsOfDate?: string | null
   onOpenStockDetail?: (ticker: string) => void
-  marketAiConclusion?: MarketAiConclusionView
 }
 
 type PulseTone = "up" | "down" | "warning"
@@ -69,7 +67,7 @@ function getDistributionDayGuidance(value: number | null | undefined): { message
 
 const surface = "insights-glass-panel border-white/[0.09] bg-[#0a1820]/90 shadow-[0_20px_60px_-48px_rgba(45,212,191,0.55)]"
 
-export function MarketCloseDashboard({ data, ratings = [], bubbleStocks = [], bubbleAsOfDate = null, onOpenStockDetail, marketAiConclusion }: MarketCloseDashboardProps) {
+export function MarketCloseDashboard({ data, ratings = [], bubbleStocks = [], bubbleAsOfDate = null, onOpenStockDetail }: MarketCloseDashboardProps) {
   if (!data) return (
     <Card className={cn(surface, "py-12 text-center")}><CardContent className="space-y-3"><Activity className="mx-auto size-10 text-slate-500" /><CardTitle className="font-bold text-white font-sans">Chưa có dữ liệu phiên đóng cửa</CardTitle><CardDescription className="text-sm italic text-slate-300">Snapshot sau phiên được cập nhật tự động sau 15:15 vào ngày giao dịch.</CardDescription></CardContent></Card>
   )
@@ -149,7 +147,7 @@ export function MarketCloseDashboard({ data, ratings = [], bubbleStocks = [], bu
       </section>
 
       {/* 2. Market Intelligence Panel */}
-      <MarketIntelligencePanel data={data} marketAiConclusion={marketAiConclusion} />
+      <MarketIntelligencePanel data={data} />
 
       {/* 3. Sector Map Section */}
       <section aria-labelledby="market-sectors-title" className="space-y-4 border-t border-white/[0.06] pt-8">
@@ -168,7 +166,7 @@ export function MarketCloseDashboard({ data, ratings = [], bubbleStocks = [], bu
   )
 }
 
-function MarketIntelligencePanel({ data, marketAiConclusion }: { data: MarketCloseDashboardWithContext; marketAiConclusion?: MarketAiConclusionView }) {
+function MarketIntelligencePanel({ data }: { data: MarketCloseDashboardWithContext }) {
   const { dailySummary, indexes, history, marketRegime } = data
   const distributionGuidance = getDistributionDayGuidance(dailySummary.distributionCount)
   const sessionChanges = buildMarketSessionChanges(data)
@@ -220,23 +218,6 @@ function MarketIntelligencePanel({ data, marketAiConclusion }: { data: MarketClo
           </div>
         </div>
         <CardContent className="p-5 sm:p-6">
-          {marketAiConclusion?.status === "succeeded" && (
-            <div data-market-ai-conclusion className="rounded-2xl border border-violet-400/20 bg-violet-400/[0.05] p-4">
-              <div className="flex items-start gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-violet-400/25 bg-violet-400/[0.08] text-violet-300 shadow-sm">
-                  <BrainCircuit className="size-5" aria-hidden="true" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <strong className="text-sm font-bold leading-6 text-white sm:text-base">{marketAiConclusion.payload?.headline}</strong>
-                    <span className="shrink-0 font-mono text-[11px] font-bold text-violet-300">{marketAiConclusion.payload?.posture} · {marketAiConclusion.payload?.confidence}</span>
-                  </div>
-                  <p className="mt-2 text-sm leading-6 text-slate-200">{marketAiConclusion.payload?.conclusion}</p>
-                </div>
-              </div>
-            </div>
-          )}
-
           <div data-market-session-changes><MarketSessionChangesStrip changes={sessionChanges} liquidityContext={liquidityContext} /></div>
           <Vn30FuturesBasisPulse pulse={data.futuresBasisPulse ?? null} />
           <CompactMacroPulse pulse={data.macroPulse ?? null} />

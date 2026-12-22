@@ -85,26 +85,6 @@
       ]
     },
     {
-      "path": "tests/market-ai-conclusion.test.ts",
-      "owner": "ai",
-      "invariant": "Preserve the current market ai conclusion contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ai"
-      ]
-    },
-    {
-      "path": "tests/market-ai-dispatch-auth.test.ts",
-      "owner": "ai",
-      "invariant": "Preserve the Vault-backed Market AI dispatch and Edge authentication contract.",
-      "bucket": "canonical",
-      "suites": [
-        "fast",
-        "ai"
-      ]
-    },
-    {
       "path": "tests/market-board-filter-avg50-regression.test.ts",
       "owner": "market",
       "invariant": "Preserve the current market board filter avg50 regression contract.",
