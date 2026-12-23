@@ -28,6 +28,7 @@ import {
   VolumeX,
 } from "lucide-react"
 import { MarketChangePill } from "@/components/market-change-pill"
+import { IndexChartWorkspace } from "@/components/index-chart/index-chart-workspace"
 import { marketToneFromChange } from "@/modules/market/tone"
 import { BOARD_SECTOR_GROUPS } from "@/modules/market/sectors"
 import { useOrderBooks } from "@/components/orderbook/orderbook-context"
@@ -81,8 +82,9 @@ export type IndexQuote = {
   updatedAt: string
 }
 type BoardMode = "sector" | "movers"
-type BoardView = "classic" | "industry"
-const BOARD_VIEW_TABS: readonly BoardView[] = ["classic", "industry"]
+type BoardView = "chart" | "classic" | "industry"
+const BOARD_VIEW_TABS: readonly BoardView[] = ["chart", "classic", "industry"]
+const COMPACT_CHART_MEDIA_QUERY = "(max-width: 1279px)"
 
 const MARKET_UI_COMMIT_MS = 250
 const MARKET_ORDERING_REFRESH_MS = 1000
@@ -525,13 +527,38 @@ export function LiveMarketBoard({
   useEffect(() => {
     try {
       const stored = localStorage.getItem(boardViewStorageKey)
-      setBoardView(stored === "industry" ? "industry" : "classic")
+      setBoardView(stored === "chart" || stored === "industry" ? stored : "classic")
     } catch {
       setBoardView("classic")
     } finally {
       setBoardViewHydratedKey(boardViewStorageKey)
     }
   }, [boardViewStorageKey])
+
+  const [isCompactViewport, setIsCompactViewport] = useState(false)
+  const [compactOverrideView, setCompactOverrideView] = useState<BoardView | null>(null)
+
+  useEffect(() => {
+    if (typeof window === "undefined") return
+    const media = window.matchMedia(COMPACT_CHART_MEDIA_QUERY)
+    const syncViewport = (matches: boolean) => {
+      setIsCompactViewport(matches)
+      setCompactOverrideView(null)
+    }
+    syncViewport(media.matches)
+    const handleChange = (event: MediaQueryListEvent) => syncViewport(event.matches)
+    media.addEventListener("change", handleChange)
+    return () => media.removeEventListener("change", handleChange)
+  }, [])
+
+  const activeBoardView: BoardView = isCompactViewport ? (compactOverrideView ?? "chart") : boardView
+  const selectBoardView = useCallback((nextView: BoardView) => {
+    if (isCompactViewport) {
+      setCompactOverrideView(nextView)
+    } else {
+      setBoardView(nextView)
+    }
+  }, [isCompactViewport])
 
   useEffect(() => {
     if (boardViewHydratedKey !== boardViewStorageKey) return
@@ -1583,6 +1610,7 @@ export function LiveMarketBoard({
     void restartDnseMarketStream()
     setReconnectKey((key) => key + 1)
   }, [])
+  const openIndexChart = useCallback(() => selectBoardView("chart"), [selectBoardView])
 
   const indexQuotes = useMemo<Record<string, IndexQuote | undefined>>(() => ({
     VNINDEX: quotes.VNINDEX as IndexQuote | undefined,
@@ -1599,6 +1627,9 @@ export function LiveMarketBoard({
           stockQuotes={displayQuotes as Record<string, LiveStockQuote | undefined>}
           canonicalUniverse={fullCanonicalUniverse}
           realtimeImpact={realtimeImpact}
+          onOpenIndexChart={openIndexChart}
+          chartActive={activeBoardView === "chart"}
+          showContext={showMarketContext}
         />
       </div>
 
@@ -1606,14 +1637,16 @@ export function LiveMarketBoard({
         <div className="flex items-center gap-1.5">
           <div role="tablist" aria-label="Chế độ xem thị trường" className="flex items-center rounded-lg border border-white/[0.10] bg-[#0b0f14] p-0.5">
             {BOARD_VIEW_TABS.map((view) => {
-              const isSelected = boardView === view
-              const label = view === "classic" ? "Bảng điện" : "Bảng ngành"
+              const isSelected = activeBoardView === view
+              const label = view === "chart" ? "Chart 1m" : view === "classic" ? "Bảng điện" : "Bảng ngành"
               const targetId = `market-board-view-${view}-tab`
-              const ViewIcon = view === "classic" ? Table2 : PanelsTopLeft
-              const selectedTone = view === "classic"
-                ? "border border-emerald-400/45 bg-emerald-400/[0.14] text-emerald-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-                : "border border-amber-400/45 bg-amber-400/[0.14] text-amber-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-              const selectedIconTone = view === "classic" ? "text-emerald-300" : "text-amber-300"
+              const ViewIcon = view === "chart" ? ChartNoAxesCombined : view === "classic" ? Table2 : PanelsTopLeft
+              const selectedTone = view === "chart"
+                ? "border border-cyan-400/45 bg-cyan-400/[0.14] text-cyan-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                : view === "classic"
+                  ? "border border-emerald-400/45 bg-emerald-400/[0.14] text-emerald-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                  : "border border-amber-400/45 bg-amber-400/[0.14] text-amber-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+              const selectedIconTone = view === "chart" ? "text-cyan-300" : view === "classic" ? "text-emerald-300" : "text-amber-300"
               return (
                 <button
                   key={view}
@@ -1624,7 +1657,7 @@ export function LiveMarketBoard({
                   aria-controls="market-board-view-panel"
                   tabIndex={isSelected ? 0 : -1}
                   disabled={boardViewHydratedKey !== boardViewStorageKey}
-                  onClick={() => setBoardView(view)}
+                  onClick={() => selectBoardView(view)}
                   onKeyDown={(event) => {
                     let nextView: BoardView | null = null
                     const index = BOARD_VIEW_TABS.indexOf(view)
@@ -1634,7 +1667,7 @@ export function LiveMarketBoard({
                     else if (event.key === "End") nextView = BOARD_VIEW_TABS[BOARD_VIEW_TABS.length - 1]
                     if (!nextView) return
                     event.preventDefault()
-                    setBoardView(nextView)
+                    selectBoardView(nextView)
                     document.getElementById(`market-board-view-${nextView}-tab`)?.focus()
                   }}
                   className={`flex h-7 items-center gap-1.5 rounded-md px-2.5 text-[11px] font-semibold transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-brand ${isSelected ? selectedTone : "text-muted-2 hover:bg-white/[0.04] hover:text-foreground"}`}
@@ -1665,7 +1698,7 @@ export function LiveMarketBoard({
             {showMarketContext ? <ChevronUp className="h-3 w-3 text-brand" /> : <ChevronDown className="h-3 w-3 text-muted-2" />}
           </label>
 
-          {boardView === "industry" ? (
+          {activeBoardView === "industry" ? (
             <label
               className={`flex h-7 cursor-pointer select-none items-center gap-1.5 rounded-lg border px-2 text-[11px] font-semibold transition-colors ${showIndustryPriceVolume ? "border-white/[0.10] bg-[#0b0f14] text-muted-2 hover:text-foreground" : "border-brand/35 bg-brand/[0.08] text-foreground"} ${industryPriceVolumeHydratedKey !== industryPriceVolumeStorageKey ? "cursor-wait opacity-60" : ""}`}
               title={showIndustryPriceVolume ? "Ẩn cột Giá và KL để xem được nhiều ngành hơn" : "Hiện lại cột Giá và KL"}
@@ -1687,8 +1720,8 @@ export function LiveMarketBoard({
           ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center justify-end gap-1.5">
-          {boardView === "classic" ? (
+        {activeBoardView !== "chart" ? <div className="flex flex-wrap items-center justify-end gap-1.5">
+          {activeBoardView === "classic" ? (
             <button
               type="button"
               disabled={!showWatchlistHydrated}
@@ -1729,9 +1762,9 @@ export function LiveMarketBoard({
               <span>Top movers</span>
             </button>
           </div>
-        </div>
+        </div> : null}
       </div>
-      {streamState !== "LIVE" && streamError ? (
+      {activeBoardView !== "chart" && streamState !== "LIVE" && streamError ? (
         <div className="flex items-center gap-2 border-b border-ref/30 bg-[#0b0f14] px-3.5 py-1.5 text-xs text-ref">
           <CircleAlert className="h-3.5 w-3.5 shrink-0 text-ref" />
           <span>{streamError}</span>
@@ -1741,12 +1774,16 @@ export function LiveMarketBoard({
       <div
         id="market-board-view-panel"
         role="tabpanel"
-        aria-labelledby={`market-board-view-${boardView}-tab`}
+        aria-labelledby={`market-board-view-${activeBoardView}-tab`}
         tabIndex={0}
-        className="min-h-0 flex-1 overflow-auto bg-[#06080a] px-2 py-1.5"
+        className={`min-h-0 flex-1 overflow-auto bg-[#06080a] ${activeBoardView === "chart" ? "p-0" : "px-2 py-1.5"}`}
         data-market-board-screenshot-scroll
       >
-        {boardView === "classic" && showWatchlist && watchedStocks.length > 0 ? (
+        {activeBoardView === "chart" ? (
+          <IndexChartWorkspace showContextSummary={showMarketContext} />
+        ) : (
+          <>
+        {activeBoardView === "classic" && showWatchlist && watchedStocks.length > 0 ? (
           <WatchlistSection
             watchedStocks={watchedStocks}
             quotes={watchedQuotes}
@@ -1758,7 +1795,7 @@ export function LiveMarketBoard({
           />
         ) : null}
 
-        {mode === "sector" && boardView === "industry" ? (
+        {mode === "sector" && activeBoardView === "industry" ? (
           <IndustryPriceboard
             universe={fullCanonicalUniverse}
             visibleUniverse={filtered}
@@ -1845,6 +1882,8 @@ export function LiveMarketBoard({
             ))}
           </div>
         )}
+          </>
+        )}
       </div>
 
       {showSessionOpenAlert ? (
@@ -1858,7 +1897,7 @@ export function LiveMarketBoard({
         </div>
       ) : null}
 
-      <FloatingMarketStatus
+      {activeBoardView !== "chart" ? <FloatingMarketStatus
         streamState={streamState}
         streamError={streamError}
         liveCount={liveCount}
@@ -1876,7 +1915,7 @@ export function LiveMarketBoard({
         onCaptureScreenshot={handleCaptureScreenshot}
         isCapturing={isCapturing}
         copiedToast={copiedToast}
-      />
+      /> : null}
 
       {showFlash && (
         <div

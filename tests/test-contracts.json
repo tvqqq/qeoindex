@@ -339,7 +339,7 @@
     {
       "path": "tests/phase2-architecture-contract.test.ts",
       "owner": "ui",
-      "invariant": "Phase 2 keeps only Bảng điện (no Chart 1m) and Insights/Stock Detail (4 data tabs) on Netlify + Supabase.",
+      "invariant": "Phase 2 keeps Bảng điện (with Chart 1m VN-Index/VN30F1M auto-shown below 1280px) and Insights/Stock Detail (4 data tabs) on Netlify + Supabase.",
       "bucket": "canonical",
       "suites": [
         "fast",

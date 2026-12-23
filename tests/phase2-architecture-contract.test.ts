@@ -30,13 +30,26 @@ test("HomePage exposes only Bảng điện and Insights workspaces without portf
   assert.doesNotMatch(heroData, /portfolios|portfolio_transactions|computePortfolioPositions/)
 })
 
-test("MarketBoard removes Chart 1m tab and keeps Bảng điện and Bảng ngành", () => {
+test("MarketBoard restores Chart 1m tab with automatic compact-screen switch for VN-Index and VN30F1M", () => {
   const board = source("components/live-market-board.tsx")
   const contextStrip = source("components/market-board/market-context-strip.tsx")
-  assert.match(board, /const BOARD_VIEW_TABS: readonly BoardView\[\] = \["classic", "industry"\]/)
-  assert.doesNotMatch(board, /IndexChartWorkspace/)
-  assert.doesNotMatch(board, /Chart 1m/)
-  assert.doesNotMatch(contextStrip, /onOpenIndexChart/)
+  const api = source("app/api/market/index-candles/route.ts")
+  const modal = source("components/index-chart/index-chart-modal.tsx")
+  assert.match(board, /const BOARD_VIEW_TABS: readonly BoardView\[\] = \["chart", "classic", "industry"\]/)
+  assert.match(board, /const COMPACT_CHART_MEDIA_QUERY = "\(max-width: 1279px\)"/)
+  assert.match(board, /IndexChartWorkspace/)
+  assert.match(board, /Chart 1m/)
+  assert.match(board, /const \[isCompactViewport, setIsCompactViewport\] = useState\(false\)/)
+  assert.match(board, /const \[compactOverrideView, setCompactOverrideView\] = useState<BoardView \| null>\(null\)/)
+  assert.match(board, /const activeBoardView: BoardView = isCompactViewport \? \(compactOverrideView \?\? "chart"\) : boardView/)
+  assert.match(contextStrip, /onOpenIndexChart/)
+  assert.match(contextStrip, /chartActive/)
+  assert.match(contextStrip, /showContext/)
+  assert.match(contextStrip, /market-board-chart-vnindex-header/)
+  assert.match(contextStrip, /market-board-chart-vn30-header/)
+  assert.match(contextStrip, /market-board-chart-ict-clock/)
+  assert.match(api, /requireApiFeature\("market_board"\)/)
+  assert.doesNotMatch(modal, /backdrop-blur/)
 })
 
 test("StockDetail keeps only 4 data tabs and removes chart, wyckoff, AI Council, and portfolio", () => {

@@ -57,6 +57,9 @@ type MarketContextStripProps = {
   stockQuotes: Record<string, MarketContextStockQuote | undefined>
   realtimeImpact: MarketImpactSnapshot | null
   canonicalUniverse: readonly MarketContextUniverseStock[]
+  onOpenIndexChart?: () => void
+  chartActive?: boolean
+  showContext?: boolean
 }
 
 type MetricPoint = {
@@ -838,7 +841,31 @@ export function MarketContextStrip({
   stockQuotes,
   canonicalUniverse,
   realtimeImpact,
+  onOpenIndexChart,
+  chartActive = false,
+  showContext = true,
 }: MarketContextStripProps) {
+  const [chartSummaryTarget, setChartSummaryTarget] = useState<{ vnindex: HTMLElement; vn30: HTMLElement; clock: HTMLElement } | null>(null)
+  const [compactScreen, setCompactScreen] = useState(false)
+
+  useEffect(() => {
+    if (!chartActive) return
+    const media = window.matchMedia("(max-width: 1279px)")
+    const update = () => {
+      setCompactScreen(media.matches)
+      const vnindex = document.getElementById("market-board-chart-vnindex-header")
+      const vn30 = document.getElementById("market-board-chart-vn30-header")
+      const clock = document.getElementById("market-board-chart-ict-clock")
+      setChartSummaryTarget(vnindex && vn30 && clock ? { vnindex, vn30, clock } : null)
+    }
+    update()
+    media.addEventListener("change", update)
+    return () => media.removeEventListener("change", update)
+  }, [chartActive, showContext])
+
+  // Reuse source-backed spot summaries inside chart headers without adding provider polling.
+  const activeChartSummaryTarget = chartActive ? chartSummaryTarget : null
+  const moveIndexSummary = Boolean(chartActive && showContext && compactScreen && activeChartSummaryTarget !== null)
   const [bootstrap, setBootstrap] = useState<MarketContextApiResponse | null>(null)
   const [loadError, setLoadError] = useState("")
   const [finhayForeign, setFinhayForeign] = useState<(FinhayForeignSnapshot & { sampledAt: string }) | null>(null)
@@ -1290,18 +1317,21 @@ export function MarketContextStrip({
       quote={indexQuotes.VNINDEX}
       day={contextSessionDate}
       breadth={vnindexBreadth}
+      onOpen={onOpenIndexChart}
       fresh={isFresh(indexQuotes.VNINDEX?.sourceAsOf)}
       breadthFresh={isFresh(vnindexBreadth?.sourceUpdatedAt)}
+      chartHeader={moveIndexSummary}
     />
   )
   const vn30Summary = (
     <IndexedSummary
-      label="VN30"
+      label={moveIndexSummary ? "VN30 (cơ sở)" : "VN30"}
       quote={indexQuotes.VN30}
       day={contextSessionDate}
       breadth={vn30Breadth}
       fresh={isFresh(indexQuotes.VN30?.sourceAsOf)}
       breadthFresh={isFresh(vn30Breadth?.sourceUpdatedAt)}
+      chartHeader={moveIndexSummary}
     />
   )
 
@@ -1313,7 +1343,7 @@ export function MarketContextStrip({
       className="h-full md:h-[132px]"
       activitySources={[indexQuotes.VNINDEX?.sourceAsOf, indexQuotes.VN30?.sourceAsOf]}
       activitySessionDay={contextSessionDate}
-      headerInfo={<MarketSessionClock />}
+      headerInfo={chartActive ? null : <MarketSessionClock />}
     >
       <div className="-mx-2.5 -mt-1 flex min-w-0 flex-1 divide-x divide-white/10">
         {vnindexSummary}
@@ -1324,8 +1354,14 @@ export function MarketContextStrip({
 
   return (
     <div className="border-b border-white/[0.08] bg-[#0a0d0b] px-2 py-1.5" data-market-context-strip title={contextErrors || undefined}>
-      <div className="grid min-w-0 grid-cols-1 items-stretch gap-1.5 sm:grid-cols-2 md:grid-cols-[minmax(0,2.15fr)_minmax(0,1.35fr)_minmax(0,1.25fr)_minmax(0,1.75fr)]" data-market-context-single-row>
-        {indexSummaryCard}
+      <div className={`grid min-w-0 grid-cols-1 items-stretch gap-1.5 sm:grid-cols-2 ${chartActive && showContext ? "md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.8fr)] xl:grid-cols-[minmax(0,2.15fr)_minmax(0,1.35fr)_minmax(0,1.25fr)_minmax(0,1.75fr)]" : "md:grid-cols-[minmax(0,2.15fr)_minmax(0,1.35fr)_minmax(0,1.25fr)_minmax(0,1.75fr)]"}`} data-market-context-single-row>
+        {moveIndexSummary && activeChartSummaryTarget ? (
+          <>
+            {createPortal(vnindexSummary, activeChartSummaryTarget.vnindex)}
+            {createPortal(vn30Summary, activeChartSummaryTarget.vn30)}
+          </>
+        ) : indexSummaryCard}
+        {chartActive && activeChartSummaryTarget ? createPortal(<MarketSessionClock />, activeChartSummaryTarget.clock) : null}
         <ContextCard title="Thanh khoản" className="h-full md:h-[132px]" icon={<WalletCards className="h-3.5 w-3.5" />}
           activitySources={[liquidityUpdatedAt]}
           activitySessionDay={contextSessionDate}

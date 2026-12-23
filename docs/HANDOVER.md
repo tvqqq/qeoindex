@@ -16,7 +16,7 @@ Last updated: 2026-12-22 (ICT).
 ## Kept product surfaces
 
 - `/` — Streamlined Home with VNINDEX pulse, stock quick-finder, and 2 workspace cards (`Bảng điện`, `Insights thị trường`).
-- `/board` — Full Market Board: `Bảng điện` (6-sector grid, Top movers, mini sparklines), `Bảng ngành` (draggable rail, VN30, watchlist, prior-session volume bar from `stock_orderbook_snapshots.previous_session_volume`), 4-card `MarketContextStrip`, `Filter CP`, `Orderbook` popup. (`Chart 1m` tab removed.)
+- `/board` — Full Market Board: `Chart 1m` (inline VN-Index & VN30F1M 1-minute DNSE charts; automatically displayed on viewports `< 1280px` with manual tab override), `Bảng điện` (6-sector grid, Top movers, mini sparklines), `Bảng ngành` (draggable rail, VN30, watchlist, prior-session volume bar from `stock_orderbook_snapshots.previous_session_volume`), 4-card `MarketContextStrip`, `Filter CP`, `Orderbook` popup.
 - `/insights` — Market Close dashboard, Qeo Rating / Ranking table, Sector Map, Market Bubbles, TTAI Dashboard, Metric Guide.
 - `/insights/[ticker]` — Header + 4 data tabs (`Tổng quan`, `Thông tin doanh nghiệp`, `Phân tích TA`, `TTAI`) + Stock Notes + Watchlist sidebar. (TradingView/OHLCV chart, Wyckoff, AI Council, Portfolio removed.)
 
