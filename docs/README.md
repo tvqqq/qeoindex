@@ -14,8 +14,8 @@ Last updated: 2026-12-22 (Phase 2 refactor: Netlify + 100% Supabase backend + VP
 - **Frontend:** Next.js 16 on **Netlify** (`@netlify/plugin-nextjs`). Vercel, GCP/Firebase, and Upstash Redis are retired.
 - **Backend:** **100% Supabase** (`glwhhrmejlonhyorvtzm`) — Postgres, Auth, Storage (`stock-logo`), Edge Functions, `pg_cron`.
 - **Realtime WS:** Hybrid Go relay (`services/market-realtime-worker`) on VPS **`qeo-onidel`**, connecting upstream to DNSE once, checkpointing to Supabase `market_realtime_bus`, and serving `wss://realtime.qeoqeo.com/ws`.
-- **Kept features only:** `/board` (`Bảng điện`, `Bảng ngành`, Orderbook popup, Market Context strip) and `/insights` + `/insights/[ticker]` (4 data tabs + Watchlist + Stock Notes).
-- **Retired:** OHLCV/Chart storage & UI, Chart 1m tab, Wyckoff, AI Council, Research Reports, Portfolio, `/admin`, `services/eod-worker`, `workflows/`.
+- **Kept features only:** `/board` (`Chart 1m` VN-Index/VN30F1M auto-shown below 1280px, `Bảng điện`, `Bảng ngành`, Orderbook popup, Market Context strip) and `/insights` + `/insights/[ticker]` (4 data tabs + Watchlist + Stock Notes).
+- **Retired:** OHLCV/Chart storage & UI (except inline `/board` `Chart 1m`), Wyckoff, AI Council, Research Reports, Portfolio, `/admin`, `services/eod-worker`, `workflows/`.
 
 ## Active docs
 
