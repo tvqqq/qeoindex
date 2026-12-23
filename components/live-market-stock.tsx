@@ -227,7 +227,7 @@ export const LiveStockRow = memo(function LiveStockRow({
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onOpen() }
       }}
-      className={`board-stock-row group relative grid min-h-[58px] cursor-pointer grid-cols-[46px_minmax(38px,1fr)_68px] items-center gap-1 rounded-xl border bg-[#0d1217] px-2 py-2 transition-colors hover:bg-[#141a21] hover:border-white/[0.16] focus:outline-none focus:ring-1 focus:ring-brand ${
+      className={`board-stock-row group relative grid min-h-[46px] cursor-pointer grid-cols-[44px_minmax(34px,1fr)_64px] items-center gap-1 rounded-lg border bg-[#0d1217] px-1.5 py-1 transition-colors hover:bg-[#141a21] hover:border-white/[0.16] focus:outline-none focus:ring-1 focus:ring-brand ${
         isWhaleActive
           ? "whale-golden-pulse"
           : priceFlash === "up"
@@ -244,7 +244,7 @@ export const LiveStockRow = memo(function LiveStockRow({
     >
       <div className="min-w-0">
         <div className="flex items-center gap-0.5">
-          <span className={`font-ticker font-extrabold text-[16px] leading-none tracking-tight ${tickerClass}`}>{stock.ticker}</span>
+          <span className={`font-ticker font-extrabold text-[14px] leading-none tracking-tight ${tickerClass}`}>{stock.ticker}</span>
           {isWhaleActive && (
             <span className="text-[10px] leading-none animate-bounce" title="Lệnh lớn vừa khớp!">🐋</span>
           )}
@@ -264,7 +264,7 @@ export const LiveStockRow = memo(function LiveStockRow({
           )}
         </div>
         <div
-          className={`mt-1 font-mono text-[9.5px] italic leading-none truncate ${
+          className={`mt-0.5 font-mono text-[9px] italic leading-none truncate ${
             foreign.tone === "buy" ? "text-zinc-300 font-semibold" : foreign.tone === "sell" ? "text-zinc-500 font-normal" : "text-zinc-600"
           }`}
           title={`Khối ngoại ${foreign.tone === "buy" ? "Mua ròng" : foreign.tone === "sell" ? "Bán ròng" : "Ròng"}: ${foreign.text}`}
@@ -274,12 +274,12 @@ export const LiveStockRow = memo(function LiveStockRow({
       </div>
 
       <div className="flex min-w-0 items-center justify-center overflow-hidden">
-        <Sparkline data={chart} refValue={chartReference} color={marketToneHex(tone)} width={50} height={26} strokeWidth={1.8} showDot fill={false} />
+        <Sparkline data={chart} refValue={chartReference} color={marketToneHex(tone)} width={46} height={22} strokeWidth={1.6} showDot fill={false} />
       </div>
 
-      <div className="flex min-w-0 flex-col items-end gap-1">
+      <div className="flex min-w-0 flex-col items-end gap-0.5">
         <div
-          className={`max-w-full truncate font-mono text-[13px] font-bold leading-tight tracking-tight rounded px-0.5 transition-colors ${
+          className={`max-w-full truncate font-mono text-[12px] font-bold leading-none tracking-tight rounded px-0.5 transition-colors ${
             quote ? "text-white" : "text-muted-2"
           } ${
             priceFlash === "up"
@@ -329,7 +329,7 @@ export const LiveMoverCard = memo(function LiveMoverCard({
 
   return (
     <div
-      className={`board-stock-row group relative grid min-h-[100px] grid-cols-[96px_1fr_104px] items-center gap-4 rounded-2xl border bg-[#0c1015] px-4 py-3 shadow-[0_4px_16px_rgba(0,0,0,0.3)] transition-colors hover:border-white/[0.18] hover:bg-[#141a21] ${
+      className={`board-stock-row group relative grid min-h-[76px] grid-cols-[84px_1fr_92px] items-center gap-3 rounded-xl border bg-[#0c1015] px-3 py-2 transition-colors hover:border-white/[0.18] hover:bg-[#141a21] ${
         isWhaleActive
           ? "whale-golden-pulse"
           : priceFlash === "up"
@@ -343,10 +343,10 @@ export const LiveMoverCard = memo(function LiveMoverCard({
                   : "border-white/[0.08]"
       }`}
     >
-      <button type="button" onClick={onOpen} className="absolute inset-0 rounded-2xl focus:outline-none focus:ring-1 focus:ring-brand" aria-label={`Mở sổ lệnh ${stock.ticker}`} />
+      <button type="button" onClick={onOpen} className="absolute inset-0 rounded-xl focus:outline-none focus:ring-1 focus:ring-brand" aria-label={`Mở sổ lệnh ${stock.ticker}`} />
       <div>
         <div className="flex items-center gap-1.5">
-          <span className={`font-ticker font-extrabold text-2xl tracking-tight ${tickerClass}`}>{stock.ticker}</span>
+          <span className={`font-ticker font-extrabold text-lg tracking-tight ${tickerClass}`}>{stock.ticker}</span>
           {onToggleWatch && (
             <button
               type="button"
@@ -358,26 +358,26 @@ export const LiveMoverCard = memo(function LiveMoverCard({
                   : "text-muted opacity-0 group-hover:opacity-100 hover:text-amber-300"
               }`}
             >
-              <Star className={`h-4 w-4 ${isWatched ? "fill-amber-400" : ""}`} />
+              <Star className={`h-3.5 w-3.5 ${isWatched ? "fill-amber-400" : ""}`} />
             </button>
           )}
         </div>
         <div
-          className={`mt-1 font-mono text-xs italic ${
+          className={`mt-0.5 font-mono text-[11px] italic ${
             foreign.tone === "buy" ? "text-zinc-300 font-semibold" : foreign.tone === "sell" ? "text-zinc-500 font-normal" : "text-zinc-600"
           }`}
         >
           Khối ngoại: {foreign.text}
         </div>
-        <div className="mt-1 text-[10px] text-muted">{stock.sector}</div>
+        <div className="mt-0.5 text-[10px] text-muted">{stock.sector}</div>
       </div>
       <div className="flex justify-center">
-        <Sparkline data={chart} refValue={chartReference} color={marketToneHex(tone)} width={160} height={52} strokeWidth={2.2} showDot fill={false} />
+        <Sparkline data={chart} refValue={chartReference} color={marketToneHex(tone)} width={128} height={40} strokeWidth={2} showDot fill={false} />
       </div>
-      <div className="flex flex-col items-end gap-2 text-right">
+      <div className="flex flex-col items-end gap-1 text-right">
         {quote ? <MarketChangePill value={quote.changePercent} tone={tone} title="% thay đổi so với giá tham chiếu (đóng cửa phiên trước)" /> : <span className="text-muted-2">—</span>}
         <div
-          className={`font-mono text-sm font-bold rounded px-1 transition-colors ${
+          className={`font-mono text-xs font-bold rounded px-1 transition-colors ${
             quote ? "text-white" : "text-muted-2"
           } ${
             priceFlash === "up"

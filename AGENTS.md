@@ -35,6 +35,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - **Backend** runs 100% on **Supabase** (Postgres, Auth, Storage, Edge Functions, `pg_cron`).
 - **Realtime WS** runs in hybrid mode on VPS **`qeo-onidel`** (`services/market-realtime-worker`), maintaining centralized DNSE upstream sockets, writing recovery checkpoints to Supabase `market_realtime_bus`, and serving `wss://realtime.qeoqeo.com/ws`.
 - Verify changes with `pnpm verify:pr` and `pnpm build` (and GitHub Actions `Verify` workflow on `main`).
+- After finishing and verifying code changes (`pnpm verify:pr` and `pnpm build`), immediately ship them into `main` to trigger auto-deploy of the latest code to production (push a short-lived branch, open a PR to `main`, wait for the required `verify` check to pass, squash-merge with `--delete-branch`, and sync local `main` with `origin/main`).
 - Never print, log, or commit secret values.
 
 ## Supabase production deployment invariants

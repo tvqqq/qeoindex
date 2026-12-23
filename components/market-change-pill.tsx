@@ -35,7 +35,7 @@ export const MarketChangePill = memo(function MarketChangePill({
     <span
       title={title}
       className={`inline-flex shrink-0 items-center justify-center gap-1 font-mono ${
-        compact ? "text-[12.5px] px-1.5 py-0.5" : "text-[13.5px] px-2 py-0.5"
+        compact ? "text-[11px] px-1.5 py-[1px]" : "text-[13.5px] px-2 py-0.5"
       } font-extrabold rounded leading-tight select-none tracking-tight ${toneStyle}`}
     >
       {label}
