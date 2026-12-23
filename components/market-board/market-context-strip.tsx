@@ -370,7 +370,7 @@ function ComparisonLineChart({
   // Render the previous-day fill beneath today's highlighted area and trace.
   const plotted = [...valid].sort((a, b) => Number(Boolean(b.previous)) - Number(Boolean(a.previous)))
   if (!valid.length) {
-    return <div className="flex min-h-[72px] min-w-0 flex-1 items-center justify-center text-[9px] text-zinc-500">Chưa có mẫu realtime trong phiên</div>
+    return <div className="flex min-h-[60px] min-w-0 flex-1 items-center justify-center text-[9px] text-zinc-500">Chưa có mẫu realtime trong phiên</div>
   }
 
   const width = 320
@@ -404,7 +404,7 @@ function ComparisonLineChart({
   ]
 
   return (
-    <div className="relative flex min-h-[72px] min-w-0 flex-1 flex-col">
+    <div className="relative flex min-h-[60px] min-w-0 flex-1 flex-col">
       <div className="relative min-h-0 flex-1">
         <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full touch-pan-y"
         role="img"
@@ -501,7 +501,7 @@ function ComparisonLineChart({
       </div>
       {/* SVG uses all available height; the CSS-pixel time axis stays crisp. */}
       <div
-        className="pointer-events-none relative h-[14px] shrink-0 font-sans text-[11px] font-medium leading-none tracking-normal tabular-nums text-zinc-400"
+        className="pointer-events-none relative h-[12px] shrink-0 font-sans text-[10px] font-medium leading-none tracking-normal tabular-nums text-zinc-400"
         aria-hidden="true"
         data-market-intraday-time-axis
       >
@@ -645,13 +645,13 @@ function IndexedSummary({ label, quote, day, breadth: sourceBreadth, onOpen, fre
   return (
     <div className={chartHeader
       ? "grid h-[132px] min-w-0 grid-cols-1 gap-y-1 px-3 py-2 sm:h-[96px] sm:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] sm:items-center sm:gap-x-3 sm:px-4"
-      : "flex min-h-0 min-w-0 flex-1 flex-col px-2.5 py-1.5"}>
+      : "flex min-h-0 min-w-0 flex-1 flex-col px-2 py-1"}>
       <div className={chartHeader ? "min-w-0" : "contents"}>
       <div className={`flex min-w-0 items-center ${chartHeader ? "justify-start gap-2" : "justify-between gap-1.5"}`}>
         {onOpen ? (
           <button type="button" onClick={onOpen} className={`${chartHeader ? "text-base" : "text-[11px]"} truncate font-bold text-zinc-200 hover:underline focus-visible:outline focus-visible:outline-1 focus-visible:outline-brand`} aria-label="Mở biểu đồ VN-Index">{label}</button>
         ) : <span className={`${chartHeader ? "text-base" : "text-[11px]"} truncate font-bold text-zinc-200`}>{label}</span>}
-        <span key={`${percent ?? "missing"}`} className={`inline-flex shrink-0 rounded-full border font-sans font-extrabold leading-none tabular-nums ${chartHeader ? "px-1.5 py-0.5 text-sm" : "px-2 py-1 text-[12px]"} ${pillTone} ${fresh ? "market-realtime-number" : ""}`}>{formatChange(percent)}</span>
+        <span key={`${percent ?? "missing"}`} className={`inline-flex shrink-0 rounded-full border font-sans font-extrabold leading-none tabular-nums ${chartHeader ? "px-1.5 py-0.5 text-sm" : "px-1.5 py-0.5 text-[11px]"} ${pillTone} ${fresh ? "market-realtime-number" : ""}`}>{formatChange(percent)}</span>
       </div>
       <div className={`flex items-center gap-1.5 whitespace-nowrap ${chartHeader ? "mt-1" : "mt-0.5"}`}>
         <span className={`inline-flex shrink-0 items-center justify-center ${trendColor}`} aria-label={!finite(trend) ? "Chưa xác định xu hướng" : trend > 0 ? "Chỉ số tăng" : trend < 0 ? "Chỉ số giảm" : "Chỉ số đi ngang"}>{trendIcon}</span>
@@ -664,19 +664,19 @@ function IndexedSummary({ label, quote, day, breadth: sourceBreadth, onOpen, fre
       </div>
       </div>
       <div className={chartHeader ? "min-w-0" : "contents"}>
-      <div className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 tabular-nums text-zinc-400 ${chartHeader ? "justify-end text-xs" : "mt-1 text-[10px]"}`}>
+      <div className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 tabular-nums text-zinc-400 ${chartHeader ? "justify-end text-xs" : "mt-0.5 text-[10px]"}`}>
         <span>KL <b className="text-zinc-200">{formatCompactVolume(metrics.volume)}</b></span>
         <span>GT <b className="text-zinc-200">{formatVndValue(metrics.valueTraded)}</b></span>
       </div>
       <div
-        className={`min-w-0 ${chartHeader ? "mt-1.5" : "mt-auto pt-1"}`}
+        className={`min-w-0 ${chartHeader ? "mt-1.5" : "mt-auto pt-0.5"}`}
         role="img"
         aria-label={hasBreadth ? `Mã tăng ${breadth[0]}, ngang ${breadth[1]}, giảm ${breadth[2]}` : "Chưa có độ rộng hợp lệ trong phiên"}
         title={sourceBreadth ? `${sourceBreadth.source} · cập nhật ${formatAsOf(sourceBreadth.sourceUpdatedAt)} · chỉ số có thể chứa mã chưa giao dịch` : "Chưa có độ rộng hợp lệ trong phiên"}
         data-index-breadth-progress
       >
 
-        <div className={`relative flex w-full overflow-hidden rounded-full bg-zinc-800 ${chartHeader ? "h-[9px]" : "h-[8px]"}`} aria-hidden="true">
+        <div className={`relative flex w-full overflow-hidden rounded-full bg-zinc-800 ${chartHeader ? "h-[9px]" : "h-[6px]"}`} aria-hidden="true">
           {hasBreadth && total > 0 ? <>
             {progress.shares[0] > 0 ? <span className={`bg-[#22c98a] ${breadthFresh ? "motion-safe:transition-[width] motion-safe:duration-700 motion-safe:ease-in-out" : ""}`} style={{ width: `${progress.shares[0]}%` }} /> : null}
             {progress.shares[1] > 0 ? <span className={`bg-amber-400 ${breadthFresh ? "motion-safe:transition-[width] motion-safe:duration-700 motion-safe:ease-in-out" : ""}`} style={{ width: `${progress.shares[1]}%` }} /> : null}
@@ -699,7 +699,7 @@ function IndexedSummary({ label, quote, day, breadth: sourceBreadth, onOpen, fre
           </> : null}
           {breadthSweepRevision > 0 ? <span key={breadthSweepRevision} className="market-breadth-change-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3" /> : null}
         </div>
-        <div className={`relative mt-1 w-full font-sans font-bold tabular-nums ${chartHeader ? "h-[18px] text-xs leading-[18px]" : "h-[14px] text-[9px] leading-[14px]"}`} aria-hidden="true">
+        <div className={`relative mt-0.5 w-full font-sans font-bold tabular-nums ${chartHeader ? "h-[18px] text-xs leading-[18px]" : "h-[13px] text-[9px] leading-[13px]"}`} aria-hidden="true">
           <span className={`absolute top-0 -translate-x-1/2 whitespace-nowrap text-emerald-400 ${breadthFresh ? "motion-safe:transition-[left] motion-safe:duration-700 motion-safe:ease-in-out" : ""}`} style={{ left: `${progress.centers[0]}%` }}><span key={hasBreadth ? breadth[0] : "missing"} className={hasBreadth && breadthFresh ? "market-breadth-count-tick" : undefined}>▲{hasBreadth ? breadth[0] : "—"}</span></span>
           <span className={`absolute top-0 -translate-x-1/2 whitespace-nowrap text-amber-300 ${breadthFresh ? "motion-safe:transition-[left] motion-safe:duration-700 motion-safe:ease-in-out" : ""}`} style={{ left: `${progress.centers[1]}%` }}><span key={hasBreadth ? breadth[1] : "missing"} className={hasBreadth && breadthFresh ? "market-breadth-count-tick" : undefined}>–{hasBreadth ? breadth[1] : "—"}</span></span>
           <span className={`absolute top-0 -translate-x-1/2 whitespace-nowrap text-red-400 ${breadthFresh ? "motion-safe:transition-[left] motion-safe:duration-700 motion-safe:ease-in-out" : ""}`} style={{ left: `${progress.centers[2]}%` }}><span key={hasBreadth ? breadth[2] : "missing"} className={hasBreadth && breadthFresh ? "market-breadth-count-tick" : undefined}>▼{hasBreadth ? breadth[2] : "—"}</span></span>
@@ -719,7 +719,7 @@ function ContextCard({
   titleHint,
   headerRight,
   headerInfo,
-  bodyClassName = "px-3 pb-2 pt-1.5",
+  bodyClassName = "px-2.5 pb-1.5 pt-1",
   activitySources,
   activitySessionDay = "",
   activityCanStream = true,
@@ -745,11 +745,11 @@ function ContextCard({
 
   return (
     <section
-      className={`flex min-h-[128px] min-w-0 flex-col overflow-hidden rounded-[22px] border bg-[#111511] font-ticker ${accentClass} ${className}`}
+      className={`flex min-h-[112px] min-w-0 flex-col overflow-hidden rounded-xl border bg-[#111511] font-ticker ${accentClass} ${className}`}
       title={titleHint}
       data-market-context-card
     >
-      <header className="relative flex min-h-[31px] items-center gap-1.5 overflow-hidden border-b border-white/[0.09] px-3 py-1 text-[11px] font-bold text-zinc-200">
+      <header className="relative flex min-h-[26px] items-center gap-1.5 overflow-hidden border-b border-white/[0.09] px-2.5 py-0.5 text-[10.5px] font-bold text-zinc-200">
         <span className="shrink-0 text-emerald-400">{icon}</span>
         <span className="min-w-0 truncate">{title}</span>
         {headerInfo ? <span className="inline-flex min-w-0 shrink items-center">{headerInfo}</span> : null}
@@ -778,7 +778,7 @@ function ImpactChart({ impact, live }: { impact: MarketImpactSnapshot; live: boo
       <div className="min-w-0">
         <div className="min-w-0">
           <div
-            className="relative grid h-[80px] border-b-0"
+            className="relative grid h-[68px] border-b-0"
             style={columns}
             role="group"
             aria-label="Tác động VNINDEX: cột xanh kéo tăng ở trái, cột đỏ kéo giảm ở phải; mã âm mạnh nhất đứng ngoài cùng bên phải, chung trục 0"
@@ -1310,12 +1310,12 @@ export function MarketContextStrip({
       title="VN-Index / VN30"
       icon={<Landmark className="h-3.5 w-3.5" />}
       accent="green"
-      className="h-full md:h-[156px]"
+      className="h-full md:h-[132px]"
       activitySources={[indexQuotes.VNINDEX?.sourceAsOf, indexQuotes.VN30?.sourceAsOf]}
       activitySessionDay={contextSessionDate}
       headerInfo={<MarketSessionClock />}
     >
-      <div className="-mx-2.5 -mt-1.5 flex min-w-0 flex-1 divide-x divide-white/10">
+      <div className="-mx-2.5 -mt-1 flex min-w-0 flex-1 divide-x divide-white/10">
         {vnindexSummary}
         {vn30Summary}
       </div>
@@ -1323,10 +1323,10 @@ export function MarketContextStrip({
   )
 
   return (
-    <div className="border-b border-white/[0.08] bg-[#0a0d0b] px-3 py-2" data-market-context-strip title={contextErrors || undefined}>
-      <div className="grid min-w-0 grid-cols-1 items-stretch gap-2 sm:grid-cols-2 md:grid-cols-[minmax(0,2.15fr)_minmax(0,1.35fr)_minmax(0,1.25fr)_minmax(0,1.75fr)]" data-market-context-single-row>
+    <div className="border-b border-white/[0.08] bg-[#0a0d0b] px-2 py-1.5" data-market-context-strip title={contextErrors || undefined}>
+      <div className="grid min-w-0 grid-cols-1 items-stretch gap-1.5 sm:grid-cols-2 md:grid-cols-[minmax(0,2.15fr)_minmax(0,1.35fr)_minmax(0,1.25fr)_minmax(0,1.75fr)]" data-market-context-single-row>
         {indexSummaryCard}
-        <ContextCard title="Thanh khoản" className="h-full md:h-[156px]" icon={<WalletCards className="h-3.5 w-3.5" />}
+        <ContextCard title="Thanh khoản" className="h-full md:h-[132px]" icon={<WalletCards className="h-3.5 w-3.5" />}
           activitySources={[liquidityUpdatedAt]}
           activitySessionDay={contextSessionDate}
           bodyClassName="px-2.5 pb-1 pt-0.5"
@@ -1341,7 +1341,7 @@ export function MarketContextStrip({
             { label: "Trước", points: verifiedPreviousLiquidity?.points ?? [], color: "#d9a09c", previous: true },
           ]} animate={isDisplaySession && isFresh(liquidityUpdatedAt)} /></div>
         </ContextCard>
-        <ContextCard title="Mua bán nước ngoài" className="h-full md:h-[156px]" icon={<Globe2 className="h-3.5 w-3.5" />} accent="purple"
+        <ContextCard title="Mua bán nước ngoài" className="h-full md:h-[132px]" icon={<Globe2 className="h-3.5 w-3.5" />} accent="purple"
           activitySources={[foreignUpdatedAt]}
           activitySessionDay={contextSessionDate}
           bodyClassName="px-2.5 pb-1 pt-0.5"
@@ -1362,7 +1362,7 @@ export function MarketContextStrip({
             ]} animate={isDisplaySession && (useServerForeign ? false : isFresh(foreignUpdatedAt))} />
           </div>
         </ContextCard>
-        <ContextCard title="Tác động VNINDEX" icon={<Scale className="h-4 w-4" />} accent="green" className="h-full md:h-[156px]"
+        <ContextCard title="Tác động VNINDEX" icon={<Scale className="h-4 w-4" />} accent="green" className="h-full md:h-[132px]"
           activitySources={[impact?.asOf]}
           activitySessionDay={contextSessionDate}
           activityCanStream={impactSelection.source === "websocket"}
@@ -1379,7 +1379,7 @@ export function MarketContextStrip({
           {impact && (impact.positive.length > 0 || impact.negative.length > 0) ? (
             <ImpactChart impact={impact} live={impactLive} />
           ) : (
-            <div className="flex min-h-[75px] flex-1 items-center justify-center gap-2 text-[10px] text-zinc-500">
+            <div className="flex min-h-[64px] flex-1 items-center justify-center gap-2 text-[10px] text-zinc-500">
               <Activity className="h-4 w-4" /> Chưa có provider contribution snapshot
             </div>
           )}

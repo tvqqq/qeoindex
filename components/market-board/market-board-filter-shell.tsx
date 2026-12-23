@@ -466,7 +466,7 @@ export function MarketBoardFilterShell({
           type="button"
           onClick={handleFilterButton}
           disabled={isRefreshing && !modalOpen}
-          className={`flex h-7 items-center gap-1.5 rounded-full px-3 text-[11px] font-medium transition-all ${
+          className={`flex h-6 items-center gap-1 rounded-full px-2.5 text-[11px] font-medium transition-colors ${
             filterActive
               ? "border border-emerald-400/30 bg-emerald-500/15 font-semibold text-emerald-300 shadow-[0_2px_8px_rgba(0,0,0,0.25),inset_0_1px_0_0_rgba(255,255,255,0.12)]"
               : "text-muted-2 hover:bg-white/[0.04] hover:text-foreground"

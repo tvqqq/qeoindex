@@ -221,17 +221,17 @@ const WatchlistSection = memo(function WatchlistSection({
 }) {
   if (watchedStocks.length === 0) return null
   return (
-    <div className="mb-3 rounded-2xl border border-amber-500/25 bg-[#0b0f14] p-2.5">
-      <div className="mb-2 flex items-center justify-between px-1">
+    <div className="mb-2 rounded-xl border border-amber-500/25 bg-[#0b0f14] p-2">
+      <div className="mb-1.5 flex items-center justify-between px-1">
         <div className="flex items-center gap-1.5">
           <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
           <span className="text-[11px] font-bold uppercase tracking-wider text-foreground">Danh sách theo dõi</span>
           <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-400">{watchedStocks.length}</span>
         </div>
       </div>
-      <div className="flex gap-2 overflow-x-auto pb-0.5 scrollbar-thin">
+      <div className="flex gap-1.5 overflow-x-auto pb-0.5 scrollbar-thin">
         {watchedStocks.map((stock) => (
-          <div key={stock.ticker} className="min-w-[180px] max-w-[220px] flex-1 shrink-0">
+          <div key={stock.ticker} className="min-w-[164px] max-w-[205px] flex-1 shrink-0">
             <LiveStockRow
               stock={stock}
               quote={quotes[stock.ticker] as LiveStockQuote | undefined}
@@ -290,18 +290,18 @@ const FloatingMarketStatus = memo(function FloatingMarketStatus({
 
   return (
     <div
-      className="fixed bottom-14 left-3 z-30 flex max-w-[calc(100vw-1.5rem)] flex-col items-start select-none sm:bottom-3"
+      className="fixed bottom-3 right-3 z-30 flex max-w-[calc(100vw-1.5rem)] flex-col items-end select-none"
       data-screenshot-exclude="true"
     >
       {copiedToast ? (
-        <div className="mb-2 flex items-center gap-2 rounded-full border border-emerald-500/40 bg-[#091811]/95 px-3.5 py-1.5 text-xs text-emerald-300 shadow-[0_10px_30px_rgba(16,185,129,0.35),inset_0_1px_0_0_rgba(255,255,255,0.2)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 duration-200 select-none">
-          <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+        <div className="mb-1.5 flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-[#091811]/95 px-3 py-1 text-[11px] text-emerald-300 shadow-[0_8px_24px_rgba(16,185,129,0.28)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 duration-200 select-none">
+          <Check className="h-3 w-3 text-emerald-400 shrink-0" />
           <span className="font-semibold">Đã sao chép ảnh bảng điện vào Clipboard!</span>
         </div>
       ) : null}
 
       {expanded ? (
-        <div className="mb-2 w-72 max-w-full rounded-2xl border border-white/[0.12] bg-[#0b0f14]/95 p-3.5 shadow-[0_20px_60px_rgba(0,0,0,0.9),inset_0_1px_0_0_rgba(255,255,255,0.12)] text-xs space-y-2.5 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 duration-150">
+        <div className="mb-1.5 w-64 max-w-full rounded-xl border border-white/[0.10] bg-[#0b0f14]/95 p-3 shadow-[0_12px_36px_rgba(0,0,0,0.8)] text-[11px] space-y-2 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 duration-150">
           <div className="flex items-center justify-between border-b border-white/[0.08] pb-2">
             <span className="font-bold text-foreground flex items-center gap-1.5">
               <Activity className="h-3.5 w-3.5 text-brand" />
@@ -364,21 +364,21 @@ const FloatingMarketStatus = memo(function FloatingMarketStatus({
         </div>
       ) : null}
 
-      <div className="flex max-w-full items-center gap-1 rounded-full border border-white/[0.12] bg-[#0c1015]/95 pl-1.5 pr-3 py-1 shadow-[0_12px_36px_rgba(0,0,0,0.75),inset_0_1px_0_0_rgba(255,255,255,0.12)] text-[11px]">
+      <div className="flex max-w-full items-center gap-1 rounded-full border border-white/[0.10] bg-[#0c1015]/95 pl-1 pr-2.5 py-0.5 shadow-[0_8px_24px_rgba(0,0,0,0.65)] text-[10.5px]">
         <button
           type="button"
           onClick={(e) => {
             e.stopPropagation()
             onToggleSound()
           }}
-          className={`flex h-6 w-6 items-center justify-center rounded-full transition-colors ${
+          className={`flex h-5 w-5 items-center justify-center rounded-full transition-colors ${
             soundEnabled
               ? "bg-amber-500/20 text-amber-300 hover:bg-amber-500/30"
               : "text-muted-2 hover:text-foreground hover:bg-white/[0.08]"
           }`}
           title={soundEnabled ? "Âm thanh Lệnh Cá Mập: Đang BẬT (Click để tắt)" : "Âm thanh Lệnh Cá Mập: Đang TẮT (Click để bật)"}
         >
-          {soundEnabled ? <Volume2 className="h-3.5 w-3.5 text-amber-400" /> : <VolumeX className="h-3.5 w-3.5" />}
+          {soundEnabled ? <Volume2 className="h-3 w-3 text-amber-400" /> : <VolumeX className="h-3 w-3" />}
         </button>
 
         <button
@@ -388,7 +388,7 @@ const FloatingMarketStatus = memo(function FloatingMarketStatus({
             onCaptureScreenshot()
           }}
           disabled={isCapturing}
-          className={`flex h-6 w-6 items-center justify-center rounded-full transition-colors ${
+          className={`flex h-5 w-5 items-center justify-center rounded-full transition-colors ${
             copiedToast
               ? "bg-emerald-500/25 text-emerald-300 shadow-[0_0_10px_rgba(16,185,129,0.4)]"
               : isCapturing
@@ -398,11 +398,11 @@ const FloatingMarketStatus = memo(function FloatingMarketStatus({
           title="Chụp ảnh toàn bộ bảng điện (Tự động kèm logo chìm QeoIndex và sao chép vào Clipboard)"
         >
           {copiedToast ? (
-            <Check className="h-3.5 w-3.5 text-emerald-400" />
+            <Check className="h-3 w-3 text-emerald-400" />
           ) : isCapturing ? (
-            <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-400" />
+            <Loader2 className="h-3 w-3 animate-spin text-emerald-400" />
           ) : (
-            <Camera className="h-3.5 w-3.5" />
+            <Camera className="h-3 w-3" />
           )}
         </button>
 
@@ -411,11 +411,11 @@ const FloatingMarketStatus = memo(function FloatingMarketStatus({
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="flex min-w-0 items-center gap-2 pl-1 hover:opacity-90 transition-opacity"
+          className="flex min-w-0 items-center gap-1.5 pl-0.5 hover:opacity-90 transition-opacity"
           title={isLunch ? "Đang trong giờ nghỉ trưa (11:30 - 13:00) — Tạm dừng cập nhật giá & nến" : "Bấm để xem chi tiết trạng thái hệ thống"}
         >
           <span
-            className={`h-2 w-2 rounded-full ${
+            className={`h-1.5 w-1.5 rounded-full ${
               isLunch
                 ? "bg-amber-400"
                 : streamState === "LIVE"
@@ -1602,9 +1602,9 @@ export function LiveMarketBoard({
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#090d12] px-3 py-1.5">
-        <div className="flex items-center gap-2">
-          <div role="tablist" aria-label="Chế độ xem thị trường" className="flex items-center rounded-xl border border-white/[0.10] bg-[#0b0f14] p-0.5">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-white/[0.08] bg-[#090d12] px-2 py-1">
+        <div className="flex items-center gap-1.5">
+          <div role="tablist" aria-label="Chế độ xem thị trường" className="flex items-center rounded-lg border border-white/[0.10] bg-[#0b0f14] p-0.5">
             {BOARD_VIEW_TABS.map((view) => {
               const isSelected = boardView === view
               const label = view === "classic" ? "Bảng điện" : "Bảng ngành"
@@ -1637,7 +1637,7 @@ export function LiveMarketBoard({
                     setBoardView(nextView)
                     document.getElementById(`market-board-view-${nextView}-tab`)?.focus()
                   }}
-                  className={`flex h-8 items-center gap-1.5 rounded-lg px-3 text-[11px] font-semibold transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-brand ${isSelected ? selectedTone : "text-muted-2 hover:bg-white/[0.04] hover:text-foreground"}`}
+                  className={`flex h-7 items-center gap-1.5 rounded-md px-2.5 text-[11px] font-semibold transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-brand ${isSelected ? selectedTone : "text-muted-2 hover:bg-white/[0.04] hover:text-foreground"}`}
                 >
                   <ViewIcon className={`h-3.5 w-3.5 ${isSelected ? selectedIconTone : "text-muted-2"}`} />
                   <span>{label}</span>
@@ -1647,7 +1647,7 @@ export function LiveMarketBoard({
           </div>
 
           <label
-            className={`flex h-8 cursor-pointer select-none items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-semibold transition-colors ${showMarketContext ? "border-brand/35 bg-brand/[0.08] text-foreground" : "border-white/[0.10] bg-[#0b0f14] text-muted-2 hover:text-foreground"} ${marketContextVisibilityHydratedKey !== marketContextVisibilityStorageKey ? "cursor-wait opacity-60" : ""}`}
+            className={`flex h-7 cursor-pointer select-none items-center gap-1.5 rounded-lg border px-2 text-[11px] font-semibold transition-colors ${showMarketContext ? "border-brand/35 bg-brand/[0.08] text-foreground" : "border-white/[0.10] bg-[#0b0f14] text-muted-2 hover:text-foreground"} ${marketContextVisibilityHydratedKey !== marketContextVisibilityStorageKey ? "cursor-wait opacity-60" : ""}`}
             title={showMarketContext ? "Ẩn các chỉ số thị trường để mở rộng bảng bên dưới" : "Hiện lại các chỉ số thị trường"}
           >
             <input
@@ -1658,16 +1658,16 @@ export function LiveMarketBoard({
               onChange={(event) => setShowMarketContext(event.target.checked)}
               aria-controls="market-board-context-panel"
             />
-            <span className={`flex h-4 w-4 items-center justify-center rounded border ${showMarketContext ? "border-brand/60 bg-brand/[0.16] text-brand" : "border-white/20 bg-white/[0.03] text-transparent"}`}>
-              <Check className="h-3 w-3" />
+            <span className={`flex h-3.5 w-3.5 items-center justify-center rounded border ${showMarketContext ? "border-brand/60 bg-brand/[0.16] text-brand" : "border-white/20 bg-white/[0.03] text-transparent"}`}>
+              <Check className="h-2.5 w-2.5" />
             </span>
             <span>{showMarketContext ? "Ẩn chỉ số" : "Hiện chỉ số"}</span>
-            {showMarketContext ? <ChevronUp className="h-3.5 w-3.5 text-brand" /> : <ChevronDown className="h-3.5 w-3.5 text-muted-2" />}
+            {showMarketContext ? <ChevronUp className="h-3 w-3 text-brand" /> : <ChevronDown className="h-3 w-3 text-muted-2" />}
           </label>
 
           {boardView === "industry" ? (
             <label
-              className={`flex h-8 cursor-pointer select-none items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-semibold transition-colors ${showIndustryPriceVolume ? "border-white/[0.10] bg-[#0b0f14] text-muted-2 hover:text-foreground" : "border-brand/35 bg-brand/[0.08] text-foreground"} ${industryPriceVolumeHydratedKey !== industryPriceVolumeStorageKey ? "cursor-wait opacity-60" : ""}`}
+              className={`flex h-7 cursor-pointer select-none items-center gap-1.5 rounded-lg border px-2 text-[11px] font-semibold transition-colors ${showIndustryPriceVolume ? "border-white/[0.10] bg-[#0b0f14] text-muted-2 hover:text-foreground" : "border-brand/35 bg-brand/[0.08] text-foreground"} ${industryPriceVolumeHydratedKey !== industryPriceVolumeStorageKey ? "cursor-wait opacity-60" : ""}`}
               title={showIndustryPriceVolume ? "Ẩn cột Giá và KL để xem được nhiều ngành hơn" : "Hiện lại cột Giá và KL"}
             >
               <input
@@ -1678,52 +1678,52 @@ export function LiveMarketBoard({
                 onChange={(event) => setShowIndustryPriceVolume(!event.target.checked)}
                 aria-controls="market-board-view-panel"
               />
-              <span className={`flex h-4 w-4 items-center justify-center rounded border ${!showIndustryPriceVolume ? "border-brand/60 bg-brand/[0.16] text-brand" : "border-white/20 bg-white/[0.03] text-transparent"}`}>
-                <Check className="h-3 w-3" />
+              <span className={`flex h-3.5 w-3.5 items-center justify-center rounded border ${!showIndustryPriceVolume ? "border-brand/60 bg-brand/[0.16] text-brand" : "border-white/20 bg-white/[0.03] text-transparent"}`}>
+                <Check className="h-2.5 w-2.5" />
               </span>
               <span>{showIndustryPriceVolume ? "Ẩn Giá/KL" : "Hiện Giá/KL"}</span>
-              {showIndustryPriceVolume ? <EyeOff className="h-3.5 w-3.5 text-muted-2" /> : <Eye className="h-3.5 w-3.5 text-brand" />}
+              {showIndustryPriceVolume ? <EyeOff className="h-3 w-3 text-muted-2" /> : <Eye className="h-3 w-3 text-brand" />}
             </label>
           ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center justify-end gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-1.5">
           {boardView === "classic" ? (
             <button
               type="button"
               disabled={!showWatchlistHydrated}
               aria-pressed={showWatchlist}
               onClick={toggleShowWatchlist}
-              className={`flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors disabled:cursor-wait ${showWatchlist ? "border-amber-400/35 bg-amber-400/10 text-amber-300" : "border-white/[0.10] bg-[#0b0f14] text-muted-2 hover:text-foreground"}`}
+              className={`flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-[11px] font-medium transition-colors disabled:cursor-wait ${showWatchlist ? "border-amber-400/35 bg-amber-400/10 text-amber-300" : "border-white/[0.10] bg-[#0b0f14] text-muted-2 hover:text-foreground"}`}
               title={showWatchlist ? "Ẩn danh sách theo dõi" : "Hiện danh sách theo dõi"}
             >
-              <Star className={`h-3.5 w-3.5 ${showWatchlist ? "fill-amber-400 text-amber-400" : "text-muted-2"}`} />
+              <Star className={`h-3 w-3 ${showWatchlist ? "fill-amber-400 text-amber-400" : "text-muted-2"}`} />
               <span>Theo dõi</span>
               {watchlist.size > 0 ? <span className="rounded-full bg-white/[0.08] px-1.5 text-[10px] font-bold">{watchlist.size}</span> : null}
             </button>
           ) : null}
 
-          <div className="relative min-w-[140px] sm:w-[180px]">
-            <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-2" />
+          <div className="relative min-w-[128px] sm:w-[156px]">
+            <Search className="absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-muted-2" />
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Tìm mã CP..."
-              className="h-8 w-full rounded-full border border-white/[0.10] bg-[#0b0f14] pl-9 pr-3 text-xs text-foreground placeholder:text-muted outline-none transition-colors focus:border-brand/60"
+              className="h-7 w-full rounded-full border border-white/[0.10] bg-[#0b0f14] pl-7 pr-2.5 text-[11px] text-foreground placeholder:text-muted outline-none transition-colors focus:border-brand/60"
             />
           </div>
 
           <div className="flex items-center rounded-full border border-white/[0.10] bg-[#0b0f14] p-0.5">
             <button
               onClick={() => setMode("sector")}
-              className={`flex h-7 items-center gap-1.5 rounded-full px-3 text-[11px] font-medium transition-colors ${mode === "sector" ? "border border-white/[0.12] bg-white/[0.08] font-semibold text-white" : "text-muted-2 hover:text-foreground hover:bg-white/[0.04]"}`}
+              className={`flex h-6 items-center gap-1 rounded-full px-2.5 text-[11px] font-medium transition-colors ${mode === "sector" ? "border border-white/[0.12] bg-white/[0.08] font-semibold text-white" : "text-muted-2 hover:text-foreground hover:bg-white/[0.04]"}`}
             >
               <LayoutGrid className="h-3 w-3" />
               <span>Tất cả</span>
             </button>
             <button
               onClick={() => setMode("movers")}
-              className={`flex h-7 items-center gap-1.5 rounded-full px-3 text-[11px] font-medium transition-colors ${mode === "movers" ? "border border-white/[0.12] bg-white/[0.08] font-semibold text-white" : "text-muted-2 hover:text-foreground hover:bg-white/[0.04]"}`}
+              className={`flex h-6 items-center gap-1 rounded-full px-2.5 text-[11px] font-medium transition-colors ${mode === "movers" ? "border border-white/[0.12] bg-white/[0.08] font-semibold text-white" : "text-muted-2 hover:text-foreground hover:bg-white/[0.04]"}`}
             >
               <ChartNoAxesCombined className="h-3 w-3" />
               <span>Top movers</span>
@@ -1743,7 +1743,7 @@ export function LiveMarketBoard({
         role="tabpanel"
         aria-labelledby={`market-board-view-${boardView}-tab`}
         tabIndex={0}
-        className="min-h-0 flex-1 overflow-auto bg-[#06080a] px-2 py-2"
+        className="min-h-0 flex-1 overflow-auto bg-[#06080a] px-2 py-1.5"
         data-market-board-screenshot-scroll
       >
         {boardView === "classic" && showWatchlist && watchedStocks.length > 0 ? (
@@ -1775,38 +1775,38 @@ export function LiveMarketBoard({
             showPriceVolume={showIndustryPriceVolume}
           />
         ) : mode === "sector" ? (
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6" data-market-board-classic-grid>
+          <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6" data-market-board-classic-grid>
             {grouped.map(({ key, label, stocks, avg, avgTone }) => {
               const SectorIcon = SECTOR_ICONS[key] ?? Layers
               return (
                 <section
                   key={key}
                   data-market-board-sector-column
-                  className={`flex min-w-0 flex-col rounded-2xl border border-white/[0.08] border-t-2 bg-[#0b0f14] transition-colors hover:border-white/[0.14] ${SECTOR_BORDER_ACCENTS[key] ?? "border-t-emerald-400"}`}
+                  className={`flex min-w-0 flex-col rounded-xl border border-white/[0.08] border-t-2 bg-[#0b0f14] transition-colors hover:border-white/[0.14] ${SECTOR_BORDER_ACCENTS[key] ?? "border-t-emerald-400"}`}
                 >
-                  <header className="relative flex h-[72px] shrink-0 items-center justify-between gap-2.5 overflow-hidden border-b border-white/[0.07] bg-white/[0.025] px-3.5 py-2 select-none">
-                    <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                      <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border ${SECTOR_ICON_BADGES[key] ?? "bg-emerald-500/10 text-emerald-300 border-emerald-400/30"}`}>
-                        <SectorIcon className="h-4 w-4" />
+                  <header className="relative flex h-[46px] shrink-0 items-center justify-between gap-2 overflow-hidden border-b border-white/[0.07] bg-white/[0.02] px-2.5 py-1.5 select-none">
+                    <div className="flex min-w-0 flex-1 items-center gap-2">
+                      <div className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border ${SECTOR_ICON_BADGES[key] ?? "bg-emerald-500/10 text-emerald-300 border-emerald-400/30"}`}>
+                        <SectorIcon className="h-3.5 w-3.5" />
                       </div>
-                      <h2 className="min-w-0 select-none line-clamp-2 font-ticker text-xs font-extrabold tracking-tight text-foreground sm:text-sm" title={label}>
+                      <h2 className="min-w-0 select-none line-clamp-2 font-ticker text-xs font-bold leading-tight tracking-tight text-foreground" title={label}>
                         {label}
                       </h2>
                     </div>
                     <div className="shrink-0 pl-1 text-right">
                       {typeof avg === "number" && Number.isFinite(avg) ? (
                         <span
-                          className={`font-ticker text-lg font-semibold leading-none tracking-tight sm:text-xl md:text-2xl ${
+                          className={`font-ticker text-base font-bold leading-none tracking-tight sm:text-lg ${
                             avgTone === "ceiling" ? "text-ceiling" : avgTone === "floor" ? "text-floor" : avgTone === "up" ? "text-up" : avgTone === "down" ? "text-down" : "text-ref"
                           }`}
                           title="Biến động trung bình ngành"
                         >
                           {avg > 0 ? "+" : ""}{avg.toFixed(1)}%
                         </span>
-                      ) : <span className="font-mono text-base font-bold text-muted-2">—</span>}
+                      ) : <span className="font-mono text-sm font-bold text-muted-2">—</span>}
                     </div>
                   </header>
-                  <div className="space-y-1.5 p-1.5">
+                  <div className="space-y-1 p-1">
                     {stocks.length ? stocks.map((stock) => (
                       <LiveStockRow
                         key={stock.ticker}
@@ -1826,7 +1826,7 @@ export function LiveMarketBoard({
             })}
           </div>
         ) : (
-          <div className="mx-auto grid max-w-[1500px] grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mx-auto grid max-w-[1500px] grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3">
             {movers.map((stock) => (
               <LiveMoverCard
                 key={stock.ticker}
